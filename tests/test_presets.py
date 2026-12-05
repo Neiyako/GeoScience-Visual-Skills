@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import pytest
 
+from gsvi.fonts import font_available
 from gsvi.presets import (
     list_presets,
     load_preset,
@@ -44,11 +45,13 @@ def test_journal_preset_uses_measured_four_colour_subset():
 
 
 def test_matplotlib_rc_has_concrete_font_fallback_chain():
-    rc = matplotlib_rc("nature")
+    preset = load_preset("nature")
+    rc = matplotlib_rc(preset)
     family = rc["font.sans-serif"]
-    assert family[0] == "Comic Sans MS"
     assert "DejaVu Sans" in family
-    assert "Xiaolai" in family
+    assert all(font_available(name) for name in family)
+    assert preset.raw["font"]["latin"][0] == "Comic Sans MS"
+    assert "Xiaolai" in preset.raw["font"]["cjk"]
     assert rc["savefig.dpi"] == 300
 
 
