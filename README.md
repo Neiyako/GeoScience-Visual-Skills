@@ -1,19 +1,26 @@
-# GeoScience Visual Intelligence (GSVI)
+# 可爱风科研绘图 Skills（GSVI）
 
-> 一套可运行的科研可视化 Skills 体系：把「研究问题 → 图表类型 → 配色/字体/版式 → 引擎 → 渲染 → 结构化 QA」固化成可执行流程，而不是只给设计建议。
+> 一套主打「可爱风」的科研绘图 Skills 体系：用 Comic Sans MS + 小赖字体、奶油纸底色、柔和色板与圆润线条，把统计图、地图、地形和 3D 图做得既专业又可爱。流程不是只给设计建议，而是可执行、可复现、可 QA。
 
 [![CI](https://github.com/Neiyako/GeoScience-Visual-Skills/actions/workflows/ci.yml/badge.svg)](https://github.com/Neiyako/GeoScience-Visual-Skills/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Neiyako/GeoScience-Visual-Skills)](https://github.com/Neiyako/GeoScience-Visual-Skills/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 
-![GSVI 真实数据示例](docs/images/hero.jpg)
+![可爱风真实数据示例](docs/images/hero.jpg)
 
 **9 个 Claude Code Skills · 12 套设计预设 · 33 个语义色板 · 40 个引擎注册 · 37 个可执行示例 · 5 个模板**
 
-## 真实数据展示
+## 可爱，但不失严谨
 
-下面 9 张图全部由 `examples/real/` 的脚本从仓库内真实数据缓存生成，输出 PNG + PDF + SVG，并附带 `.meta.json` 与 `.qa.json`。9 张图的导出规格与结构 QA 均为 **PASS**。
+- **默认就是可爱风**：12 套 preset 全部优先使用 **Comic Sans MS + Xiaolai（小赖字体）**；中文有手写温度，英文与数字保留 Comic Sans 的圆润感。
+- **`comic` preset 是完整方案**：奶油纸 `#fffaf0`、2 pt 描边、点状网格、`gsvi-pastel` 色板，适合教学、科普、组会与开源项目配图。
+- **可爱不等于不严谨**：定量编码、色板可访问性、最小字号、导出尺寸、结构 QA 与 dHash + SSIM 回归照常执行；可爱是视觉语言，不是降低标准的理由。
+- **正式场合可切换**：期刊或学位论文可用 `journal-reference`、`chinese-academic` 换回正式字体，同一套 figure plan 与 QA 流程不变。
+
+## 真实数据 × 可爱风展示
+
+下面 9 张图全部由 `examples/real/` 的脚本从仓库内真实数据缓存生成，输出 PNG + PDF + SVG，并附带 `.meta.json` 与 `.qa.json`。9 张图的导出规格与结构 QA 均为 **PASS**。图中的中文使用小赖字体，拉丁与数字使用 Comic Sans MS；可爱是默认外观，结论与数据不受影响。
 
 | | | |
 |---|---|---|
@@ -40,7 +47,7 @@
 
 ## 核心能力
 
-- **12 套可执行 preset**：`nature`、`science`、`agu`、`minimal`、`gradient`、`cartography`、`terrain`、`3d`、`comic`、`chinese-academic`、`editorial`、`journal-reference`。支持 `extends` 深合并，可导出 Matplotlib rcParams、Plotly template、ggplot2 theme、CSS variables 与 JSON tokens。
+- **12 套可执行 preset**：`nature`、`science`、`agu`、`minimal`、`gradient`、`cartography`、`terrain`、`3d`、`comic`（可爱风完整方案）、`chinese-academic`、`editorial`、`journal-reference`。支持 `extends` 深合并，可导出 Matplotlib rcParams、Plotly template、ggplot2 theme、CSS variables 与 JSON tokens。
 - **33 个语义色板**：按 sequential / diverging / qualitative / cyclic / terrain / density 分类。发散色围绕有意义的 0 或阈值；定性色不插值成渐变；禁止 jet/rainbow。
 - **40 个引擎注册表**：18 个 Python、8 个 R、8 个 JavaScript、6 个 CLI。`gsvi engines` 在运行时如实探测，缺失引擎标为 `missing`，不假装可用。
 - **结构化 QA**：`PASS` / `CONDITIONAL_PASS` / `FAIL` / `INSUFFICIENT_EVIDENCE` / `NOT_RUN` 五态，`NOT_RUN ≠ PASS`；检查文本越界、最小字号、DPI、字体嵌入、导出尺寸与图像结构。
@@ -103,7 +110,7 @@ requirements/             core / statistical / geographic / 3d / dev
 
 ![色板预览](docs/images/palettes.jpg)
 
-- **字体**：按默认偏好，preset 使用 **Comic Sans MS + Xiaolai（小赖字体）**；Arial / Times / Source Han / Songti 作为缺字回退。Matplotlib 使用具体字体列表实现逐字形回退，PDF 使用 Type 42 嵌入。若期刊明确禁止非正式字体，可切换到 `journal-reference` 等正式主题。
+- **字体**：默认走可爱风，preset 优先使用 **Comic Sans MS + Xiaolai（小赖字体）**；Arial / Times / Source Han / Songti 作为缺字回退。Matplotlib 使用具体字体列表实现逐字形回退，PDF 使用 Type 42 嵌入。`comic` 进一步提供奶油纸底色、粗描边、点状网格与 `gsvi-pastel` 色板；若期刊明确禁止非正式字体，可切换到 `journal-reference` 等正式主题。
 - **渐变**：`gsvi.gradients` 实现 bar、barh、hist、line、fill_between、polygon、violin、scatter 的渐变编码。渐变必须编码数据或标记自身数值；纯装饰渐变只用于背景与标题。
 - **用户参考色板**：`journal-soft`、`journal-muted`、`journal-earth`、`journal-pastel` 来自用户提供的截图转录，每套含 10–12 色全集与推荐的 4–6 色子集；分析结论如实标为 PASS / CONDITIONAL_PASS / FAIL。**不是官方期刊色板，版权状态未知，再分发前需自行核实。**
 

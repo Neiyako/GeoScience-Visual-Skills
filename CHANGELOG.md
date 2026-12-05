@@ -7,12 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.1.0] - 2026-12-05
 
-First public release. The repository ships a runnable toolkit, a skill pack and
-a verified example suite; every figure in the README is generated from the code
+First public release of the cute-style scientific visualization skills toolkit.
+The default look is warm and playful, but the numbers, colour checks and
+export gates stay strict; every figure in the README is generated from the code
 in this repository.
 
 ### Added
 
+- Cute-by-default visual language: Comic Sans MS + Xiaolai in every preset,
+  plus the `comic` preset (cream paper `#fffaf0`, 2 pt strokes, dotted grid and
+  the `gsvi-pastel` palette) for teaching, outreach and informal reports.
 - Nine Claude Code skills: `visual-director`, `color-intelligence`,
   `typography`, `statistical-charts`, `scientific-cartography`,
   `terrain-relief`, `multidimensional-visualization`, `scientific-layout`

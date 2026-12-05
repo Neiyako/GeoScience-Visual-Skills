@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "gsvi"
 version = "0.1.0"
-description = "GeoScience Visual Intelligence: design tokens, palettes, fonts, and rendering QA"
+description = "GSVI: cute-style scientific plotting skills, design presets, palettes, fonts and rendering QA"
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{ name = "GSVI contributors" }]
