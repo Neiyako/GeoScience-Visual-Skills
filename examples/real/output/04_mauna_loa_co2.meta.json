@@ -1,0 +1,62 @@
+{
+  "title": "莫纳罗亚大气 CO₂（1958–2026）",
+  "preset": "nature",
+  "preset_file": "design-presets/nature.yaml",
+  "palettes": {
+    "categorical": "okabe-ito",
+    "sequential": "batlow",
+    "diverging": "vik",
+    "cyclic": "twilight",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 183.0,
+    "height": 130.0,
+    "preset_width": 89,
+    "preset_height": 60
+  },
+  "dpi": 300,
+  "files": [
+    "examples/real/output/04_mauna_loa_co2.png",
+    "examples/real/output/04_mauna_loa_co2.pdf"
+  ],
+  "files_mm": {
+    "04_mauna_loa_co2.png": {
+      "width": 183.0,
+      "height": 130.0,
+      "dpi": 300.0
+    },
+    "04_mauna_loa_co2.pdf": {
+      "width": 183.0,
+      "height": 130.0
+    }
+  },
+  "qa": "examples/real/output/04_mauna_loa_co2.qa.json",
+  "meta": {
+    "title": "莫纳罗亚大气 CO₂（1958–2026）",
+    "subject": "Mauna Loa monthly atmospheric CO2",
+    "keywords": "CO2, Mauna Loa, NOAA, Keeling curve, real data, gradient",
+    "script": "examples/real/04_mauna_loa_co2.py",
+    "data": {
+      "synthetic": false,
+      "source": "NOAA GML Mauna Loa monthly CO2",
+      "coverage": [
+        "1958-03-01",
+        "2026-10-01"
+      ],
+      "mean_growth_ppm_per_year_2006_2025": 2.368,
+      "provenance": {
+        "source": "NOAA Global Monitoring Laboratory, Mauna Loa monthly CO2",
+        "url": "https://gml.noaa.gov/ccgg/trends/",
+        "license": "NOAA / US Government, public domain",
+        "station": "Mauna Loa, Hawaii (MLO)"
+      },
+      "gradient": {
+        "main_curve": "blue vertical wash under monthly means",
+        "growth_bars": "within-bar light-to-value on a soft clay ramp"
+      }
+    }
+  },
+  "generated_at": "2026-12-05T09:43:58+00:00"
+}

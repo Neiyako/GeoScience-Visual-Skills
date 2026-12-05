@@ -1,0 +1,41 @@
+{
+  "retrieved": "2026-12-05",
+  "datasets": {
+    "east_china_boundaries": {
+      "source": "Natural Earth 1:10m admin_1_states_provinces",
+      "url": "https://www.naturalearthdata.com/",
+      "license": "Public domain (Natural Earth terms of use)",
+      "note": "示意性省界，非中国官方标准地图；仅用于方法演示，不得作为行政边界依据。"
+    },
+    "rivers_lakes": {
+      "source": "Natural Earth 1:10m rivers_lake_centerlines, lakes",
+      "url": "https://www.naturalearthdata.com/",
+      "license": "Public domain (Natural Earth terms of use)"
+    },
+    "city_climate": {
+      "source": "Open-Meteo Historical Weather API, model=ERA5",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "license": "Copernicus Climate Change Service (C3S) / ERA5, CC BY 4.0",
+      "note": "9 km 网格再分析值，不是城市气象站观测；日值按城市查询坐标提取。",
+      "period": "2024-01-01..2024-12-31 (Asia/Shanghai)"
+    },
+    "gistemp": {
+      "source": "NASA GISS Surface Temperature Analysis (GISTEMP v4), GLB.Ts+dSST",
+      "url": "https://data.giss.nasa.gov/gistemp/",
+      "license": "NASA data, public use with attribution",
+      "note": "Anomalies relative to the 1951-1980 base period."
+    },
+    "mauna_loa_co2": {
+      "source": "NOAA Global Monitoring Laboratory, Mauna Loa monthly CO2",
+      "url": "https://gml.noaa.gov/ccgg/trends/",
+      "license": "NOAA / US Government, public domain",
+      "station": "Mauna Loa, Hawaii (MLO)"
+    },
+    "east_china_dem": {
+      "source": "Terrarium elevation tiles (Mapzen terrain, AWS Open Data)",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Mapzen / AWS Open Data; see registry page",
+      "note": "约 1 km 网格 DEM；负值为海底；无垂直基准改正，仅用于地形可视化。"
+    }
+  }
+}

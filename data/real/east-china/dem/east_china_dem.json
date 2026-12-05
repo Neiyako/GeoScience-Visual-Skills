@@ -1,0 +1,24 @@
+{
+  "source": "Terrarium elevation tiles (Mapzen terrain, AWS Open Data)",
+  "url": "https://registry.opendata.aws/terrain-tiles/",
+  "zoom": 7,
+  "tiles": [
+    4,
+    8
+  ],
+  "bbox": [
+    113.0,
+    22.9,
+    123.6,
+    39.6
+  ],
+  "shape": [
+    964,
+    1290
+  ],
+  "approximate_resolution_m": 1000,
+  "vertical_units": "m (ellipsoidal-ish DEM, no vertical datum correction)",
+  "license": "Terrarium tiles: Mapzen/AWS Open Data; see registry page",
+  "retrieved": "2026-12-05",
+  "note": "Elevation only; coastlines are not authoritative. Negative values are sea floor."
+}

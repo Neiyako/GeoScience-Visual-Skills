@@ -1,0 +1,83 @@
+"""Palette catalogue contracts and accessibility analysis."""
+from __future__ import annotations
+
+import matplotlib
+import pytest
+from matplotlib.colors import Colormap, ListedColormap
+
+from gsvi.palettes import (
+    PALETTE_KINDS,
+    analyze,
+    get_palette,
+    list_palettes,
+    load_catalog,
+    register_colormaps,
+    subset_palette,
+    to_cmap,
+)
+
+
+def test_catalog_has_all_kinds_and_reference_palettes():
+    catalog = load_catalog()
+    assert len(catalog) >= 33
+    for kind in PALETTE_KINDS:
+        assert any(p.kind == kind for p in catalog.values()), kind
+    for pid in ("journal-soft", "journal-muted", "journal-earth", "journal-pastel"):
+        assert pid in catalog
+
+
+def test_journal_reference_transcription_is_complete():
+    soft = get_palette("journal-soft")
+    assert soft.kind == "qualitative"
+    assert len(soft.colors) == 10
+    assert soft.colors[0].lower() == "#ec685d"
+    assert "rights status unknown" in soft.source["license"]
+
+
+def test_subset_keeps_order_and_identity():
+    subset = subset_palette("journal-soft", [0, 1, 3, 8])
+    assert subset.colors == ("#EC685D", "#82B6DF", "#73C5B7", "#C0C7CE")
+    assert subset.kind == "qualitative"
+    assert "subset" in subset.id
+
+
+def test_qualitative_cmap_is_listed_not_interpolated():
+    cmap = to_cmap("journal-soft")
+    assert isinstance(cmap, ListedColormap)
+    assert cmap.N == 10
+    assert cmap(0.0)[:3] != cmap(0.5)[:3]
+
+
+@pytest.mark.parametrize("pid", ["viridis", "vik", "gsvi-hypsometric", "twilight"])
+def test_continuous_cmaps_are_colormaps(pid):
+    cmap = to_cmap(pid)
+    assert isinstance(cmap, Colormap)
+    assert len(cmap(0.25)) == 4
+
+
+def test_analysis_verdict_vocabulary():
+    result = analyze("journal-soft")
+    assert result["verdict"] in ("PASS", "CONDITIONAL_PASS", "FAIL",
+                                 "INSUFFICIENT_EVIDENCE")
+    assert result["id"] == "journal-soft"
+    assert isinstance(result["issues"], list)
+    assert any(issue["code"] == "grayscale-categories" for issue in result["issues"])
+
+
+def test_subset_is_more_separable_than_full_set():
+    full = analyze("journal-soft")
+    subset = analyze(subset_palette("journal-soft", [0, 1, 3, 8]))
+    order = {"FAIL": 0, "CONDITIONAL_PASS": 1, "PASS": 2, "INSUFFICIENT_EVIDENCE": -1}
+    assert order[subset["verdict"]] >= order[full["verdict"]]
+
+
+def test_register_colormaps_is_idempotent():
+    first = register_colormaps()
+    second = register_colormaps()
+    assert first == second
+    assert "gsvi_journal-soft" in matplotlib.colormaps
+
+
+def test_list_palettes_filters_kind():
+    qualitative = list_palettes(kind="qualitative")
+    assert qualitative and all(p.kind == "qualitative" for p in qualitative)

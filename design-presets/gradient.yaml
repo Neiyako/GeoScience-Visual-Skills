@@ -1,0 +1,42 @@
+schema: gsvi-preset/1
+id: gradient
+name: Creative Gradient
+description: >
+  Contemporary data-journalism style with restrained decorative gradients,
+  vivid but accessible palettes, and stronger typographic hierarchy.
+extends: minimal
+font:
+  base_size: 8
+  title_size: 12
+  label_size: 9
+  tick_size: 8
+  legend_size: 8
+  panel_size: 12
+figure:
+  width_mm: 140
+  height_mm: 85
+palette:
+  categorical: gsvi-earth
+  sequential: thermal
+  diverging: gsvi-temperature
+  cyclic: gsvi-windrose
+  density: gsvi-density-ink
+axes:
+  grid: false
+  linewidth_pt: 0.6
+  tick_length_pt: 3.0
+lines:
+  width_pt: 1.2
+  widths_pt: [0.8, 1.1, 1.5, 2.0]
+  markersize_pt: 4.0
+gradient:
+  strategy: value
+  lighten: 0.18
+  alpha_range: [0.25, 1.0]
+notes:
+  use_for: >
+    Outreach, data journalism, teaching, covers and summary graphics where
+    gradient fills clarify magnitude or progress.
+  avoid_for: >
+    Formal journal submission unless the gradient encodes a real variable;
+    greyscale-only printing without a contrast check.

@@ -1,0 +1,36 @@
+schema: gsvi-preset/1
+id: science
+name: Science Classic
+description: >
+  Serif-led classic scientific style with boxed axes and in-pointing ticks,
+  suited to physics-heavy and traditional geoscience journals.
+extends: nature
+font:
+  family: serif
+  latin: ["Comic Sans MS", "Comic Sans", "Times New Roman", "STIX Two Text", "DejaVu Serif"]
+  cjk: ["Xiaolai", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "STHeiti"]
+  math: stix
+  base_size: 8
+  title_size: 10
+  label_size: 9
+  tick_size: 8
+  legend_size: 8
+  panel_size: 11
+axes:
+  linewidth_pt: 0.7
+  spines: [left, right, top, bottom]
+  tick_direction: in
+  tick_length_pt: 3.5
+  grid: false
+lines:
+  width_pt: 1.0
+  widths_pt: [0.8, 1.0, 1.2, 1.6]
+figure:
+  width_mm: 89
+  height_mm: 65
+notes:
+  use_for: >
+    Print-first journal figures, spectra, profiles and time series where a
+    serif face matches the body text.
+  avoid_for: >
+    Dense multi-panel maps; low-resolution screen figures; playful communication.

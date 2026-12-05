@@ -1,0 +1,106 @@
+{
+  "title": "Synthetic scalar field - volume rendering",
+  "dpi": 300,
+  "figure_mm": {
+    "width": 203.2,
+    "height": 135.5
+  },
+  "files_mm": {
+    "04_volume_rendering.png": {
+      "width": 203.2,
+      "height": 135.5,
+      "dpi": 300.0
+    }
+  },
+  "file": "examples/multidimensional/output/04_volume_rendering.png",
+  "meta": {
+    "title": "Synthetic scalar field - volume rendering",
+    "subject": "PyVista composite volume rendering; cividis; VE x1",
+    "keywords": "volume rendering, PyVista, synthetic, scalar field",
+    "data": {
+      "synthetic": true,
+      "generator": "volume_field",
+      "seed": 23,
+      "shape": [
+        80,
+        80,
+        80
+      ],
+      "units": "km (x, y, z); field a.u.",
+      "vertical_exaggeration": 1.0,
+      "voxel_size_km": 0.0253,
+      "clipped_below_au": 0.12
+    },
+    "engine": "PyVista 0.49.3",
+    "palette": "cividis",
+    "transfer_function": [
+      [
+        0.12,
+        0.0
+      ],
+      [
+        0.197,
+        0.0
+      ],
+      [
+        0.275,
+        0.0
+      ],
+      [
+        0.352,
+        0.01
+      ],
+      [
+        0.429,
+        0.02
+      ],
+      [
+        0.506,
+        0.04
+      ],
+      [
+        0.584,
+        0.07
+      ],
+      [
+        0.661,
+        0.12
+      ],
+      [
+        0.738,
+        0.2
+      ],
+      [
+        0.815,
+        0.38
+      ],
+      [
+        0.893,
+        0.88
+      ],
+      [
+        0.97,
+        1.0
+      ]
+    ],
+    "camera": {
+      "projection": "orthographic",
+      "position": [
+        3.2,
+        2.0,
+        2.7
+      ],
+      "focal_point": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "view_up": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "generated_at": "2026-12-05T09:46:08+00:00"
+}

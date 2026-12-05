@@ -1,0 +1,56 @@
+{
+  "title": "Synthetic temperature anomaly",
+  "preset": "cartography",
+  "preset_file": "design-presets/cartography.yaml",
+  "palettes": {
+    "categorical": "gsvi-earth",
+    "sequential": "gsvi-monsoon",
+    "diverging": "gsvi-temperature",
+    "cyclic": "gsvi-windrose",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 183.0,
+    "height": 120.0,
+    "preset_width": 183,
+    "preset_height": 120
+  },
+  "dpi": 300,
+  "files": [
+    "examples/cartography/output/06_temperature_anomaly.png",
+    "examples/cartography/output/06_temperature_anomaly.pdf"
+  ],
+  "files_mm": {
+    "06_temperature_anomaly.png": {
+      "width": 183.0,
+      "height": 120.0,
+      "dpi": 300.0
+    },
+    "06_temperature_anomaly.pdf": {
+      "width": 183.0,
+      "height": 120.0
+    }
+  },
+  "qa": "examples/cartography/output/06_temperature_anomaly.qa.json",
+  "meta": {
+    "title": "Synthetic temperature anomaly",
+    "subject": "Zero-centred temperature anomaly on fictional geography; Lambert conformal conic projection",
+    "keywords": "temperature anomaly, diverging, TwoSlopeNorm, Lambert conformal, synthetic geography",
+    "script": "examples/cartography/06_temperature_anomaly.py",
+    "data": {
+      "synthetic": true,
+      "generator": "synth_temperature_anomaly",
+      "seed": 13,
+      "note": "Synthetic anomaly; not observations.",
+      "units": "degC",
+      "shape": [
+        220,
+        220
+      ],
+      "masked_to_land": true,
+      "projection": "LambertConformal(5E, 40N/50N)"
+    }
+  },
+  "generated_at": "2026-12-05T09:44:01+00:00"
+}

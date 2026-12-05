@@ -1,0 +1,64 @@
+{
+  "title": "Treatment response across groups",
+  "preset": "journal-reference",
+  "preset_file": "design-presets/journal-reference.yaml",
+  "palettes": {
+    "categorical": "journal-soft",
+    "sequential": "batlow",
+    "diverging": "vik",
+    "cyclic": "twilight",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno",
+    "categorical_subset": [
+      0,
+      1,
+      3,
+      8
+    ]
+  },
+  "figure_mm": {
+    "width": 130.0,
+    "height": 78.0,
+    "preset_width": 160,
+    "preset_height": 100
+  },
+  "dpi": 300,
+  "files": [
+    "examples/statistical/output/01_gradient_bar.png",
+    "examples/statistical/output/01_gradient_bar.pdf"
+  ],
+  "files_mm": {
+    "01_gradient_bar.png": {
+      "width": 130.0,
+      "height": 78.0,
+      "dpi": 300.0
+    },
+    "01_gradient_bar.pdf": {
+      "width": 130.0,
+      "height": 78.0
+    }
+  },
+  "qa": "examples/statistical/output/01_gradient_bar.qa.json",
+  "meta": {
+    "title": "Treatment response across groups",
+    "subject": "Gradient bars, 95% CI and raw observations",
+    "keywords": "gradient bar, experiment, confidence interval, journal-soft",
+    "data": {
+      "synthetic": true,
+      "generator": "experiment_groups",
+      "n_per": 60,
+      "seed": 101,
+      "jitter_seed": 2024,
+      "palette": {
+        "id": "journal-soft",
+        "subset": [
+          0,
+          1,
+          3
+        ]
+      }
+    },
+    "script": "examples/statistical/01_gradient_bar.py"
+  },
+  "generated_at": "2026-12-05T09:44:47+00:00"
+}

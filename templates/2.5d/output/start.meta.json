@@ -1,0 +1,55 @@
+{
+  "title": "Starter 2.5D terrain",
+  "preset": "3d",
+  "preset_file": "design-presets/3d.yaml",
+  "palettes": {
+    "categorical": "okabe-ito",
+    "sequential": "batlow",
+    "diverging": "vik",
+    "cyclic": "twilight",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 160.0,
+    "height": 110.0,
+    "preset_width": 160,
+    "preset_height": 110
+  },
+  "dpi": 300,
+  "files": [
+    "templates/2.5d/output/start.png",
+    "templates/2.5d/output/start.pdf"
+  ],
+  "files_mm": {
+    "start.png": {
+      "width": 159.9,
+      "height": 110.0,
+      "dpi": 300.0
+    },
+    "start.pdf": {
+      "width": 160.0,
+      "height": 110.0
+    }
+  },
+  "qa": "templates/2.5d/output/start.qa.json",
+  "meta": {
+    "title": "Starter 2.5D terrain",
+    "vertical_exaggeration": 4.0,
+    "synthetic": true,
+    "generator": "synth_dem",
+    "seed": 7,
+    "shape": [
+      220,
+      220
+    ],
+    "extent": [
+      2,
+      8,
+      42,
+      48
+    ],
+    "note": "Synthetic terrain for method demonstration; not a real place."
+  },
+  "generated_at": "2026-12-05T09:45:20+00:00"
+}

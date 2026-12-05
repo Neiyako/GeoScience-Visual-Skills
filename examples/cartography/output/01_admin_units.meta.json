@@ -1,0 +1,58 @@
+{
+  "title": "Synthetic island - administrative sectors",
+  "preset": "cartography",
+  "preset_file": "design-presets/cartography.yaml",
+  "palettes": {
+    "categorical": "gsvi-earth",
+    "sequential": "gsvi-monsoon",
+    "diverging": "gsvi-temperature",
+    "cyclic": "gsvi-windrose",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 183.0,
+    "height": 120.0,
+    "preset_width": 183,
+    "preset_height": 120
+  },
+  "dpi": 300,
+  "files": [
+    "examples/cartography/output/01_admin_units.png",
+    "examples/cartography/output/01_admin_units.pdf"
+  ],
+  "files_mm": {
+    "01_admin_units.png": {
+      "width": 183.0,
+      "height": 120.0,
+      "dpi": 300.0
+    },
+    "01_admin_units.pdf": {
+      "width": 183.0,
+      "height": 120.0
+    }
+  },
+  "qa": "examples/cartography/output/01_admin_units.qa.json",
+  "meta": {
+    "title": "Synthetic island - administrative sectors",
+    "subject": "Projected administrative map of a fictional island",
+    "keywords": "Albers, administrative units, provinces, graticule, journal-earth subset",
+    "script": "examples/cartography/01_admin_units.py",
+    "data": {
+      "synthetic": true,
+      "generator": "synthetic_geography",
+      "seed": 31,
+      "note": "Fictional geography for method demonstration; not a real place.",
+      "projection": "AlbersEqualArea(5, 45, parallels=(40, 50))",
+      "extent": [
+        -0.8,
+        10.8,
+        39.2,
+        50.8
+      ],
+      "palette_subset": "journal-earth[0, 2, 3, 6, 8]",
+      "palette_verdict": "CONDITIONAL_PASS (greyscale dL*=1.16; direct white-halo labels mitigate)"
+    }
+  },
+  "generated_at": "2026-12-05T09:43:45+00:00"
+}

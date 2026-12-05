@@ -1,0 +1,53 @@
+{
+  "title": "Propagating signal (Hovmoller diagram)",
+  "preset": "agu",
+  "preset_file": "design-presets/agu.yaml",
+  "palettes": {
+    "categorical": "okabe-ito",
+    "sequential": "batlow",
+    "diverging": "vik",
+    "cyclic": "twilight",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 190.0,
+    "height": 120.0,
+    "preset_width": 190,
+    "preset_height": 120
+  },
+  "dpi": 300,
+  "files": [
+    "examples/statistical/output/08_hovmoller.png",
+    "examples/statistical/output/08_hovmoller.pdf"
+  ],
+  "files_mm": {
+    "08_hovmoller.png": {
+      "width": 190.0,
+      "height": 120.0,
+      "dpi": 300.0
+    },
+    "08_hovmoller.pdf": {
+      "width": 190.0,
+      "height": 120.0
+    }
+  },
+  "qa": "examples/statistical/output/08_hovmoller.qa.json",
+  "meta": {
+    "title": "Propagating signal (Hovmoller diagram)",
+    "subject": "Space-time diagram of a synthetic propagating wave",
+    "keywords": "Hovmoller, space-time, phase propagation, vik, AGU",
+    "script": "examples/statistical/08_hovmoller.py",
+    "data": {
+      "synthetic": true,
+      "generator": "time_space_field",
+      "seed": 19,
+      "time_units": "day",
+      "space_units": "km",
+      "note": "Synthetic propagating signal for method demonstration.",
+      "n_time": 240,
+      "n_space": 120
+    }
+  },
+  "generated_at": "2026-12-05T09:45:00+00:00"
+}

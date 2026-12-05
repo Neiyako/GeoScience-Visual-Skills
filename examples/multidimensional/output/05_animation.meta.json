@@ -1,0 +1,76 @@
+{
+  "title": "Propagating wave field (4D animation)",
+  "preset": "3d",
+  "preset_file": "design-presets/3d.yaml",
+  "palettes": {
+    "categorical": "okabe-ito",
+    "sequential": "batlow",
+    "diverging": "vik",
+    "cyclic": "twilight",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 160.0,
+    "height": 110.0,
+    "preset_width": 160,
+    "preset_height": 110
+  },
+  "dpi": 300,
+  "files": [
+    "examples/multidimensional/output/05_animation.png",
+    "examples/multidimensional/output/05_animation.pdf"
+  ],
+  "files_mm": {
+    "05_animation.png": {
+      "width": 159.9,
+      "height": 110.0,
+      "dpi": 300.0
+    },
+    "05_animation.pdf": {
+      "width": 160.0,
+      "height": 110.0
+    }
+  },
+  "qa": "examples/multidimensional/output/05_animation.qa.json",
+  "meta": {
+    "title": "Propagating wave field (4D animation)",
+    "subject": "Time-varying synthetic wave: 48 frames at 8 fps, fixed diverging scale, centred on zero",
+    "keywords": "4D, animation, wave, vik, diverging, fixed colour scale",
+    "script": "examples/multidimensional/05_animation.py",
+    "data": {
+      "synthetic": true,
+      "generator": "sin(kx*x + ky*y - omega*t) * Gaussian envelope",
+      "grid": [
+        100,
+        80
+      ],
+      "domain_km": [
+        0.0,
+        100.0,
+        0.0,
+        80.0
+      ],
+      "wavelengths_km": [
+        36.0,
+        52.0
+      ],
+      "period_h": 16.0,
+      "frames": 48,
+      "fps": 8,
+      "keyframe": 13,
+      "units": {
+        "x": "km",
+        "y": "km",
+        "time": "h",
+        "amplitude": "a.u."
+      },
+      "colour_limit": [
+        -1.0,
+        1.0
+      ],
+      "vertical_exaggeration": "none (2D plan view)"
+    }
+  },
+  "generated_at": "2026-12-05T09:46:17+00:00"
+}

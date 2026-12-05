@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gsvi"
+version = "0.1.0"
+description = "GeoScience Visual Intelligence: design tokens, palettes, fonts, and rendering QA"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "GSVI contributors" }]
+keywords = ["scientific-visualization", "cartography", "matplotlib", "pyvista", "design-system", "claude-skills"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+  "numpy>=1.24",
+  "matplotlib>=3.7",
+  "pandas>=2.0",
+  "scipy>=1.10",
+  "PyYAML>=6",
+  "pillow>=9",
+  "pypdf>=4",
+  "fonttools>=4.40",
+  "scikit-image>=0.21",
+  "cmocean>=3",
+  "colorcet>=3",
+  "cmcrameri>=1.8",
+]
+
+[project.optional-dependencies]
+statistical = ["seaborn>=0.13", "plotly>=5.20", "statsmodels>=0.14", "scikit-learn>=1.4"]
+geographic = ["geopandas>=0.14", "shapely>=2.0", "cartopy>=0.23", "rasterio>=1.3", "rioxarray>=0.15", "xarray>=2024.1", "netCDF4>=1.6", "mapclassify>=2.6", "contextily>=1.5"]
+three-d = ["pyvista>=0.44", "vtk>=9.2", "imageio>=2.34"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+gsvi = "gsvi.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Neiyako/GeoScience-Visual-Skills"
+Repository = "https://github.com/Neiyako/GeoScience-Visual-Skills"
+Issues = "https://github.com/Neiyako/GeoScience-Visual-Skills/issues"
+Changelog = "https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+package-dir = {"" = "tools"}
+packages = ["gsvi", "gsvi.qa"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]

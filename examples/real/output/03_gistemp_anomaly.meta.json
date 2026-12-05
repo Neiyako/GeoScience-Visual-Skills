@@ -1,0 +1,65 @@
+{
+  "title": "全球地表温度距平（1880–2026）",
+  "preset": "nature",
+  "preset_file": "design-presets/nature.yaml",
+  "palettes": {
+    "categorical": "okabe-ito",
+    "sequential": "batlow",
+    "diverging": "vik",
+    "cyclic": "twilight",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 183.0,
+    "height": 130.0,
+    "preset_width": 89,
+    "preset_height": 60
+  },
+  "dpi": 300,
+  "files": [
+    "examples/real/output/03_gistemp_anomaly.png",
+    "examples/real/output/03_gistemp_anomaly.pdf"
+  ],
+  "files_mm": {
+    "03_gistemp_anomaly.png": {
+      "width": 183.0,
+      "height": 130.0,
+      "dpi": 300.0
+    },
+    "03_gistemp_anomaly.pdf": {
+      "width": 183.0,
+      "height": 130.0
+    }
+  },
+  "qa": "examples/real/output/03_gistemp_anomaly.qa.json",
+  "meta": {
+    "title": "全球地表温度距平（1880–2026）",
+    "subject": "Global land-ocean temperature anomalies, GISTEMP v4",
+    "keywords": "GISTEMP, global temperature, anomaly, climate, real data, gradient",
+    "script": "examples/real/03_gistemp_anomaly.py",
+    "data": {
+      "synthetic": false,
+      "source": "NASA GISS GISTEMP v4 GLB.Ts+dSST",
+      "base_period": "1951-1980",
+      "coverage": [
+        "1880-01-01",
+        "2026-10-01"
+      ],
+      "complete_annual_last": 2025,
+      "linear_trend_c_per_decade": 0.083,
+      "provenance": {
+        "source": "NASA GISS Surface Temperature Analysis (GISTEMP v4), GLB.Ts+dSST",
+        "url": "https://data.giss.nasa.gov/gistemp/",
+        "license": "NASA data, public use with attribution",
+        "note": "Anomalies relative to the 1951-1980 base period."
+      },
+      "gradient": {
+        "running_mean": "line colour = year, dark-to-warm ramp",
+        "monthly_fill": "sign-coded blue (negative) / red (positive)",
+        "annual_bars": "within-bar light-to-value on RdBu_r"
+      }
+    }
+  },
+  "generated_at": "2026-12-05T09:43:55+00:00"
+}

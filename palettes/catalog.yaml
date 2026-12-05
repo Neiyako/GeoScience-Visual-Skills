@@ -1,0 +1,327 @@
+schema: gsvi-palette-catalog/1
+updated: 2026-12-04
+notes: >
+  Curated palette catalog. Original GSVI palettes are released CC0-1.0.
+  External palettes are referenced by provider and are NOT vendored where a
+  maintained package exists; the provider's licence applies. Metrics are
+  computed at load time by gsvi.palettes.analyze(); do not trust tag claims
+  without running the analyser.
+palettes:
+  # ------------------------------------------------------------------ sequential
+  - id: gsvi-monsoon
+    name: GSVI Monsoon
+    kind: sequential
+    colors: ["#f7fbf8", "#d7ead9", "#a7d0b4", "#6aab8b", "#337a63", "#0d4a3f"]
+    source: {type: original, url: "", license: CC0-1.0}
+    tags: [precipitation, wetness, low-to-high]
+    background: light
+    notes: Dry pale green to deep monsoon green; intended for accumulation and wetness.
+
+  - id: gsvi-glacier
+    name: GSVI Glacier
+    kind: sequential
+    colors: ["#f7fbfd", "#dceef5", "#b3dbe8", "#7fc0d6", "#4a9cbb", "#2a7096", "#15496b"]
+    source: {type: original, url: "", license: CC0-1.0}
+    tags: [ice, water, cold, low-to-high]
+    background: light
+    notes: Cold blue ramp for ice cover, discharge and water depth.
+
+  - id: gsvi-arid
+    name: GSVI Arid
+    kind: sequential
+    colors: ["#fdf8ee", "#f3e3c3", "#e6c489", "#d19a52", "#b06a2f", "#7a3f1a"]
+    source: {type: original, url: "", license: CC0-1.0}
+    tags: [aridity, dust, soil, low-to-high]
+    background: light
+    notes: Sand-to-umber ramp for aridity, sediment and drought indices.
+
+  - id: viridis
+    name: viridis
+    kind: sequential
+    provider: {library: matplotlib, name: viridis}
+    source: {type: external, url: "https://matplotlib.org/stable/users/explain/colors/colormaps.html", license: "Matplotlib licence (BSD-compatible)"}
+    tags: [perceptually-uniform, colourblind-safe, general]
+    background: light
+    notes: Safe general-purpose default; strong in grayscale.
+
+  - id: cividis
+    name: cividis
+    kind: sequential
+    provider: {library: matplotlib, name: cividis}
+    source: {type: external, url: "https://matplotlib.org/stable/users/explain/colors/colormaps.html", license: "Matplotlib licence (BSD-compatible)"}
+    tags: [perceptually-uniform, colourblind-safe, print]
+    background: light
+    notes: Designed for deuteranopia; dark low end suits maps with light basemaps.
+
+  - id: batlow
+    name: batlow
+    kind: sequential
+    provider: {library: cmcrameri, name: batlow}
+    source: {type: external, url: "https://github.com/callumrolland/cmcrameri", license: "CC-BY-4.0 (colour maps), MIT (code)"}
+    tags: [scientific-colour-maps, perceptually-uniform, general]
+    background: light
+    notes: Crameri scientific colour map; cite Crameri et al. (2020).
+
+  - id: thermal
+    name: thermal
+    kind: sequential
+    provider: {library: cmocean, name: thermal}
+    source: {type: external, url: "https://github.com/matplotlib/cmocean", license: "MIT"}
+    tags: [oceanography, temperature, perceptually-uniform]
+    background: light
+    notes: cmocean thermal; valid for temperature and heat content.
+
+  # ------------------------------------------------------------------ diverging
+  - id: gsvi-anomaly
+    name: GSVI Anomaly
+    kind: diverging
+    colors: ["#1b6f7a", "#4f9aa3", "#93c3c5", "#cfe3df", "#f5f1e6", "#f0cfae", "#e2a377", "#c96d4d", "#9c3b2e"]
+    source: {type: original, url: "", license: CC0-1.0}
+    tags: [anomaly, signed, zero-centred]
+    background: light
+    notes: Teal-cream-coral; midpoint is warm neutral. Centre on zero, never on the data mean by default.
+
+  - id: gsvi-temperature
+    name: GSVI Temperature
+    kind: diverging
+    colors: ["#1d3763", "#2c4a7c", "#4f7bb0", "#8fb4d6", "#cfe0ec", "#f7f4ea", "#f5d9b8", "#eeae7d", "#dd7a52", "#b84a35", "#8c2d20"]
+    source: {type: original, url: "", license: CC0-1.0}
+    tags: [temperature, anomaly, signed, zero-centred]
+    background: light
+    notes: Cool-to-warm with a light neutral centre; 11 stops so the midpoint is exact.
+
+  - id: vik
+    name: vik
+    kind: diverging
+    provider: {library: cmcrameri, name: vik}
+    source: {type: external, url: "https://github.com/callumrolland/cmcrameri", license: "CC-BY-4.0 (colour maps), MIT (code)"}
+    tags: [scientific-colour-maps, colourblind-safe, zero-centred]
+    background: light
+    notes: Blue-neutral-red without the misleading rainbow; a strong anomaly default.
+
+  - id: RdBu
+    name: RdBu (ColorBrewer)
+    kind: diverging
+    colors: ["#67001f", "#b2182b", "#d6604d", "#f4a582", "#fddbc7", "#f7f7f7", "#d1e5f0", "#92c5de", "#4393c3", "#2166ac", "#053061"]
+    source: {type: external, url: "https://colorbrewer2.org/", license: "Apache-2.0 (ColorBrewer)"}
+    tags: [colorbrewer, signed, classic]
+    background: light
+    notes: Conventional, widely recognised; use with a symmetric norm centred at zero.
+
+  - id: BrBG
+    name: BrBG (ColorBrewer)
+    kind: diverging
+    colors: ["#543005", "#8c510a", "#bf812d", "#dfc27d", "#f6e8c3", "#f5f5f5", "#c7eae5", "#80cdc1", "#35978f", "#01665e", "#003c30"]
+    source: {type: external, url: "https://colorbrewer2.org/", license: "Apache-2.0 (ColorBrewer)"}
+    tags: [colorbrewer, signed, land-water]
+    background: light
+    notes: Brown-green for wet-dry contrasts; centre at the reference value.
+
+  # ------------------------------------------------------------------ qualitative
+  - id: gsvi-earth
+    name: GSVI Earth
+    kind: qualitative
+    colors: ["#3b6ea5", "#d98c4a", "#5f9e6e", "#b45f6b", "#7b6aa8", "#c9a227", "#4f9aa8", "#8a6d4b"]
+    source: {type: original, url: "", license: CC0-1.0}
+    tags: [category, earthy, maps]
+    background: light
+    notes: Eight earth-toned categories for land-cover style maps; check CVD pairs before publication.
+
+  - id: gsvi-pastel
+    name: GSVI Pastel
+    kind: qualitative
+    colors: ["#f28e8e", "#f2c14e", "#8ecf7a", "#6fc3d9", "#a98bd9", "#e58bb8", "#c9a227", "#7a6a58"]
+    source: {type: original, url: "", license: CC0-1.0}
+    tags: [category, teaching, playful]
+    background: light
+    notes: For teaching and creative communication, not for formal journal figures.
+
+  - id: okabe-ito
+    name: Okabe-Ito
+    kind: qualitative
+    colors: ["#E69F00", "#56B4E9", "#009E73", "#F0E442", "#0072B2", "#D55E00", "#CC79A7", "#000000"]
+    source: {type: external, url: "https://jfly.uni-koeln.de/color/", license: "Free to use; attribution requested by the authors"}
+    tags: [colourblind-safe, category, scientific]
+    background: light
+    notes: The reference colour-blind-safe qualitative set; black is an intentional category.
+
+  - id: tab10
+    name: tab10
+    kind: qualitative
+    provider: {library: matplotlib, name: tab10}
+    source: {type: external, url: "https://matplotlib.org/stable/users/explain/colors/colormaps.html", license: "Matplotlib licence (BSD-compatible); palette derived from Tableau"}
+    tags: [category, general]
+    background: light
+    notes: Convenient default for screen; not ideal when many categories or CVD requirements apply.
+
+  - id: Set2
+    name: Set2 (ColorBrewer)
+    kind: qualitative
+    colors: ["#66c2a5", "#fc8d62", "#8da0cb", "#e78ac3", "#a6d854", "#ffd92f", "#e5c494", "#b3b3b3"]
+    source: {type: external, url: "https://colorbrewer2.org/", license: "Apache-2.0 (ColorBrewer)"}
+    tags: [colorbrewer, category, soft]
+    background: light
+    notes: Soft categorical set; low contrast between some pairs in grayscale.
+
+  # ------------------------------------------------------------------ journal-inspired reference sets
+  - id: journal-soft
+    name: Journal Soft (Vol.01 reference)
+    kind: qualitative
+    colors: ["#EC685D", "#82B6DF", "#5189C6", "#73C5B7", "#AC99CD", "#F7B37F", "#F4B5CC", "#FADE70", "#C0C7CE", "#D1ECF5"]
+    source: {type: reference, url: "", license: "User-supplied screenshot reference; rights status unknown—verify before redistribution"}
+    tags: [journal-style, categorical, soft, user-reference]
+    background: light
+    notes: >
+      Transcribed from the user-supplied TOP JOURNAL COLORS Vol.01 reference.
+      GSVI re-implementation for palette study; not the original figure.
+      Ten categories exceed reliable discrimination; use a 4-6 subset such as
+      indices 0,1,3,8 and add direct labels. Very light members are fills, not lines.
+
+  - id: journal-muted
+    name: Journal Muted (Vol.02 reference)
+    kind: qualitative
+    colors: ["#B4C9E2", "#ABD0C5", "#DDF0EA", "#657DA0", "#5D867E", "#C0545C", "#F0A3B0", "#EDD67C", "#A586C3", "#C8C8C8"]
+    source: {type: reference, url: "", license: "User-supplied screenshot reference; rights status unknown—verify before redistribution"}
+    tags: [journal-style, categorical, muted, user-reference]
+    background: light
+    notes: >
+      Transcribed from the user-supplied TOP JOURNAL COLORS Vol.02 reference.
+      GSVI re-implementation; not the original figure. Low-chroma set for
+      fills and grouped bars; test against white and greyscale. Recommended
+      subset indices 3,4,5,6,7.
+
+  - id: journal-earth
+    name: Journal Earth (Vol.03 reference)
+    kind: qualitative
+    colors: ["#4F7580", "#C6E2F3", "#D0B996", "#EB965E", "#D88288", "#E0E8CD", "#6BB59F", "#AF8CC8", "#EDD074", "#959595", "#F7F3EE", "#A85656"]
+    source: {type: reference, url: "", license: "User-supplied screenshot reference; rights status unknown—verify before redistribution"}
+    tags: [journal-style, categorical, earthy, user-reference]
+    background: light
+    notes: >
+      Transcribed from the user-supplied TOP JOURNAL COLORS Vol.03 reference.
+      GSVI re-implementation; not the original figure. Earthy, slightly muted
+      set for multi-group comparisons. Recommended subset indices 0,2,3,6,8.
+
+  - id: journal-pastel
+    name: Journal Pastel (Vol.04 reference)
+    kind: qualitative
+    colors: ["#EF6E85", "#93BADC", "#97D4DA", "#7FCCBA", "#D4B892", "#535252", "#E3B7BC", "#BCA7D4", "#6E99C8", "#F2DBDC", "#F7F3EE", "#C49C4A"]
+    source: {type: reference, url: "", license: "User-supplied screenshot reference; rights status unknown—verify before redistribution"}
+    tags: [journal-style, categorical, pastel, user-reference]
+    background: light
+    notes: >
+      Transcribed from the user-supplied TOP JOURNAL COLORS Vol.04 reference.
+      GSVI re-implementation; not the original figure. Pastel plus dark grey
+      anchor; use the dark grey for outlines/text, not as a large fill.
+      Recommended subset indices 0,1,2,3,5,11.
+
+  # ------------------------------------------------------------------ cyclic
+  - id: gsvi-windrose
+    name: GSVI Windrose
+    kind: cyclic
+    colors: ["#3b6ea5", "#4f9e8f", "#8fae4a", "#d6a63c", "#d17a4a", "#b95c6b", "#8a5f9e", "#5c6fb0"]
+    source: {type: original, url: "", license: CC0-1.0}
+    tags: [direction, phase, wind]
+    background: light
+    notes: Eight sector hues that close back to the first colour; use for direction/phase only.
+
+  - id: twilight
+    name: twilight
+    kind: cyclic
+    provider: {library: matplotlib, name: twilight}
+    source: {type: external, url: "https://matplotlib.org/stable/users/explain/colors/colormaps.html", license: "Matplotlib licence (BSD-compatible)"}
+    tags: [cyclic, phase, perceptually-uniform]
+    background: light
+    notes: Seamless cyclic map for angles, phase and diurnal cycles.
+
+  - id: phase
+    name: phase
+    kind: cyclic
+    provider: {library: cmocean, name: phase}
+    source: {type: external, url: "https://github.com/matplotlib/cmocean", license: "MIT"}
+    tags: [cyclic, phase, oceanography]
+    background: light
+    notes: cmocean cyclic phase map.
+
+  # ------------------------------------------------------------------ terrain
+  - id: gsvi-hypsometric
+    name: GSVI Hypsometric
+    kind: terrain
+    colors: ["#2f6b4f", "#5c8f58", "#8fb56a", "#c2cd86", "#e6d9a8", "#d8bd8a", "#c09a66", "#a2764d", "#8a5a3e", "#b9a695", "#f7f7f7"]
+    source: {type: original, url: "", license: CC0-1.0}
+    tags: [elevation, hypsometric, land]
+    background: light
+    notes: Green lowlands through brown highlands to a snow cap; not a sequential map, so monotonic lightness is not expected.
+
+  - id: gsvi-bathymetry
+    name: GSVI Bathymetry
+    kind: terrain
+    colors: ["#eef8fb", "#c3e1ea", "#8fc2d4", "#5aa0ba", "#2f7d9c", "#175876", "#0a3550"]
+    source: {type: original, url: "", license: CC0-1.0}
+    tags: [bathymetry, depth, water]
+    background: light
+    notes: Shallow-to-deep water ramp; reverse if depth is encoded as positive-down.
+
+  - id: terrain
+    name: terrain
+    kind: terrain
+    provider: {library: matplotlib, name: terrain}
+    source: {type: external, url: "https://matplotlib.org/stable/users/explain/colors/colormaps.html", license: "Matplotlib licence (BSD-compatible)"}
+    tags: [elevation, land-water]
+    background: light
+    notes: Includes blue for sea level; convenient for coastal DEMs but not perceptually uniform.
+
+  - id: gist_earth
+    name: gist_earth
+    kind: terrain
+    provider: {library: matplotlib, name: gist_earth}
+    source: {type: external, url: "https://matplotlib.org/stable/users/explain/colors/colormaps.html", license: "Matplotlib licence (BSD-compatible)"}
+    tags: [elevation, land-water, classic]
+    background: light
+    notes: Classic atlas-like land/sea ramp; dark and low-contrast in the deep ocean.
+
+  # ------------------------------------------------------------------ density
+  - id: gsvi-density
+    name: GSVI Density
+    kind: density
+    colors: ["#0b0d14", "#2a2350", "#5c2f6e", "#9a3f6d", "#d1665e", "#edb35e", "#fff3cf"]
+    source: {type: original, url: "", license: CC0-1.0}
+    tags: [density, dark-background, glow]
+    background: dark
+    notes: Low density is dark, high density glows; intended for dark backgrounds only.
+
+  - id: gsvi-density-ink
+    name: GSVI Density Ink
+    kind: density
+    colors: ["#fff8e7", "#f4c95d", "#d96b62", "#8c3f7d", "#3b2f6b", "#10131a"]
+    source: {type: original, url: "", license: CC0-1.0}
+    tags: [density, print, light-background]
+    background: light
+    notes: Reversed GSVI Density for light backgrounds and print.
+
+  - id: inferno
+    name: inferno
+    kind: density
+    provider: {library: matplotlib, name: inferno}
+    source: {type: external, url: "https://matplotlib.org/stable/users/explain/colors/colormaps.html", license: "Matplotlib licence (BSD-compatible)"}
+    tags: [density, perceptually-uniform, dark-background]
+    background: dark
+    notes: Excellent for density on dark backgrounds; high end saturates to pale yellow.
+
+  - id: magma
+    name: magma
+    kind: density
+    provider: {library: matplotlib, name: magma}
+    source: {type: external, url: "https://matplotlib.org/stable/users/explain/colors/colormaps.html", license: "Matplotlib licence (BSD-compatible)"}
+    tags: [density, perceptually-uniform, dark-background]
+    background: dark
+    notes: Similar to inferno with a cooler black-purple low end.
+
+  - id: dense
+    name: dense
+    kind: density
+    provider: {library: cmocean, name: dense}
+    source: {type: external, url: "https://github.com/matplotlib/cmocean", license: "MIT"}
+    tags: [density, oceanography, perceptually-uniform]
+    background: light
+    notes: cmocean dense; designed for density and other positive-definite fields.

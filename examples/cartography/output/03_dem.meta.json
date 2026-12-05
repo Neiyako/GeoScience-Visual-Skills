@@ -1,0 +1,82 @@
+{
+  "title": "Synthetic terrain - elevation and relief",
+  "preset": "terrain",
+  "preset_file": "design-presets/terrain.yaml",
+  "palettes": {
+    "categorical": "gsvi-earth",
+    "sequential": "gsvi-bathymetry",
+    "diverging": "gsvi-temperature",
+    "cyclic": "gsvi-windrose",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 140.0,
+    "height": 168.0,
+    "preset_width": 183,
+    "preset_height": 110
+  },
+  "dpi": 300,
+  "files": [
+    "examples/cartography/output/03_dem.png",
+    "examples/cartography/output/03_dem.pdf"
+  ],
+  "files_mm": {
+    "03_dem.png": {
+      "width": 140.0,
+      "height": 168.0,
+      "dpi": 300.0
+    },
+    "03_dem.pdf": {
+      "width": 140.0,
+      "height": 168.0
+    }
+  },
+  "qa": "examples/cartography/output/03_dem.qa.json",
+  "meta": {
+    "title": "Synthetic terrain - elevation and relief",
+    "subject": "Hypsometric tint and multidirectional hillshade of a synthetic DEM",
+    "keywords": "hypsometric, hillshade, contours, synthetic DEM, Albers Equal Area, terrain",
+    "projection": "Albers Equal Area (WGS84): central lon 5E, central lat 45N, standard parallels 42.5/47.5N",
+    "hillshade": {
+      "multidirectional": true,
+      "azimuths_deg": [
+        225,
+        270,
+        315,
+        360
+      ],
+      "altitude_deg": 45,
+      "z_factor": 2.0,
+      "contrast_stretch": "2-98 percentile",
+      "blend": "multiply",
+      "blend_alpha": 0.45
+    },
+    "contour_interval_m": 1000.0,
+    "canvas_mm": [
+      140,
+      168
+    ],
+    "scale_bar": "approximate at the central latitude; Albers conic scale varies across the sheet and the helper's ground width uses the lon/lat bounding box",
+    "data": {
+      "synthetic": true,
+      "generator": "synth_dem",
+      "seed": 7,
+      "shape": [
+        520,
+        520
+      ],
+      "extent": [
+        2,
+        8,
+        42,
+        48
+      ],
+      "note": "Synthetic terrain for method demonstration; not a real place.",
+      "units": "m",
+      "provenance": "Synthetic DEM; not a real place"
+    },
+    "script": "examples/cartography/03_dem.py"
+  },
+  "generated_at": "2026-12-05T09:43:51+00:00"
+}

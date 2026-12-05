@@ -1,0 +1,70 @@
+{
+  "title": "Terrain derivatives: slope and aspect",
+  "preset": "terrain",
+  "preset_file": "design-presets/terrain.yaml",
+  "palettes": {
+    "categorical": "gsvi-earth",
+    "sequential": "gsvi-bathymetry",
+    "diverging": "gsvi-temperature",
+    "cyclic": "gsvi-windrose",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 183.0,
+    "height": 150.0,
+    "preset_width": 183,
+    "preset_height": 150
+  },
+  "dpi": 300,
+  "files": [
+    "examples/terrain/output/02_slope_aspect.png",
+    "examples/terrain/output/02_slope_aspect.pdf"
+  ],
+  "files_mm": {
+    "02_slope_aspect.png": {
+      "width": 183.0,
+      "height": 149.9,
+      "dpi": 300.0
+    },
+    "02_slope_aspect.pdf": {
+      "width": 183.0,
+      "height": 150.0
+    }
+  },
+  "qa": "examples/terrain/output/02_slope_aspect.qa.json",
+  "meta": {
+    "title": "Terrain derivatives: slope and aspect",
+    "subject": "Slope, aspect, slope histogram and aspect rose",
+    "keywords": "slope, aspect, DEM, Albers Equal Area, twilight, cividis, aspect rose",
+    "script": "examples/terrain/02_slope_aspect.py",
+    "projection": "Albers Equal Area, central lon 5E, lat 45N, standard parallels 43N/47N; rose is polar, not geographic",
+    "derivatives": {
+      "z_factor": 1.0,
+      "dx_m": 946.5,
+      "dy_m": 1329.5,
+      "aspect_undefined_below_slope_deg": 0.01,
+      "undefined_cells": 4399,
+      "slope_median_deg": 1.48,
+      "slope_max_deg": 10.75
+    },
+    "scale_bar": "approximate; Albers scale varies across the sheet",
+    "data": {
+      "synthetic": true,
+      "generator": "synth_dem",
+      "seed": 7,
+      "shape": [
+        500,
+        500
+      ],
+      "extent": [
+        2.0,
+        8.0,
+        42.0,
+        48.0
+      ],
+      "note": "Synthetic terrain for method demonstration; not a real place."
+    }
+  },
+  "generated_at": "2026-12-05T09:45:14+00:00"
+}

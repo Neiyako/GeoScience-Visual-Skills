@@ -1,0 +1,80 @@
+{
+  "title": "Relief analysis: illumination and slope",
+  "preset": "terrain",
+  "preset_file": "design-presets/terrain.yaml",
+  "palettes": {
+    "categorical": "gsvi-earth",
+    "sequential": "gsvi-bathymetry",
+    "diverging": "gsvi-temperature",
+    "cyclic": "gsvi-windrose",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 183.0,
+    "height": 85.0,
+    "preset_width": 183,
+    "preset_height": 85
+  },
+  "dpi": 300,
+  "files": [
+    "examples/cartography/output/04_hillshade_slope.png",
+    "examples/cartography/output/04_hillshade_slope.pdf"
+  ],
+  "files_mm": {
+    "04_hillshade_slope.png": {
+      "width": 183.0,
+      "height": 84.9,
+      "dpi": 300.0
+    },
+    "04_hillshade_slope.pdf": {
+      "width": 183.0,
+      "height": 85.0
+    }
+  },
+  "qa": "examples/cartography/output/04_hillshade_slope.qa.json",
+  "meta": {
+    "title": "Relief analysis: illumination and slope",
+    "subject": "Two-panel DEM relief: multidirectional hillshade and slope",
+    "keywords": "hillshade, slope, DEM, Albers Equal Area, cividis",
+    "script": "examples/cartography/04_hillshade_slope.py",
+    "projection": "Albers Equal Area, central lon 5E, lat 45N, standard parallels 43N/47N",
+    "hillshade": {
+      "azimuths_deg": [
+        225,
+        270,
+        315,
+        360
+      ],
+      "altitude_deg": 45,
+      "z_factor": 4.0,
+      "vertical_exaggeration": 4.0,
+      "note": "visual layer; x4 stated exaggeration"
+    },
+    "slope": {
+      "z_factor": 1.0,
+      "dx_m": 910.0,
+      "dy_m": 1278.3,
+      "max_deg": 10.78,
+      "contour_30deg": "omitted: no cell reaches 30 deg"
+    },
+    "scale_bar": "approximate; Albers scale varies across the sheet",
+    "data": {
+      "synthetic": true,
+      "generator": "synth_dem",
+      "seed": 7,
+      "shape": [
+        520,
+        520
+      ],
+      "extent": [
+        2.0,
+        8.0,
+        42.0,
+        48.0
+      ],
+      "note": "Synthetic terrain for method demonstration; not a real place."
+    }
+  },
+  "generated_at": "2026-12-05T09:43:54+00:00"
+}

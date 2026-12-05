@@ -1,0 +1,123 @@
+{
+  "title": "华东城市气候的渐变编码（2024）",
+  "preset": "nature",
+  "preset_file": "design-presets/nature.yaml",
+  "palettes": {
+    "categorical": "okabe-ito",
+    "sequential": "batlow",
+    "diverging": "vik",
+    "cyclic": "twilight",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 183.0,
+    "height": 140.0,
+    "preset_width": 89,
+    "preset_height": 60
+  },
+  "dpi": 300,
+  "files": [
+    "examples/real/output/08_east_china_gradient_stats.png",
+    "examples/real/output/08_east_china_gradient_stats.pdf"
+  ],
+  "files_mm": {
+    "08_east_china_gradient_stats.png": {
+      "width": 183.0,
+      "height": 140.0,
+      "dpi": 300.0
+    },
+    "08_east_china_gradient_stats.pdf": {
+      "width": 183.0,
+      "height": 140.0
+    }
+  },
+  "qa": "examples/real/output/08_east_china_gradient_stats.qa.json",
+  "meta": {
+    "title": "华东城市气候的渐变编码（2024）",
+    "subject": "East China 2024 climate with gradient encodings",
+    "keywords": "East China, ERA5, precipitation, seasonal cycle, gradient bar, gradient line, latitude, real data",
+    "script": "examples/real/08_east_china_gradient_stats.py",
+    "figure_mm_actual": {
+      "width": 183,
+      "height": 140
+    },
+    "data": {
+      "synthetic": false,
+      "period": "2024-01-01..2024-12-31",
+      "model": "ERA5 reanalysis via Open-Meteo (9 km grid)",
+      "cities": [
+        {
+          "slug": "shanghai",
+          "name": "上海",
+          "lat": 31.2304,
+          "tmean_annual": 18.19,
+          "precip_annual": 1532.9
+        },
+        {
+          "slug": "nanjing",
+          "name": "南京",
+          "lat": 32.0603,
+          "tmean_annual": 17.43,
+          "precip_annual": 1347.8
+        },
+        {
+          "slug": "hangzhou",
+          "name": "杭州",
+          "lat": 30.2741,
+          "tmean_annual": 19.25,
+          "precip_annual": 1643.3
+        },
+        {
+          "slug": "hefei",
+          "name": "合肥",
+          "lat": 31.8206,
+          "tmean_annual": 17.77,
+          "precip_annual": 1224.0
+        },
+        {
+          "slug": "fuzhou",
+          "name": "福州",
+          "lat": 26.0745,
+          "tmean_annual": 22.41,
+          "precip_annual": 2051.3
+        },
+        {
+          "slug": "nanchang",
+          "name": "南昌",
+          "lat": 28.682,
+          "tmean_annual": 20.05,
+          "precip_annual": 1696.3
+        },
+        {
+          "slug": "jinan",
+          "name": "济南",
+          "lat": 36.6512,
+          "tmean_annual": 15.35,
+          "precip_annual": 571.7
+        },
+        {
+          "slug": "qingdao",
+          "name": "青岛",
+          "lat": 36.0671,
+          "tmean_annual": 14.54,
+          "precip_annual": 1334.7
+        }
+      ],
+      "provenance": {
+        "source": "Open-Meteo Historical Weather API, model=ERA5",
+        "url": "https://open-meteo.com/en/docs/historical-weather-api",
+        "license": "Copernicus Climate Change Service (C3S) / ERA5, CC BY 4.0",
+        "note": "9 km 网格再分析值，不是城市气象站观测；日值按城市查询坐标提取。",
+        "period": "2024-01-01..2024-12-31 (Asia/Shanghai)"
+      },
+      "gradient": {
+        "precip_bars": "within-bar light-to-value on a blue ramp",
+        "monthly_curves": "segment colour = month (seasonal ramp)",
+        "latitude_scatter": "point colour = annual mean temperature",
+        "daily_rolling": "line colour = day of year (seasonal ramp)"
+      }
+    }
+  },
+  "generated_at": "2026-12-05T09:44:27+00:00"
+}

@@ -1,0 +1,31 @@
+schema: gsvi-preset/1
+id: chinese-academic
+name: Chinese Academic
+description: >
+  Chinese-English mixed academic layout: Times New Roman for Latin, Source Han
+  Serif/Songti for CJK, larger base size, and generous leading.
+extends: science
+font:
+  latin: ["Comic Sans MS", "Comic Sans", "Times New Roman", "STIX Two Text", "DejaVu Serif"]
+  cjk: ["Xiaolai", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "STHeiti"]
+  base_size: 10
+  title_size: 12
+  label_size: 11
+  tick_size: 9
+  legend_size: 9
+  panel_size: 13
+  line_spacing: 1.35
+figure:
+  width_mm: 140
+  height_mm: 90
+axes:
+  spines: [left, bottom]
+  tick_direction: out
+  grid: false
+notes:
+  use_for: >
+    Chinese journal figures, 学位论文, 基金申请 and bilingual reports where CJK
+    glyph coverage and mixed-script alignment matter.
+  avoid_for: >
+    Purely English journal submission; CJK fallback fonts add file size and
+    may not embed cleanly in every PDF workflow.

@@ -1,0 +1,5 @@
+# 3D / 4D rendering, isosurfaces, volume rendering and animation.
+-r core.txt
+pyvista>=0.44
+vtk>=9.2
+imageio>=2.34

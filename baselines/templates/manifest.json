@@ -1,0 +1,32 @@
+{
+  "source": "templates",
+  "baseline": "baselines/templates",
+  "images": {
+    "2.5d/output/start.png": {
+      "dhash": "0c1a070d0f872d16",
+      "sha256": "399fc6b063d02888cd8e7d494f29ce8e4e7afbf7ccaca3a33057338d636d5651",
+      "bytes": 221923
+    },
+    "3d/output/start.png": {
+      "dhash": "14428c2f130f46a4",
+      "sha256": "93f8f331915d49f90ed4b9b67af32b748520c53228568d35952067a1c282f33f",
+      "bytes": 454895
+    },
+    "geographic/output/start.png": {
+      "dhash": "0e16161616169696",
+      "sha256": "f9e4a868a91aaed465b58e5b4f8053d15800fe7ce9968cd246bbf0611084b874",
+      "bytes": 234840
+    },
+    "statistical/output/start.png": {
+      "dhash": "93c1c92d2d2d2d2d",
+      "sha256": "b35226d80b93d2e1ddfce3f04d71b950f9ff38ae58f8c74cfaac95568c9aef85",
+      "bytes": 38449
+    },
+    "terrain/output/start.png": {
+      "dhash": "3b4343573313734b",
+      "sha256": "d0d8a9a82f38d26c980110e9f0ff1ec4469596c99977fb3dad8091ff2457fa32",
+      "bytes": 1194543
+    }
+  },
+  "skipped": []
+}

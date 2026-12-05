@@ -1,0 +1,103 @@
+{
+  "title": "华东地形 2.5D（真实 DEM）",
+  "preset": "nature",
+  "preset_file": "design-presets/nature.yaml",
+  "palettes": {
+    "categorical": "okabe-ito",
+    "sequential": "batlow",
+    "diverging": "vik",
+    "cyclic": "twilight",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 183.0,
+    "height": 140.0,
+    "preset_width": 89,
+    "preset_height": 60
+  },
+  "dpi": 300,
+  "files": [
+    "examples/real/output/05_east_china_terrain_2p5d.png",
+    "examples/real/output/05_east_china_terrain_2p5d.pdf"
+  ],
+  "files_mm": {
+    "05_east_china_terrain_2p5d.png": {
+      "width": 183.0,
+      "height": 140.0,
+      "dpi": 300.0
+    },
+    "05_east_china_terrain_2p5d.pdf": {
+      "width": 183.0,
+      "height": 140.0
+    }
+  },
+  "qa": "examples/real/output/05_east_china_terrain_2p5d.qa.json",
+  "meta": {
+    "title": "华东地形 2.5D（真实 DEM）",
+    "subject": "2.5D hypsometric terrain surface of the real East China DEM",
+    "keywords": "East China, DEM, Terrarium, Mapzen, 2.5D terrain, hypsometric, LightSource, vertical exaggeration",
+    "script": "examples/real/05_east_china_terrain_2p5d.py",
+    "vertical_exaggeration": 30.0,
+    "vertical_units": "km (z surface, VE x30), m (colour bar)",
+    "camera": {
+      "elevation_deg": 32,
+      "azimuth_deg": -60,
+      "projection": "orthographic"
+    },
+    "sampling": {
+      "source_shape": [
+        1290,
+        964
+      ],
+      "display_shape": [
+        323,
+        241
+      ],
+      "step": 4,
+      "cell_km": [
+        4.2,
+        5.73
+      ],
+      "rule": "every 4th row/column; lon/lat proportion kept"
+    },
+    "lighting": {
+      "azimuth_deg": 315,
+      "altitude_deg": 45,
+      "vertical_exaggeration": 30.0,
+      "model": "matplotlib.colors.LightSource.hillshade",
+      "blend": "multiply",
+      "blend_alpha": 0.38,
+      "contrast_stretch": "2-98 percentile on land",
+      "note": "true metre spacing; lighting only"
+    },
+    "sea": {
+      "rule": "elev < 0 held at 0 m and painted flat pale blue",
+      "plane_m": 0.0,
+      "note": "not bathymetry; coastline is the land-mask edge"
+    },
+    "data": {
+      "synthetic": false,
+      "source": "Terrarium elevation tiles (Mapzen terrain, AWS Open Data)",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "resolution_m": 1000,
+      "vertical_units": "m (ellipsoidal-ish DEM, no vertical datum correction)",
+      "license": "Terrarium tiles: Mapzen/AWS Open Data; see registry page",
+      "retrieved": "2026-12-05",
+      "extent": [
+        113.0,
+        123.6,
+        22.9,
+        39.6
+      ],
+      "shape": [
+        1290,
+        964
+      ],
+      "land_min_m": 0.0,
+      "land_max_m": 2937.0,
+      "provenance": "DEM: Terrarium/Mapzen (AWS Open Data), ~1 km; 仅地形可视化，非测绘成果"
+    }
+  },
+  "generated_at": "2026-12-05T09:44:05+00:00"
+}

@@ -1,0 +1,254 @@
+{
+  "verdict": "PASS",
+  "counts": {
+    "pass": 15,
+    "warn": 0,
+    "fail": 0,
+    "not_run": 0
+  },
+  "context": {
+    "figure": "examples/multidimensional/output/02_3d_dem.png",
+    "dpi": 300,
+    "meta": {
+      "title": "Synthetic DEM - 3D surface",
+      "subject": "Synthetic DEM surface in local kilometres, VE x10",
+      "keywords": "DEM, terrain, 3D surface, PyVista, vertical exaggeration, hypsometric, synthetic",
+      "script": "examples/multidimensional/02_3d_dem.py",
+      "chart": "3D surface (StructuredGrid)",
+      "engine": "PyVista",
+      "palette": {
+        "sequential": "gsvi-hypsometric"
+      },
+      "vertical_exaggeration": 10.0,
+      "vertical_units": "km (elevation_km x 10)",
+      "horizontal_units": "km (local about 5E, 45N)",
+      "vertical_axis": "z = elevation_km * 10",
+      "camera": "iso, orthographic, zoom 1.05",
+      "camera_position_km": [
+        912.9,
+        912.9,
+        949.4
+      ],
+      "parallel_projection": true,
+      "scalar_bar": "Elevation (m), fixed range over the full grid",
+      "data": {
+        "synthetic": true,
+        "generator": "synth_dem",
+        "seed": 7,
+        "shape": [
+          300,
+          300
+        ],
+        "extent": [
+          2,
+          8,
+          42,
+          48
+        ],
+        "note": "Synthetic terrain for method demonstration; not a real place.",
+        "units": "m",
+        "elevation_range_m": [
+          250.0,
+          7050.0
+        ],
+        "provenance": "Synthetic DEM - fictional terrain"
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "output.file_size",
+      "category": "output",
+      "status": "pass",
+      "message": "file size is 855.8 KiB",
+      "evidence": {
+        "bytes": 876312
+      },
+      "required": true
+    },
+    {
+      "id": "output.format",
+      "category": "output",
+      "status": "pass",
+      "message": "format is PNG",
+      "evidence": {
+        "format": "PNG"
+      },
+      "required": true
+    },
+    {
+      "id": "output.dimensions",
+      "category": "output",
+      "status": "pass",
+      "message": "image is 2400 x 1600 px",
+      "evidence": {
+        "width_px": 2400,
+        "height_px": 1600,
+        "min_width_px": 600
+      },
+      "required": true
+    },
+    {
+      "id": "output.dpi_metadata",
+      "category": "output",
+      "status": "pass",
+      "message": "DPI metadata is 300",
+      "evidence": {
+        "dpi": 299.9994,
+        "source": "info"
+      },
+      "required": true
+    },
+    {
+      "id": "output.dpi_expected",
+      "category": "output",
+      "status": "pass",
+      "message": "DPI 300 vs requested 300",
+      "evidence": {
+        "actual": 299.9994,
+        "expected": 300
+      },
+      "required": true
+    },
+    {
+      "id": "output.dpi_minimum",
+      "category": "output",
+      "status": "pass",
+      "message": "DPI 300 vs minimum 300",
+      "evidence": {
+        "actual": 299.9994,
+        "minimum": 300
+      },
+      "required": true
+    },
+    {
+      "id": "output.color_mode",
+      "category": "output",
+      "status": "pass",
+      "message": "colour mode is RGB",
+      "evidence": {
+        "mode": "RGB"
+      },
+      "required": true
+    },
+    {
+      "id": "visual.ink_coverage",
+      "category": "visual",
+      "status": "pass",
+      "message": "ink covers 22.6% of the image",
+      "evidence": {
+        "ink_fraction": 0.2262
+      },
+      "required": true
+    },
+    {
+      "id": "visual.edge_clipping",
+      "category": "visual",
+      "status": "pass",
+      "message": "no non-uniform ink area touches the canvas edge",
+      "evidence": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.0,
+        "right": 0.0
+      },
+      "required": true
+    },
+    {
+      "id": "visual.blank_band",
+      "category": "visual",
+      "status": "pass",
+      "message": "largest blank band is 10% of the image",
+      "evidence": {
+        "row": 0.102,
+        "column": 0.023
+      },
+      "required": true
+    },
+    {
+      "id": "visual.tonal_contrast",
+      "category": "visual",
+      "status": "pass",
+      "message": "luminance standard deviation is 0.211",
+      "evidence": {
+        "std_luminance": 0.2108
+      },
+      "required": true
+    },
+    {
+      "id": "visual.colour_count",
+      "category": "visual",
+      "status": "pass",
+      "message": "18205 unique colours in the downsampled image",
+      "evidence": {
+        "unique_colours": 18205
+      },
+      "required": true
+    },
+    {
+      "id": "visual.ink_margin",
+      "category": "visual",
+      "status": "pass",
+      "message": "minimum ink margin 3.05 mm at the left edge",
+      "evidence": {
+        "min_mm": 3.05,
+        "nearest_edge": "left",
+        "margins_mm": {
+          "top": 3.47,
+          "bottom": 4.15,
+          "left": 3.05,
+          "right": 4.83
+        },
+        "margins_px": {
+          "top": 41,
+          "bottom": 49,
+          "left": 36,
+          "right": 57
+        },
+        "warn_mm": 1.5,
+        "fail_mm": 0.5,
+        "threshold": 8
+      },
+      "required": true
+    },
+    {
+      "id": "visual.min_font_size",
+      "category": "visual",
+      "status": "pass",
+      "message": "all 6 registered text entry(ies) are at or above 4.5 pt",
+      "evidence": {
+        "hard_min_pt": 4.5,
+        "below_hard_min": [],
+        "sizes_pt": {
+          "title": 7.2,
+          "vertical exaggeration note": 6.24,
+          "scalar bar title": 6.24,
+          "scalar bar tick labels": 6.24,
+          "axis titles and z tick labels": 6.24,
+          "footnote": 6.24
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "visual.small_font_warning",
+      "category": "visual",
+      "status": "pass",
+      "message": "all 6 registered text entry(ies) are at or above 6 pt",
+      "evidence": {
+        "min_text_pt": 6.0,
+        "small": [],
+        "sizes_pt": {
+          "title": 7.2,
+          "vertical exaggeration note": 6.24,
+          "scalar bar title": 6.24,
+          "scalar bar tick labels": 6.24,
+          "axis titles and z tick labels": 6.24,
+          "footnote": 6.24
+        }
+      },
+      "required": true
+    }
+  ],
+  "generated_at": "2026-12-05T09:46:03+00:00"
+}

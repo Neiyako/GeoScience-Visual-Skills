@@ -1,0 +1,54 @@
+{
+  "title": "Starter terrain map",
+  "preset": "terrain",
+  "preset_file": "design-presets/terrain.yaml",
+  "palettes": {
+    "categorical": "gsvi-earth",
+    "sequential": "gsvi-bathymetry",
+    "diverging": "gsvi-temperature",
+    "cyclic": "gsvi-windrose",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 183.0,
+    "height": 110.0,
+    "preset_width": 183,
+    "preset_height": 110
+  },
+  "dpi": 300,
+  "files": [
+    "templates/terrain/output/start.png",
+    "templates/terrain/output/start.pdf"
+  ],
+  "files_mm": {
+    "start.png": {
+      "width": 183.0,
+      "height": 110.0,
+      "dpi": 300.0
+    },
+    "start.pdf": {
+      "width": 183.0,
+      "height": 110.0
+    }
+  },
+  "qa": "templates/terrain/output/start.qa.json",
+  "meta": {
+    "title": "Starter terrain map",
+    "synthetic": true,
+    "generator": "synth_dem",
+    "seed": 7,
+    "shape": [
+      400,
+      400
+    ],
+    "extent": [
+      2.0,
+      8.0,
+      42.0,
+      48.0
+    ],
+    "note": "Synthetic terrain for method demonstration; not a real place."
+  },
+  "generated_at": "2026-12-05T09:45:28+00:00"
+}

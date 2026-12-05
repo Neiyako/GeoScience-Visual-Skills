@@ -1,0 +1,51 @@
+{
+  "title": "Trend forecast with expanding uncertainty",
+  "preset": "science",
+  "preset_file": "design-presets/science.yaml",
+  "palettes": {
+    "categorical": "okabe-ito",
+    "sequential": "batlow",
+    "diverging": "vik",
+    "cyclic": "twilight",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 89.0,
+    "height": 65.0,
+    "preset_width": 89,
+    "preset_height": 65
+  },
+  "dpi": 300,
+  "files": [
+    "examples/statistical/output/06_uncertainty_forecast.png",
+    "examples/statistical/output/06_uncertainty_forecast.pdf"
+  ],
+  "files_mm": {
+    "06_uncertainty_forecast.png": {
+      "width": 89.0,
+      "height": 64.9,
+      "dpi": 300.0
+    },
+    "06_uncertainty_forecast.pdf": {
+      "width": 89.0,
+      "height": 65.0
+    }
+  },
+  "qa": "examples/statistical/output/06_uncertainty_forecast.qa.json",
+  "meta": {
+    "title": "Trend forecast with expanding uncertainty",
+    "script": "examples/statistical/06_uncertainty_forecast.py",
+    "keywords": "forecast fan, uncertainty, sensor series, expanding interval",
+    "data": {
+      "generator": "sensor_series",
+      "n": 365,
+      "n_sensors": 1,
+      "sensor": "Sensor 1",
+      "seed": 103,
+      "fit_days": 270,
+      "forecast_days": 95
+    }
+  },
+  "generated_at": "2026-12-05T09:44:56+00:00"
+}

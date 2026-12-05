@@ -1,0 +1,61 @@
+{
+  "title": "Synthetic river network and stations",
+  "preset": "cartography",
+  "preset_file": "design-presets/cartography.yaml",
+  "palettes": {
+    "categorical": "gsvi-earth",
+    "sequential": "gsvi-monsoon",
+    "diverging": "gsvi-temperature",
+    "cyclic": "gsvi-windrose",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 183.0,
+    "height": 120.0,
+    "preset_width": 183,
+    "preset_height": 120
+  },
+  "dpi": 300,
+  "files": [
+    "examples/cartography/output/02_rivers_lakes.png",
+    "examples/cartography/output/02_rivers_lakes.pdf"
+  ],
+  "files_mm": {
+    "02_rivers_lakes.png": {
+      "width": 183.0,
+      "height": 120.0,
+      "dpi": 300.0
+    },
+    "02_rivers_lakes.pdf": {
+      "width": 183.0,
+      "height": 120.0
+    }
+  },
+  "qa": "examples/cartography/output/02_rivers_lakes.qa.json",
+  "meta": {
+    "title": "Synthetic river network and stations",
+    "subject": "Hydrography and station network on a fictional island",
+    "keywords": "hydrography, rivers, lakes, stations, Albers, synthetic",
+    "script": "examples/cartography/02_rivers_lakes.py",
+    "projection": "Albers Equal Area (central meridian 5E, standard parallels 40N/50N)",
+    "figure_mm_actual": {
+      "width": 183,
+      "height": 120
+    },
+    "palette_subset_used": {
+      "gsvi-earth": [
+        0,
+        1,
+        2
+      ]
+    },
+    "data": {
+      "synthetic": true,
+      "generators": [
+        "synthetic_geography(seed=31)"
+      ]
+    }
+  },
+  "generated_at": "2026-12-05T09:43:47+00:00"
+}

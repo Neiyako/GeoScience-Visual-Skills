@@ -1,0 +1,45 @@
+schema: gsvi-preset/1
+id: 3d
+name: 3D Scientific
+description: >
+  Clean white studio for 3D surfaces, volumes and point clouds: no 2D chart
+  frame, soft neutral grid, strong scalar bar and readable lighting.
+extends: minimal
+font:
+  base_size: 8
+  title_size: 11
+  label_size: 9
+  tick_size: 8
+  legend_size: 8
+  panel_size: 12
+figure:
+  width_mm: 160
+  height_mm: 110
+  facecolor: "#ffffff"
+axes:
+  facecolor: "#ffffff"
+  edgecolor: "#777777"
+  linewidth_pt: 0.5
+  spines: []
+  grid: true
+  grid_color: "#e6e6e6"
+  grid_linewidth_pt: 0.5
+palette:
+  sequential: batlow
+  diverging: vik
+  density: inferno
+  terrain: gsvi-hypsometric
+lines:
+  width_pt: 1.0
+  markersize_pt: 3.0
+colorbar:
+  outline: false
+  shrink: 0.75
+  aspect: 20
+notes:
+  use_for: >
+    PyVista/VTK surfaces, isosurfaces, volume rendering and point clouds on a
+    white background.
+  avoid_for: >
+    Flat statistical charts; quantitative plots where perspective would
+    distort comparisons.

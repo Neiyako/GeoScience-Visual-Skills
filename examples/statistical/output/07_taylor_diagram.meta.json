@@ -1,0 +1,49 @@
+{
+  "title": "Model-observation agreement",
+  "preset": "nature",
+  "preset_file": "design-presets/nature.yaml",
+  "palettes": {
+    "categorical": "okabe-ito",
+    "sequential": "batlow",
+    "diverging": "vik",
+    "cyclic": "twilight",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 120.0,
+    "height": 105.0,
+    "preset_width": 89,
+    "preset_height": 60
+  },
+  "dpi": 300,
+  "files": [
+    "examples/statistical/output/07_taylor_diagram.png",
+    "examples/statistical/output/07_taylor_diagram.pdf"
+  ],
+  "files_mm": {
+    "07_taylor_diagram.png": {
+      "width": 120.0,
+      "height": 105.0,
+      "dpi": 300.0
+    },
+    "07_taylor_diagram.pdf": {
+      "width": 120.0,
+      "height": 105.0
+    }
+  },
+  "qa": "examples/statistical/output/07_taylor_diagram.qa.json",
+  "meta": {
+    "title": "Model-observation agreement",
+    "subject": "Taylor diagram comparing four models with observations",
+    "keywords": "Taylor diagram, model evaluation, correlation, standard deviation, RMS, synthetic",
+    "script": "examples/statistical/07_taylor_diagram.py",
+    "data": {
+      "generator": "model_ensemble",
+      "n": 140,
+      "seed": 109,
+      "synthetic": true
+    }
+  },
+  "generated_at": "2026-12-05T09:44:58+00:00"
+}

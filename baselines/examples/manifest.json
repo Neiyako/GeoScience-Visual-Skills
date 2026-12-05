@@ -1,0 +1,152 @@
+{
+  "source": "examples",
+  "baseline": "baselines/examples",
+  "images": {
+    "bad-practices/output/01_bad_vs_good.png": {
+      "dhash": "234b5b651b1b3b5b",
+      "sha256": "19e17433f74359f187de42707cd6c8674062893bd12e03b6dba38291523d7947",
+      "bytes": 292238
+    },
+    "cartography/output/01_admin_units.png": {
+      "dhash": "0e060e9d8d0e8e16",
+      "sha256": "afcba3ef77cc37a963d4af1514c79fedef25df020609509ff5771547aca5026f",
+      "bytes": 317353
+    },
+    "cartography/output/02_rivers_lakes.png": {
+      "dhash": "1e5719353d365e1e",
+      "sha256": "e1caf0e654f5776971372c41ad23faa045da664ad916fd755c89f433342be0fb",
+      "bytes": 349646
+    },
+    "cartography/output/03_dem.png": {
+      "dhash": "17272b6b3713636b",
+      "sha256": "5712deb2c7820282ad599f77af6697036b32901ed22ecf38274a1d99bb531365",
+      "bytes": 1670054
+    },
+    "cartography/output/04_hillshade_slope.png": {
+      "dhash": "1731313131131333",
+      "sha256": "382f786ec86235e8fd258a660085b0a8c18ea0fc2a2ccc59a546fd18cb3f6481",
+      "bytes": 944975
+    },
+    "cartography/output/05_precipitation.png": {
+      "dhash": "0714260605093915",
+      "sha256": "cf857157f8e0b7a2d280d69a9f07448ebe5ba45329166c00eae9d90186d7756f",
+      "bytes": 403555
+    },
+    "cartography/output/06_temperature_anomaly.png": {
+      "dhash": "0d2e2b3b3b366669",
+      "sha256": "62a1788c0854ff9190993a2d9e8ccb8d6ddc63b645a77cdd621abafaa9eb8e12",
+      "bytes": 542535
+    },
+    "cartography/output/07_multi_region.png": {
+      "dhash": "333313333335730b",
+      "sha256": "456a8d2f8303dd8301311c4e1e2bcef56542366298423f687b352b8c43c65bd7",
+      "bytes": 234806
+    },
+    "cartography/output/08_inset_locator.png": {
+      "dhash": "49193b7331333b1e",
+      "sha256": "adccd5d673520c2d8954ada4ec684241b86e35fe62ec1d791e756a5bf31a8f32",
+      "bytes": 263972
+    },
+    "excellent/output/01_panel_2x2.png": {
+      "dhash": "9433337591b36132",
+      "sha256": "912289ac4ba40a51b9a4229545073f39cc0fedd562db840b10d54ae032af1fa4",
+      "bytes": 940765
+    },
+    "excellent/output/02_panel_2x3.png": {
+      "dhash": "4e4949494d4d4d69",
+      "sha256": "053ead9818815dbbe1d8b79f589b400b5a43e6dcd76aa52439e53c4f0147c178",
+      "bytes": 862474
+    },
+    "multidimensional/output/01_2p5d_terrain.png": {
+      "dhash": "26589f36260d4827",
+      "sha256": "467c6e6ebec1209a813f50518441f0d1749a2deef30f0b3a151e785567768147",
+      "bytes": 364519
+    },
+    "multidimensional/output/02_3d_dem.png": {
+      "dhash": "15419c2e138e0c32",
+      "sha256": "51f1f3fe7d6e48bd6c991c868984d1eb8b6d060ad6213264aee5add234afb1ce",
+      "bytes": 876312
+    },
+    "multidimensional/output/03_isosurface.png": {
+      "dhash": "0e164a4e6d2cd149",
+      "sha256": "35582217fe9bd24501016771704bbe17044eecd153c63afe6c99aa70dc9c9229",
+      "bytes": 314032
+    },
+    "multidimensional/output/04_volume_rendering.png": {
+      "dhash": "1601314c0c24146c",
+      "sha256": "045660dced1ba29660efd5ebdaa9948f783f49bd44d50914313f2ca38e8d9637",
+      "bytes": 256948
+    },
+    "multidimensional/output/05_animation.gif": {
+      "dhash": "340c0e0f0e0e0c08",
+      "sha256": "65ece0b4645c4e814c222fb76e596dad309ed684b6120ff528cc689292778ab2",
+      "bytes": 5133448
+    },
+    "multidimensional/output/05_animation.png": {
+      "dhash": "3e0c0e0e0e0e0c0c",
+      "sha256": "2d21c5db23f8217f079cb98c401cd7f439547e3b1cf65cf7c60448e924475e4e",
+      "bytes": 419331
+    },
+    "statistical/output/01_gradient_bar.png": {
+      "dhash": "47030306070c0d26",
+      "sha256": "1c04a6c9094faa5cc6adb751ce50d8fa4bd1330bbf4219591010ca87a0708a73",
+      "bytes": 85342
+    },
+    "statistical/output/02_gradient_line.png": {
+      "dhash": "726081c66c98d48d",
+      "sha256": "a2f8b16e8de225994620f5113de4933c856e959a4e15d6c8dc1cccd3fe75e9b5",
+      "bytes": 234678
+    },
+    "statistical/output/03_gradient_scatter.png": {
+      "dhash": "1761868cb870510d",
+      "sha256": "d1faaba0ee85135a2b592845832097fe3c4f27cf931342e42f345cd1f6e905d2",
+      "bytes": 112872
+    },
+    "statistical/output/04_gradient_violin.png": {
+      "dhash": "9381c949696c2d2d",
+      "sha256": "498ae1083f2169baaba51e64168370a1bf15f0894c0d6e0e0f704657ad99ec89",
+      "bytes": 124722
+    },
+    "statistical/output/05_gradient_correlation.png": {
+      "dhash": "0f213d3c3c2f172a",
+      "sha256": "f20221fca7c2e4b7df9bb21e7cf5760ece3a17b0bc5f05728839179a30f876dc",
+      "bytes": 113554
+    },
+    "statistical/output/06_uncertainty_forecast.png": {
+      "dhash": "656189e1249cc12b",
+      "sha256": "08b49f31cf03472625dbfb697a515ec3afd2735b24bf73e6516761320ee51c60",
+      "bytes": 121941
+    },
+    "statistical/output/07_taylor_diagram.png": {
+      "dhash": "1e2c362b2326ccca",
+      "sha256": "83a657f26c451ff9e6de13568f041acaf33e04333795e0e3b219573daf912a68",
+      "bytes": 186047
+    },
+    "statistical/output/08_hovmoller.png": {
+      "dhash": "0c69634b53474449",
+      "sha256": "b6ba3113e8200191f8a4f3a83041f8d0bde7e237b292c019b991d92d61ec89bd",
+      "bytes": 332104
+    },
+    "statistical/output/09_journal_palette_panel.png": {
+      "dhash": "8c90777733333133",
+      "sha256": "db3093b1f2a1ab68c763be64cc9a174c05a6046e40359932e1420ae5e67f9f3b",
+      "bytes": 354513
+    },
+    "terrain/output/01_relief_map.png": {
+      "dhash": "2727434b27136363",
+      "sha256": "2f454a1c1a4eeb7e39d5a39edd7afb45297274415debffc8e7083f39c917fb63",
+      "bytes": 1505854
+    },
+    "terrain/output/02_slope_aspect.png": {
+      "dhash": "191b3919c3d37373",
+      "sha256": "cae2fb009d95709555953106e0d2c97d26b987cda78db0b563ff670bf37596f1",
+      "bytes": 1375746
+    },
+    "terrain/output/03_profiles.png": {
+      "dhash": "1736343e3e763713",
+      "sha256": "6e4f09447130b17d7685dda490ee4e818f4812ce1e639fcdb772a7c1bb56e1e4",
+      "bytes": 771620
+    }
+  },
+  "skipped": []
+}

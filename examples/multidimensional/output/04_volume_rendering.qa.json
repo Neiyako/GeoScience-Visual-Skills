@@ -1,0 +1,298 @@
+{
+  "verdict": "PASS",
+  "counts": {
+    "pass": 15,
+    "warn": 0,
+    "fail": 0,
+    "not_run": 0
+  },
+  "context": {
+    "figure": "examples/multidimensional/output/04_volume_rendering.png",
+    "dpi": 300,
+    "meta": {
+      "title": "Synthetic scalar field - volume rendering",
+      "subject": "PyVista composite volume rendering; cividis; VE x1",
+      "keywords": "volume rendering, PyVista, synthetic, scalar field",
+      "data": {
+        "synthetic": true,
+        "generator": "volume_field",
+        "seed": 23,
+        "shape": [
+          80,
+          80,
+          80
+        ],
+        "units": "km (x, y, z); field a.u.",
+        "vertical_exaggeration": 1.0,
+        "voxel_size_km": 0.0253,
+        "clipped_below_au": 0.12
+      },
+      "engine": "PyVista 0.49.3",
+      "palette": "cividis",
+      "transfer_function": [
+        [
+          0.12,
+          0.0
+        ],
+        [
+          0.197,
+          0.0
+        ],
+        [
+          0.275,
+          0.0
+        ],
+        [
+          0.352,
+          0.01
+        ],
+        [
+          0.429,
+          0.02
+        ],
+        [
+          0.506,
+          0.04
+        ],
+        [
+          0.584,
+          0.07
+        ],
+        [
+          0.661,
+          0.12
+        ],
+        [
+          0.738,
+          0.2
+        ],
+        [
+          0.815,
+          0.38
+        ],
+        [
+          0.893,
+          0.88
+        ],
+        [
+          0.97,
+          1.0
+        ]
+      ],
+      "camera": {
+        "projection": "orthographic",
+        "position": [
+          3.2,
+          2.0,
+          2.7
+        ],
+        "focal_point": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "view_up": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "output.file_size",
+      "category": "output",
+      "status": "pass",
+      "message": "file size is 250.9 KiB",
+      "evidence": {
+        "bytes": 256948
+      },
+      "required": true
+    },
+    {
+      "id": "output.format",
+      "category": "output",
+      "status": "pass",
+      "message": "format is PNG",
+      "evidence": {
+        "format": "PNG"
+      },
+      "required": true
+    },
+    {
+      "id": "output.dimensions",
+      "category": "output",
+      "status": "pass",
+      "message": "image is 2400 x 1600 px",
+      "evidence": {
+        "width_px": 2400,
+        "height_px": 1600,
+        "min_width_px": 600
+      },
+      "required": true
+    },
+    {
+      "id": "output.dpi_metadata",
+      "category": "output",
+      "status": "pass",
+      "message": "DPI metadata is 300",
+      "evidence": {
+        "dpi": 299.9994,
+        "source": "info"
+      },
+      "required": true
+    },
+    {
+      "id": "output.dpi_expected",
+      "category": "output",
+      "status": "pass",
+      "message": "DPI 300 vs requested 300",
+      "evidence": {
+        "actual": 299.9994,
+        "expected": 300
+      },
+      "required": true
+    },
+    {
+      "id": "output.dpi_minimum",
+      "category": "output",
+      "status": "pass",
+      "message": "DPI 300 vs minimum 300",
+      "evidence": {
+        "actual": 299.9994,
+        "minimum": 300
+      },
+      "required": true
+    },
+    {
+      "id": "output.color_mode",
+      "category": "output",
+      "status": "pass",
+      "message": "colour mode is RGB",
+      "evidence": {
+        "mode": "RGB"
+      },
+      "required": true
+    },
+    {
+      "id": "visual.ink_coverage",
+      "category": "visual",
+      "status": "pass",
+      "message": "ink covers 7.7% of the image",
+      "evidence": {
+        "ink_fraction": 0.0769
+      },
+      "required": true
+    },
+    {
+      "id": "visual.edge_clipping",
+      "category": "visual",
+      "status": "pass",
+      "message": "no non-uniform ink area touches the canvas edge",
+      "evidence": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.001,
+        "right": 0.0
+      },
+      "required": true
+    },
+    {
+      "id": "visual.blank_band",
+      "category": "visual",
+      "status": "pass",
+      "message": "largest blank band is 4% of the image",
+      "evidence": {
+        "row": 0.032,
+        "column": 0.036
+      },
+      "required": true
+    },
+    {
+      "id": "visual.tonal_contrast",
+      "category": "visual",
+      "status": "pass",
+      "message": "luminance standard deviation is 0.092",
+      "evidence": {
+        "std_luminance": 0.0917
+      },
+      "required": true
+    },
+    {
+      "id": "visual.colour_count",
+      "category": "visual",
+      "status": "pass",
+      "message": "4177 unique colours in the downsampled image",
+      "evidence": {
+        "unique_colours": 4177
+      },
+      "required": true
+    },
+    {
+      "id": "visual.ink_margin",
+      "category": "visual",
+      "status": "pass",
+      "message": "minimum ink margin 2.46 mm at the left edge",
+      "evidence": {
+        "min_mm": 2.46,
+        "nearest_edge": "left",
+        "margins_mm": {
+          "top": 3.56,
+          "bottom": 2.88,
+          "left": 2.46,
+          "right": 7.2
+        },
+        "margins_px": {
+          "top": 42,
+          "bottom": 34,
+          "left": 29,
+          "right": 85
+        },
+        "warn_mm": 1.5,
+        "fail_mm": 0.5,
+        "threshold": 8
+      },
+      "required": true
+    },
+    {
+      "id": "visual.min_font_size",
+      "category": "visual",
+      "status": "pass",
+      "message": "all 6 registered text entry(ies) are at or above 4.5 pt",
+      "evidence": {
+        "hard_min_pt": 4.5,
+        "below_hard_min": [],
+        "sizes_pt": {
+          "title": 6.72,
+          "scalar bar title": 6.24,
+          "scalar bar tick labels": 6.24,
+          "axis titles and z tick labels": 6.24,
+          "x/y tick labels": 6.24,
+          "footnote": 6.24
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "visual.small_font_warning",
+      "category": "visual",
+      "status": "pass",
+      "message": "all 6 registered text entry(ies) are at or above 6 pt",
+      "evidence": {
+        "min_text_pt": 6.0,
+        "small": [],
+        "sizes_pt": {
+          "title": 6.72,
+          "scalar bar title": 6.24,
+          "scalar bar tick labels": 6.24,
+          "axis titles and z tick labels": 6.24,
+          "x/y tick labels": 6.24,
+          "footnote": 6.24
+        }
+      },
+      "required": true
+    }
+  ],
+  "generated_at": "2026-12-05T09:46:08+00:00"
+}

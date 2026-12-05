@@ -1,0 +1,142 @@
+{
+  "title": "Synthetic scalar field - isosurfaces",
+  "dpi": 300,
+  "figure_mm": {
+    "width": 203.2,
+    "height": 135.5
+  },
+  "files_mm": {
+    "03_isosurface.png": {
+      "width": 203.2,
+      "height": 135.5,
+      "dpi": 300.0
+    }
+  },
+  "file": "examples/multidimensional/output/03_isosurface.png",
+  "meta": {
+    "title": "Synthetic scalar field - isosurfaces",
+    "script": "examples/multidimensional/03_isosurface.py",
+    "subject": "PyVista isosurfaces, unit-spacing index grid, VE 1x",
+    "keywords": "isosurface; scalar field; PyVista; synthetic; 3D",
+    "data": {
+      "synthetic": true,
+      "generator": "volume_field",
+      "seed": 23,
+      "shape": [
+        72,
+        72,
+        72
+      ]
+    },
+    "units": "a.u. (arbitrary units)",
+    "vertical_exaggeration": 1.0,
+    "grid": {
+      "origin": [
+        -1.0,
+        -1.0,
+        0.0
+      ],
+      "spacing": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "isosurfaces": [
+      {
+        "level": 0.35,
+        "opacity": 0.55,
+        "colour": "#4F7580",
+        "rendered_colour": "#657C82"
+      },
+      {
+        "level": 0.65,
+        "opacity": 0.85,
+        "colour": "#EB965E",
+        "rendered_colour": "#776A5B"
+      }
+    ],
+    "field_range": [
+      -0.13,
+      0.94
+    ],
+    "level_key": "two-entry key with rendered swatches; field range stated separately",
+    "surface_smoothing": {
+      "method": "laplacian+taubin",
+      "n_iter": [
+        20,
+        10
+      ],
+      "relaxation_factor": 0.02,
+      "pass_band": 0.1,
+      "decimate": null,
+      "min_component_cells": 100,
+      "geometry_audit": {
+        "before": {
+          "0.35": {
+            "area": 4765.9,
+            "components": 1,
+            "component_areas": [
+              4765.9
+            ],
+            "open_edges": 0
+          },
+          "0.65": {
+            "area": 1539.5,
+            "components": 2,
+            "component_areas": [
+              971.2,
+              568.3
+            ],
+            "open_edges": 0
+          }
+        },
+        "after": {
+          "0.35": {
+            "area": 4189.2,
+            "components": 1,
+            "component_areas": [
+              4189.2
+            ],
+            "open_edges": 0
+          },
+          "0.65": {
+            "area": 1352.0,
+            "components": 2,
+            "component_areas": [
+              840.8,
+              511.3
+            ],
+            "open_edges": 0
+          }
+        }
+      },
+      "note": "display-only light smoothing; no decimation; 0.65 keeps both closed cores, area retention >85%"
+    },
+    "palette": "journal-earth-iso",
+    "camera": {
+      "position": [
+        -37.8,
+        164.71,
+        116.3
+      ],
+      "focal_point": [
+        34.94,
+        32.44,
+        34.29
+      ],
+      "view_up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "projection": "perspective",
+      "zoom": 0.74,
+      "window_center": [
+        0.0,
+        -0.08
+      ]
+    }
+  },
+  "generated_at": "2026-12-05T09:46:06+00:00"
+}

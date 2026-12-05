@@ -1,0 +1,35 @@
+schema: gsvi-preset/1
+id: minimal
+name: Modern Minimal
+description: >
+  Airy editorial style: fewer rules, lighter ink, more whitespace, larger
+  canvas for screen and slide use.
+extends: nature
+font:
+  base_size: 8
+  title_size: 11
+  label_size: 9
+  tick_size: 8
+  legend_size: 8
+  panel_size: 12
+figure:
+  width_mm: 120
+  height_mm: 75
+axes:
+  edgecolor: "#666666"
+  linewidth_pt: 0.5
+  spines: [left, bottom]
+  grid: false
+  tick_length_pt: 2.5
+lines:
+  width_pt: 0.8
+  widths_pt: [0.7, 0.9, 1.1, 1.4]
+ink:
+  primary: "#222222"
+  secondary: "#555555"
+  muted: "#999999"
+notes:
+  use_for: >
+    Slides, reports and editorial figures where whitespace carries hierarchy.
+  avoid_for: >
+    Dense comparison panels where shared frames help alignment.

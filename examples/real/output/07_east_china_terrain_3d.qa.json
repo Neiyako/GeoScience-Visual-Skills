@@ -1,0 +1,281 @@
+{
+  "verdict": "PASS",
+  "counts": {
+    "pass": 15,
+    "warn": 0,
+    "fail": 0,
+    "not_run": 0
+  },
+  "context": {
+    "figure": "examples/real/output/07_east_china_terrain_3d.png",
+    "dpi": 300,
+    "meta": {
+      "title": "East China terrain - 3D surface (VE x60)",
+      "subject": "East China terrain from a real Terrarium DEM, cropped to 114.5-121.5 E / 24.5-35.5 N, 3D surface in local km, VE x60",
+      "keywords": "DEM, East China, terrain, 3D surface, PyVista, vertical exaggeration, Terrarium, Mapzen, AWS Open Data",
+      "script": "examples/real/07_east_china_terrain_3d.py",
+      "chart": "3D surface (StructuredGrid)",
+      "engine": "PyVista",
+      "palette": {
+        "terrain": "custom bright hypsometric (0 m pale yellow-green, 1500 m brown, top white) on #e8e8e8 sea plane"
+      },
+      "vertical_exaggeration": 60.0,
+      "vertical_units": "km (elevation_km x 60)",
+      "horizontal_units": "km (local, origin at cropped extent centre; cos(lat) scaling)",
+      "vertical_axis": "z = max(elevation_m, 0) / 1000 * 60",
+      "horizontal_origin": {
+        "lon": 117.99730010384215,
+        "lat": 29.999767261442976
+      },
+      "camera": "oblique orthographic, azimuth 135 deg, elevation 25 deg, zoom 1.87",
+      "camera_position_km": [
+        -2356.9,
+        2356.9,
+        1601.8
+      ],
+      "parallel_projection": true,
+      "scalar_bar": "Elevation (m), 0 to 2000 m; sea surface grey at 0 m",
+      "data": {
+        "source": "Terrarium elevation tiles (Mapzen terrain, AWS Open Data)",
+        "url": "https://registry.opendata.aws/terrain-tiles/",
+        "license": "Terrarium tiles: Mapzen/AWS Open Data; see registry page",
+        "retrieved": "2026-12-05",
+        "original_shape": [
+          1290,
+          964
+        ],
+        "crop_requested": [
+          114.5,
+          121.5,
+          24.5,
+          35.5
+        ],
+        "extent": [
+          114.4969885773624,
+          121.4976116303219,
+          24.493560899922418,
+          35.50597362296354
+        ],
+        "downsample_stride": 2,
+        "shape": [
+          426,
+          319
+        ],
+        "approximate_resolution_m": 1000,
+        "units": "m",
+        "source_elevation_range_m": [
+          -2199.0,
+          2937.0
+        ],
+        "cropped_elevation_range_m": [
+          -97.0,
+          1586.0
+        ],
+        "shown_range_m": [
+          0.0,
+          2000.0
+        ],
+        "sea_fraction_before_clip": 0.1548,
+        "land_cells_plotted": 115310,
+        "sea_treatment": "negative elevations omitted from the land mesh; a flat, unlit #e8e8e8 sea plane sits at 0 m",
+        "provenance": "Cached Terrarium/Mapzen tiles; visualization only, coastlines are not authoritative."
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "output.file_size",
+      "category": "output",
+      "status": "pass",
+      "message": "file size is 1078.4 KiB",
+      "evidence": {
+        "bytes": 1104282
+      },
+      "required": true
+    },
+    {
+      "id": "output.format",
+      "category": "output",
+      "status": "pass",
+      "message": "format is PNG",
+      "evidence": {
+        "format": "PNG"
+      },
+      "required": true
+    },
+    {
+      "id": "output.dimensions",
+      "category": "output",
+      "status": "pass",
+      "message": "image is 2400 x 1600 px",
+      "evidence": {
+        "width_px": 2400,
+        "height_px": 1600,
+        "min_width_px": 600
+      },
+      "required": true
+    },
+    {
+      "id": "output.dpi_metadata",
+      "category": "output",
+      "status": "pass",
+      "message": "DPI metadata is 300",
+      "evidence": {
+        "dpi": 299.9994,
+        "source": "info"
+      },
+      "required": true
+    },
+    {
+      "id": "output.dpi_expected",
+      "category": "output",
+      "status": "pass",
+      "message": "DPI 300 vs requested 300",
+      "evidence": {
+        "actual": 299.9994,
+        "expected": 300
+      },
+      "required": true
+    },
+    {
+      "id": "output.dpi_minimum",
+      "category": "output",
+      "status": "pass",
+      "message": "DPI 300 vs minimum 300",
+      "evidence": {
+        "actual": 299.9994,
+        "minimum": 300
+      },
+      "required": true
+    },
+    {
+      "id": "output.color_mode",
+      "category": "output",
+      "status": "pass",
+      "message": "colour mode is RGB",
+      "evidence": {
+        "mode": "RGB"
+      },
+      "required": true
+    },
+    {
+      "id": "visual.ink_coverage",
+      "category": "visual",
+      "status": "pass",
+      "message": "ink covers 27.1% of the image",
+      "evidence": {
+        "ink_fraction": 0.2705
+      },
+      "required": true
+    },
+    {
+      "id": "visual.edge_clipping",
+      "category": "visual",
+      "status": "pass",
+      "message": "no non-uniform ink area touches the canvas edge",
+      "evidence": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.016,
+        "right": 0.0
+      },
+      "required": true
+    },
+    {
+      "id": "visual.blank_band",
+      "category": "visual",
+      "status": "pass",
+      "message": "largest blank band is 11% of the image",
+      "evidence": {
+        "row": 0.11,
+        "column": 0.034
+      },
+      "required": true
+    },
+    {
+      "id": "visual.tonal_contrast",
+      "category": "visual",
+      "status": "pass",
+      "message": "luminance standard deviation is 0.120",
+      "evidence": {
+        "std_luminance": 0.1198
+      },
+      "required": true
+    },
+    {
+      "id": "visual.colour_count",
+      "category": "visual",
+      "status": "pass",
+      "message": "14390 unique colours in the downsampled image",
+      "evidence": {
+        "unique_colours": 14390
+      },
+      "required": true
+    },
+    {
+      "id": "visual.ink_margin",
+      "category": "visual",
+      "status": "pass",
+      "message": "minimum ink margin 2.03 mm at the left edge",
+      "evidence": {
+        "min_mm": 2.03,
+        "nearest_edge": "left",
+        "margins_mm": {
+          "top": 3.05,
+          "bottom": 4.83,
+          "left": 2.03,
+          "right": 7.03
+        },
+        "margins_px": {
+          "top": 36,
+          "bottom": 57,
+          "left": 24,
+          "right": 83
+        },
+        "warn_mm": 1.5,
+        "fail_mm": 0.5,
+        "threshold": 8
+      },
+      "required": true
+    },
+    {
+      "id": "visual.min_font_size",
+      "category": "visual",
+      "status": "pass",
+      "message": "all 6 registered text entry(ies) are at or above 4.5 pt",
+      "evidence": {
+        "hard_min_pt": 4.5,
+        "below_hard_min": [],
+        "sizes_pt": {
+          "title": 7.2,
+          "subtitle": 6.24,
+          "scalar bar title": 6.24,
+          "scalar bar tick labels": 6.24,
+          "axis titles": 6.24,
+          "source note": 6.24
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "visual.small_font_warning",
+      "category": "visual",
+      "status": "pass",
+      "message": "all 6 registered text entry(ies) are at or above 6 pt",
+      "evidence": {
+        "min_text_pt": 6.0,
+        "small": [],
+        "sizes_pt": {
+          "title": 7.2,
+          "subtitle": 6.24,
+          "scalar bar title": 6.24,
+          "scalar bar tick labels": 6.24,
+          "axis titles": 6.24,
+          "source note": 6.24
+        }
+      },
+      "required": true
+    }
+  ],
+  "generated_at": "2026-12-05T09:46:20+00:00"
+}

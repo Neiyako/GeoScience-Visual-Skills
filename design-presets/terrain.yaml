@@ -1,0 +1,33 @@
+schema: gsvi-preset/1
+id: terrain
+name: Terrain Visualization
+description: >
+  Physiographic style for DEM, hillshade and landform figures: warm
+  hypsometric tints, subdued boundaries, and relief-first hierarchy.
+extends: cartography
+font:
+  base_size: 8
+  title_size: 11
+  label_size: 9
+figure:
+  width_mm: 183
+  height_mm: 110
+palette:
+  sequential: gsvi-bathymetry
+  terrain: gsvi-hypsometric
+map:
+  land: "#e9e4d6"
+  water: "#d7e6ee"
+  boundary: "#9a948a"
+  graticule: "#b7b2a8"
+gradient:
+  strategy: value
+  lighten: 0.22
+  alpha_range: [0.30, 1.0]
+notes:
+  use_for: >
+    Relief maps, hillshade, slope/aspect, terrain profiles and 2.5D
+    physiographic panels.
+  avoid_for: >
+    Weather maps where relief must be strongly subdued; categorical land-cover
+    maps where hypsometric tints compete with class colours.

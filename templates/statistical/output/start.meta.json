@@ -1,0 +1,44 @@
+{
+  "title": "Starter statistical figure",
+  "preset": "nature",
+  "preset_file": "design-presets/nature.yaml",
+  "palettes": {
+    "categorical": "okabe-ito",
+    "sequential": "batlow",
+    "diverging": "vik",
+    "cyclic": "twilight",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 89.0,
+    "height": 60.0,
+    "preset_width": 89,
+    "preset_height": 60
+  },
+  "dpi": 300,
+  "files": [
+    "templates/statistical/output/start.png",
+    "templates/statistical/output/start.pdf"
+  ],
+  "files_mm": {
+    "start.png": {
+      "width": 89.0,
+      "height": 59.9,
+      "dpi": 300.0
+    },
+    "start.pdf": {
+      "width": 89.0,
+      "height": 60.0
+    }
+  },
+  "qa": "templates/statistical/output/start.qa.json",
+  "meta": {
+    "title": "Starter statistical figure",
+    "data": {
+      "generator": "experiment_groups",
+      "synthetic": true
+    }
+  },
+  "generated_at": "2026-12-05T09:45:25+00:00"
+}

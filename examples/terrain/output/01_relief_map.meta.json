@@ -1,0 +1,93 @@
+{
+  "title": "Synthetic terrain - relief and hypsometry",
+  "preset": "terrain",
+  "preset_file": "design-presets/terrain.yaml",
+  "palettes": {
+    "categorical": "gsvi-earth",
+    "sequential": "gsvi-bathymetry",
+    "diverging": "gsvi-temperature",
+    "cyclic": "gsvi-windrose",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 140.0,
+    "height": 168.0,
+    "preset_width": 183,
+    "preset_height": 110
+  },
+  "dpi": 300,
+  "files": [
+    "examples/terrain/output/01_relief_map.png",
+    "examples/terrain/output/01_relief_map.pdf"
+  ],
+  "files_mm": {
+    "01_relief_map.png": {
+      "width": 140.0,
+      "height": 168.0,
+      "dpi": 300.0
+    },
+    "01_relief_map.pdf": {
+      "width": 140.0,
+      "height": 168.0
+    }
+  },
+  "qa": "examples/terrain/output/01_relief_map.qa.json",
+  "meta": {
+    "title": "Synthetic terrain - relief and hypsometry",
+    "subject": "Hypsometric tint, hillshade and A-B profile of a synthetic DEM",
+    "keywords": "hypsometric, hillshade, contours, transect, profile, terrain",
+    "projection": "Albers Equal Area (WGS84): central lon 5E, lat 45N, standard parallels 42.5/47.5N; north-up at the central meridian",
+    "hillshade": {
+      "multidirectional": true,
+      "azimuths_deg": [
+        225,
+        270,
+        315,
+        360
+      ],
+      "altitude_deg": 45,
+      "z_factor": 2.0,
+      "note": "lighting only; elevations remain true metres",
+      "contrast_stretch": "2-98 percentile",
+      "blend": "multiply",
+      "blend_alpha": 0.45
+    },
+    "contour_interval_m": 1000.0,
+    "transect": {
+      "start": [
+        3.0,
+        43.0
+      ],
+      "end": [
+        7.0,
+        47.0
+      ],
+      "length_km": 544.7,
+      "max_elevation_m": 4840.8,
+      "vertical_exaggeration": 67.3,
+      "vertical_exaggeration_note": "profile inset; x axis in km, y axis in m"
+    },
+    "scale_bar": "approximate at the central latitude",
+    "data": {
+      "synthetic": true,
+      "generator": "synth_dem",
+      "seed": 7,
+      "shape": [
+        560,
+        560
+      ],
+      "extent": [
+        2.0,
+        8.0,
+        42.0,
+        48.0
+      ],
+      "note": "Synthetic terrain for method demonstration; not a real place.",
+      "units": "m",
+      "provenance": "Synthetic data — fictional geography"
+    },
+    "script": "examples/terrain/01_relief_map.py"
+  },
+  "generated_at": "2026-12-05T09:45:10+00:00"
+}

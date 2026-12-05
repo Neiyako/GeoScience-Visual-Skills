@@ -1,0 +1,85 @@
+{
+  "title": "Terrain profiles and vertical exaggeration",
+  "preset": "terrain",
+  "preset_file": "design-presets/terrain.yaml",
+  "palettes": {
+    "categorical": "gsvi-earth",
+    "sequential": "gsvi-bathymetry",
+    "diverging": "gsvi-temperature",
+    "cyclic": "gsvi-windrose",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 183.0,
+    "height": 100.0,
+    "preset_width": 183,
+    "preset_height": 100
+  },
+  "dpi": 300,
+  "files": [
+    "examples/terrain/output/03_profiles.png",
+    "examples/terrain/output/03_profiles.pdf"
+  ],
+  "files_mm": {
+    "03_profiles.png": {
+      "width": 183.0,
+      "height": 100.0,
+      "dpi": 300.0
+    },
+    "03_profiles.pdf": {
+      "width": 183.0,
+      "height": 100.0
+    }
+  },
+  "qa": "examples/terrain/output/03_profiles.qa.json",
+  "meta": {
+    "title": "Terrain profiles and vertical exaggeration",
+    "subject": "Hillshade map with transects A-B/C-D and both profiles; measured VE = 58.5x",
+    "keywords": "terrain profile, vertical exaggeration, hillshade, DEM, Albers Equal Area",
+    "script": "examples/terrain/03_profiles.py",
+    "projection": "Albers Equal Area (WGS84), central lon 5E, lat 45N, parallels 42.5/47.5N",
+    "vertical_exaggeration": {
+      "value": 58.5,
+      "method": "(display height / elevation m) / (display width / distance m), measured after layout"
+    },
+    "hillshade": {
+      "multidirectional": true,
+      "z_factor": 3.0,
+      "note": "lighting only; map not exaggerated"
+    },
+    "transects": [
+      {
+        "id": "A–B",
+        "length_km": 235.9,
+        "min_m": 477.8,
+        "max_m": 5338.0
+      },
+      {
+        "id": "C–D",
+        "length_km": 444.8,
+        "min_m": 250.0,
+        "max_m": 7039.0
+      }
+    ],
+    "data": {
+      "synthetic": true,
+      "generator": "synth_dem",
+      "seed": 7,
+      "shape": [
+        520,
+        520
+      ],
+      "extent": [
+        2.0,
+        8.0,
+        42.0,
+        48.0
+      ],
+      "note": "Synthetic terrain for method demonstration; not a real place.",
+      "units": "m",
+      "provenance": "Synthetic data — fictional geography"
+    }
+  },
+  "generated_at": "2026-12-05T09:45:18+00:00"
+}

@@ -1,0 +1,80 @@
+{
+  "title": "全球气候的渐变编码：GISTEMP 与莫纳罗亚 CO₂",
+  "preset": "nature",
+  "preset_file": "design-presets/nature.yaml",
+  "palettes": {
+    "categorical": "okabe-ito",
+    "sequential": "batlow",
+    "diverging": "vik",
+    "cyclic": "twilight",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 183.0,
+    "height": 140.0,
+    "preset_width": 89,
+    "preset_height": 60
+  },
+  "dpi": 300,
+  "files": [
+    "examples/real/output/09_global_gradient_stats.png",
+    "examples/real/output/09_global_gradient_stats.pdf"
+  ],
+  "files_mm": {
+    "09_global_gradient_stats.png": {
+      "width": 183.0,
+      "height": 140.0,
+      "dpi": 300.0
+    },
+    "09_global_gradient_stats.pdf": {
+      "width": 183.0,
+      "height": 140.0
+    }
+  },
+  "qa": "examples/real/output/09_global_gradient_stats.qa.json",
+  "meta": {
+    "title": "全球气候的渐变编码：GISTEMP 与莫纳罗亚 CO₂",
+    "subject": "Global GISTEMP and Mauna Loa CO2 gradients",
+    "keywords": "GISTEMP, CO2, Hovmoller, gradient bar, gradient line, real data",
+    "script": "examples/real/09_global_gradient_stats.py",
+    "figure_mm_actual": {
+      "width": 183,
+      "height": 140
+    },
+    "data": {
+      "synthetic": false,
+      "provenance": {
+        "gistemp": {
+          "source": "NASA GISS Surface Temperature Analysis (GISTEMP v4), GLB.Ts+dSST",
+          "url": "https://data.giss.nasa.gov/gistemp/",
+          "license": "NASA data, public use with attribution",
+          "note": "Anomalies relative to the 1951-1980 base period."
+        },
+        "mauna_loa_co2": {
+          "source": "NOAA Global Monitoring Laboratory, Mauna Loa monthly CO2",
+          "url": "https://gml.noaa.gov/ccgg/trends/",
+          "license": "NOAA / US Government, public domain",
+          "station": "Mauna Loa, Hawaii (MLO)"
+        }
+      },
+      "coverage": {
+        "gistemp": [
+          "1880-01-01",
+          "2026-10-01"
+        ],
+        "co2": [
+          "1958-03-01",
+          "2026-10-01"
+        ]
+      },
+      "gradient": {
+        "annual_bars": "bar colour = year on a soft blue ramp",
+        "hovmoller": "zero-centred muted blue/sand field",
+        "co2_line": "line colour = year on a soft teal ramp",
+        "growth_bars": "within-bar light-to-value on a soft clay ramp"
+      }
+    }
+  },
+  "generated_at": "2026-12-05T09:44:39+00:00"
+}

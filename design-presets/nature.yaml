@@ -1,0 +1,104 @@
+schema: gsvi-preset/1
+id: nature
+name: Nature Inspired
+description: >
+  Restrained, high-information figure style for journal submission:
+  sans-serif labels, thin rules, no chart junk, colour-blind-safe defaults.
+font:
+  family: sans-serif
+  latin: ["Comic Sans MS", "Comic Sans", "Arial", "Helvetica", "DejaVu Sans"]
+  cjk: ["Xiaolai", "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC", "STHeiti", "Songti SC"]
+  math: stix
+  base_size: 7
+  title_size: 9
+  label_size: 8
+  tick_size: 7
+  legend_size: 7
+  panel_size: 10
+  title_weight: bold
+  label_weight: normal
+  panel_weight: bold
+  line_spacing: 1.2
+palette:
+  categorical: okabe-ito
+  sequential: batlow
+  diverging: vik
+  cyclic: twilight
+  terrain: gsvi-hypsometric
+  density: inferno
+figure:
+  width_mm: 89
+  height_mm: 60
+  dpi: 300
+  facecolor: "#ffffff"
+  constrained_layout: true
+  pad_inches: 0.02
+axes:
+  facecolor: "#ffffff"
+  edgecolor: "#1a1a1a"
+  linewidth_pt: 0.6
+  spines: [left, bottom]
+  tick_direction: out
+  tick_length_pt: 3.0
+  tick_width_pt: 0.6
+  grid: false
+  grid_color: "#e6e6e6"
+  grid_linewidth_pt: 0.4
+  grid_alpha: 0.8
+  grid_linestyle: "-"
+  labelpad_pt: 2.0
+  titlepad_pt: 3.0
+lines:
+  width_pt: 0.9
+  widths_pt: [0.7, 0.9, 1.1, 1.4]
+  markersize_pt: 3.0
+  markeredgewidth_pt: 0.6
+  alpha: 0.95
+legend:
+  frame: false
+  edgecolor: "#cccccc"
+  fontsize: 7
+  handlelength: 1.4
+  handletextpad: 0.6
+  borderpad: 0.3
+  labelspacing: 0.35
+  columnspacing: 0.8
+colorbar:
+  outline: false
+  tick_labelsize: 7
+  label_size: 7
+  pad: 0.02
+  fraction: 0.05
+  shrink: 0.9
+  aspect: 18
+panels:
+  labels: [a, b, c, d, e, f, g, h]
+  label_size: 10
+  label_weight: bold
+  label_position: [-0.10, 1.02]
+  wspace: 0.08
+  hspace: 0.12
+ink:
+  primary: "#1a1a1a"
+  secondary: "#4d4d4d"
+  muted: "#8c8c8c"
+  highlight: "#b5483a"
+  band: "#f2efe9"
+map:
+  land: "#f2efe9"
+  water: "#dce8ee"
+  boundary: "#9a9a9a"
+  graticule: "#bdbdbd"
+  highlight: "#b5483a"
+gradient:
+  strategy: value
+  lighten: 0.30
+  alpha_range: [0.35, 1.0]
+notes:
+  use_for: >
+    Single- and multi-panel journal figures, statistical charts, clean maps,
+    figures that must survive greyscale printing and colour-vision deficiency.
+  avoid_for: >
+    Teaching slides that need playful emphasis; cover art; decorative posters.
+matplotlib:
+  rc: {}

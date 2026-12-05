@@ -1,0 +1,62 @@
+{
+  "title": "Synthetic DEM - 3D surface",
+  "dpi": 300,
+  "figure_mm": {
+    "width": 203.2,
+    "height": 135.5
+  },
+  "files_mm": {
+    "02_3d_dem.png": {
+      "width": 203.2,
+      "height": 135.5,
+      "dpi": 300.0
+    }
+  },
+  "file": "examples/multidimensional/output/02_3d_dem.png",
+  "meta": {
+    "title": "Synthetic DEM - 3D surface",
+    "subject": "Synthetic DEM surface in local kilometres, VE x10",
+    "keywords": "DEM, terrain, 3D surface, PyVista, vertical exaggeration, hypsometric, synthetic",
+    "script": "examples/multidimensional/02_3d_dem.py",
+    "chart": "3D surface (StructuredGrid)",
+    "engine": "PyVista",
+    "palette": {
+      "sequential": "gsvi-hypsometric"
+    },
+    "vertical_exaggeration": 10.0,
+    "vertical_units": "km (elevation_km x 10)",
+    "horizontal_units": "km (local about 5E, 45N)",
+    "vertical_axis": "z = elevation_km * 10",
+    "camera": "iso, orthographic, zoom 1.05",
+    "camera_position_km": [
+      912.9,
+      912.9,
+      949.4
+    ],
+    "parallel_projection": true,
+    "scalar_bar": "Elevation (m), fixed range over the full grid",
+    "data": {
+      "synthetic": true,
+      "generator": "synth_dem",
+      "seed": 7,
+      "shape": [
+        300,
+        300
+      ],
+      "extent": [
+        2,
+        8,
+        42,
+        48
+      ],
+      "note": "Synthetic terrain for method demonstration; not a real place.",
+      "units": "m",
+      "elevation_range_m": [
+        250.0,
+        7050.0
+      ],
+      "provenance": "Synthetic DEM - fictional terrain"
+    }
+  },
+  "generated_at": "2026-12-05T09:46:03+00:00"
+}

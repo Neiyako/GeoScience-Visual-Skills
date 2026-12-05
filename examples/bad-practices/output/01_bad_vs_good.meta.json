@@ -1,0 +1,62 @@
+{
+  "title": "Bad practice versus corrected choice",
+  "preset": "nature",
+  "preset_file": "design-presets/nature.yaml",
+  "palettes": {
+    "categorical": "okabe-ito",
+    "sequential": "batlow",
+    "diverging": "vik",
+    "cyclic": "twilight",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 183.0,
+    "height": 140.0,
+    "preset_width": 89,
+    "preset_height": 60
+  },
+  "dpi": 300,
+  "files": [
+    "examples/bad-practices/output/01_bad_vs_good.png",
+    "examples/bad-practices/output/01_bad_vs_good.pdf"
+  ],
+  "files_mm": {
+    "01_bad_vs_good.png": {
+      "width": 183.0,
+      "height": 140.0,
+      "dpi": 300.0
+    },
+    "01_bad_vs_good.pdf": {
+      "width": 183.0,
+      "height": 140.0
+    }
+  },
+  "qa": "examples/bad-practices/output/01_bad_vs_good.qa.json",
+  "meta": {
+    "title": "Bad practice versus corrected choice",
+    "subject": "2x2 teaching comparison: truncated axes, rainbow colour, Mercator area distortion versus corrected choices",
+    "keywords": "bad practice, truncated axis, rainbow, Mercator, equal area, teaching",
+    "script": "examples/bad-practices/01_bad_vs_good.py",
+    "data": {
+      "synthetic": true,
+      "generators": [
+        "fixed response indices",
+        "precip_field(seed=11)",
+        "synth_land(seed=31)"
+      ],
+      "extent": [
+        0.0,
+        20.0,
+        58.0,
+        70.0
+      ],
+      "note": "Fictional geography; synthetic field; not observations."
+    },
+    "projection": {
+      "bad": "Mercator (ellipsoidal), central longitude 10 E, 58-70 N",
+      "good": "Albers Equal Area, central longitude 10 E, central latitude 64 N, standard parallels 60/68 N"
+    }
+  },
+  "generated_at": "2026-12-05T09:43:43+00:00"
+}

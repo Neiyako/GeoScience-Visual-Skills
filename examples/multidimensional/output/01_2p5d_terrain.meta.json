@@ -1,0 +1,85 @@
+{
+  "title": "Synthetic terrain - 2.5D surface",
+  "preset": "3d",
+  "preset_file": "design-presets/3d.yaml",
+  "palettes": {
+    "categorical": "okabe-ito",
+    "sequential": "batlow",
+    "diverging": "vik",
+    "cyclic": "twilight",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 150.0,
+    "height": 110.0,
+    "preset_width": 160,
+    "preset_height": 110
+  },
+  "dpi": 300,
+  "files": [
+    "examples/multidimensional/output/01_2p5d_terrain.png",
+    "examples/multidimensional/output/01_2p5d_terrain.pdf"
+  ],
+  "files_mm": {
+    "01_2p5d_terrain.png": {
+      "width": 149.9,
+      "height": 110.0,
+      "dpi": 300.0
+    },
+    "01_2p5d_terrain.pdf": {
+      "width": 150.0,
+      "height": 110.0
+    }
+  },
+  "qa": "examples/multidimensional/output/01_2p5d_terrain.qa.json",
+  "meta": {
+    "title": "Synthetic terrain - 2.5D surface",
+    "subject": "Hypsometric 2.5D terrain surface of a synthetic DEM",
+    "keywords": "2.5D terrain, hypsometric tint, elevation surface, vertical exaggeration, synthetic DEM",
+    "vertical_exaggeration": 3.0,
+    "vertical_units": "km (surface), m (colourbar)",
+    "camera": {
+      "elevation_deg": 32,
+      "azimuth_deg": -60,
+      "projection": "orthographic"
+    },
+    "axis_labels": {
+      "x": "Easting (km)",
+      "y": "Northing (km)",
+      "z": "z (km, ×3), ticks 0-20"
+    },
+    "geometry": {
+      "x": "x = (lon - 5) * 111 * cos(45) km",
+      "y": "y = (lat - 45) * 111 km",
+      "z": "z = elevation_km * 3",
+      "horizontal_span_km": [
+        470.9,
+        666.0
+      ]
+    },
+    "render_note": "plot_surface rstride=cstride=2; shade=False; antialiased=False",
+    "data": {
+      "synthetic": true,
+      "generator": "synth_dem",
+      "seed": 7,
+      "shape": [
+        240,
+        240
+      ],
+      "extent": [
+        2.0,
+        8.0,
+        42.0,
+        48.0
+      ],
+      "note": "Synthetic terrain for method demonstration; not a real place.",
+      "elevation_min_m": 250.0,
+      "elevation_max_m": 7050.0,
+      "units": "m",
+      "provenance": "Synthetic data - fictional terrain"
+    },
+    "script": "examples/multidimensional/01_2p5d_terrain.py"
+  },
+  "generated_at": "2026-12-05T09:44:26+00:00"
+}

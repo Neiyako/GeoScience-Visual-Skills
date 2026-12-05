@@ -1,0 +1,129 @@
+{
+  "title": "Synthetic environmental system: a six-panel overview",
+  "preset": "nature",
+  "preset_file": "design-presets/nature.yaml",
+  "palettes": {
+    "categorical": "okabe-ito",
+    "sequential": "batlow",
+    "diverging": "vik",
+    "cyclic": "twilight",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 183.0,
+    "height": 120.0,
+    "preset_width": 89,
+    "preset_height": 60
+  },
+  "dpi": 300,
+  "files": [
+    "examples/excellent/output/02_panel_2x3.png",
+    "examples/excellent/output/02_panel_2x3.pdf"
+  ],
+  "files_mm": {
+    "02_panel_2x3.png": {
+      "width": 183.0,
+      "height": 120.0,
+      "dpi": 300.0
+    },
+    "02_panel_2x3.pdf": {
+      "width": 183.0,
+      "height": 120.0
+    }
+  },
+  "qa": "examples/excellent/output/02_panel_2x3.qa.json",
+  "meta": {
+    "title": "Synthetic environmental system: a six-panel overview",
+    "subject": "Six-panel journal plate: study area, DEM, precipitation, temperature anomaly, Hovmoller diagram, Taylor diagram",
+    "keywords": "multi-panel, Albers Equal Area, hillshade, precipitation, temperature anomaly, Hovmoller, Taylor diagram, synthetic",
+    "script": "examples/excellent/02_panel_2x3.py",
+    "figure_mm": [
+      183,
+      120
+    ],
+    "projection": "AlbersEqualArea(central lon 5E, lat 45N, SP 40/50N)",
+    "shared_extent_a_to_d": [
+      0.0,
+      10.0,
+      40.0,
+      50.0
+    ],
+    "hillshade": {
+      "z_factor": 2.0,
+      "multidirectional": true,
+      "contrast_stretch": "2-98 percentile",
+      "blend": "multiply, alpha 0.45"
+    },
+    "color_limits": {
+      "elevation_m": [
+        0,
+        7000
+      ],
+      "precipitation_mm_yr": [
+        0,
+        2200
+      ],
+      "anomaly_degC": [
+        -5.0,
+        5.0
+      ],
+      "wave_amplitude": [
+        -1.1,
+        1.1
+      ]
+    },
+    "data": {
+      "synthetic": true,
+      "generators": [
+        "synthetic_geography(seed=31)",
+        "synth_dem(seed=7)",
+        "synth_precip_field(seed=11)",
+        "synth_temperature_anomaly(seed=13)",
+        "time_space_field(seed=19)",
+        "model_ensemble(n=140, seed=109)"
+      ],
+      "dem": {
+        "synthetic": true,
+        "generator": "synth_dem",
+        "seed": 7,
+        "shape": [
+          360,
+          360
+        ],
+        "extent": [
+          0.0,
+          10.0,
+          40.0,
+          50.0
+        ],
+        "note": "Synthetic terrain for method demonstration; not a real place."
+      },
+      "precipitation": {
+        "synthetic": true,
+        "generator": "synth_precip_field",
+        "seed": 11,
+        "units": "mm yr-1",
+        "note": "Synthetic precipitation; not observations."
+      },
+      "anomaly": {
+        "synthetic": true,
+        "generator": "synth_temperature_anomaly",
+        "seed": 13,
+        "units": "degC",
+        "note": "Synthetic anomaly; not observations."
+      },
+      "wave": {
+        "synthetic": true,
+        "generator": "time_space_field",
+        "seed": 19,
+        "time_units": "day",
+        "space_units": "km",
+        "note": "Synthetic propagating signal for method demonstration.",
+        "display_smoothing": "Gaussian sigma=1.2 bins"
+      },
+      "note": "Fictional geography; synthetic fields, not observations."
+    }
+  },
+  "generated_at": "2026-12-05T09:44:24+00:00"
+}

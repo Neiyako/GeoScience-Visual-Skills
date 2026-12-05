@@ -1,0 +1,50 @@
+{
+  "title": "Dose-response with residuals",
+  "preset": "nature",
+  "preset_file": "design-presets/nature.yaml",
+  "palettes": {
+    "categorical": "okabe-ito",
+    "sequential": "batlow",
+    "diverging": "vik",
+    "cyclic": "twilight",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 89.0,
+    "height": 60.0,
+    "preset_width": 89,
+    "preset_height": 60
+  },
+  "dpi": 300,
+  "files": [
+    "examples/statistical/output/03_gradient_scatter.png",
+    "examples/statistical/output/03_gradient_scatter.pdf"
+  ],
+  "files_mm": {
+    "03_gradient_scatter.png": {
+      "width": 89.0,
+      "height": 59.9,
+      "dpi": 300.0
+    },
+    "03_gradient_scatter.pdf": {
+      "width": 89.0,
+      "height": 60.0
+    }
+  },
+  "qa": "examples/statistical/output/03_gradient_scatter.qa.json",
+  "meta": {
+    "title": "Dose-response with residuals",
+    "subject": "Synthetic dose-response; residual-coded scatter",
+    "script": "examples/statistical/03_gradient_scatter.py",
+    "data": {
+      "generator": "dose_response",
+      "n": 90,
+      "seed": 113,
+      "synthetic": true,
+      "fit": "response ~ a + b*log1p(dose)"
+    },
+    "keywords": "dose-response, residual, diverging, vik, scatter"
+  },
+  "generated_at": "2026-12-05T09:44:51+00:00"
+}

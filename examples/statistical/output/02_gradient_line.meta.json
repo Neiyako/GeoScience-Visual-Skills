@@ -1,0 +1,51 @@
+{
+  "title": "Sensor series with 95% interval and rolling anomaly",
+  "preset": "gradient",
+  "preset_file": "design-presets/gradient.yaml",
+  "palettes": {
+    "categorical": "gsvi-earth",
+    "sequential": "thermal",
+    "diverging": "gsvi-temperature",
+    "cyclic": "gsvi-windrose",
+    "terrain": "gsvi-hypsometric",
+    "density": "gsvi-density-ink"
+  },
+  "figure_mm": {
+    "width": 140.0,
+    "height": 85.0,
+    "preset_width": 140,
+    "preset_height": 85
+  },
+  "dpi": 300,
+  "files": [
+    "examples/statistical/output/02_gradient_line.png",
+    "examples/statistical/output/02_gradient_line.pdf"
+  ],
+  "files_mm": {
+    "02_gradient_line.png": {
+      "width": 140.0,
+      "height": 84.9,
+      "dpi": 300.0
+    },
+    "02_gradient_line.pdf": {
+      "width": 140.0,
+      "height": 85.0
+    }
+  },
+  "qa": "examples/statistical/output/02_gradient_line.qa.json",
+  "meta": {
+    "title": "Sensor series with 95% interval and rolling anomaly",
+    "script": "examples/statistical/02_gradient_line.py",
+    "keywords": "sensor series, rolling median, anomaly, diverging colormap, uncertainty band",
+    "subject": "Sensor 1 synthetic series; 31-day centred rolling median baseline; line colour = anomaly",
+    "data": {
+      "generator": "sensor_series",
+      "seed": 103,
+      "n": 365,
+      "n_sensors": 1,
+      "sensor": "Sensor 1",
+      "synthetic": true
+    }
+  },
+  "generated_at": "2026-12-05T09:44:49+00:00"
+}

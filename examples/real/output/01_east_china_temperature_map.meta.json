@@ -1,0 +1,135 @@
+{
+  "title": "华东地区 2024 年平均气温",
+  "preset": "cartography",
+  "preset_file": "design-presets/cartography.yaml",
+  "palettes": {
+    "categorical": "gsvi-earth",
+    "sequential": "gsvi-monsoon",
+    "diverging": "gsvi-temperature",
+    "cyclic": "gsvi-windrose",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 183.0,
+    "height": 140.0,
+    "preset_width": 183,
+    "preset_height": 120
+  },
+  "dpi": 300,
+  "files": [
+    "examples/real/output/01_east_china_temperature_map.png",
+    "examples/real/output/01_east_china_temperature_map.pdf"
+  ],
+  "files_mm": {
+    "01_east_china_temperature_map.png": {
+      "width": 183.0,
+      "height": 140.0,
+      "dpi": 300.0
+    },
+    "01_east_china_temperature_map.pdf": {
+      "width": 183.0,
+      "height": 140.0
+    }
+  },
+  "qa": "examples/real/output/01_east_china_temperature_map.qa.json",
+  "meta": {
+    "title": "华东地区 2024 年平均气温",
+    "subject": "East China 2024 annual mean temperature at city query points",
+    "keywords": "East China, ERA5, Open-Meteo, Natural Earth, Albers, annual mean temperature, real data",
+    "script": "examples/real/01_east_china_temperature_map.py",
+    "data": {
+      "synthetic": false,
+      "region": "华东六省一市（山东、江苏、安徽、浙江、江西、福建、上海）",
+      "period": "2024-01-01..2024-12-31",
+      "model": "ERA5 reanalysis via Open-Meteo (9 km grid)",
+      "cities": [
+        {
+          "slug": "shanghai",
+          "name": "上海",
+          "lat": 31.2304,
+          "lon": 121.4737,
+          "tmean_annual": 18.19
+        },
+        {
+          "slug": "nanjing",
+          "name": "南京",
+          "lat": 32.0603,
+          "lon": 118.7969,
+          "tmean_annual": 17.43
+        },
+        {
+          "slug": "hangzhou",
+          "name": "杭州",
+          "lat": 30.2741,
+          "lon": 120.1551,
+          "tmean_annual": 19.25
+        },
+        {
+          "slug": "hefei",
+          "name": "合肥",
+          "lat": 31.8206,
+          "lon": 117.2272,
+          "tmean_annual": 17.77
+        },
+        {
+          "slug": "fuzhou",
+          "name": "福州",
+          "lat": 26.0745,
+          "lon": 119.2965,
+          "tmean_annual": 22.41
+        },
+        {
+          "slug": "nanchang",
+          "name": "南昌",
+          "lat": 28.682,
+          "lon": 115.8579,
+          "tmean_annual": 20.05
+        },
+        {
+          "slug": "jinan",
+          "name": "济南",
+          "lat": 36.6512,
+          "lon": 117.1201,
+          "tmean_annual": 15.35
+        },
+        {
+          "slug": "qingdao",
+          "name": "青岛",
+          "lat": 36.0671,
+          "lon": 120.3826,
+          "tmean_annual": 14.54
+        }
+      ],
+      "provenance": {
+        "boundaries": {
+          "source": "Natural Earth 1:10m admin_1_states_provinces",
+          "url": "https://www.naturalearthdata.com/",
+          "license": "Public domain (Natural Earth terms of use)",
+          "note": "示意性省界，非中国官方标准地图；仅用于方法演示，不得作为行政边界依据。"
+        },
+        "rivers_lakes": {
+          "source": "Natural Earth 1:10m rivers_lake_centerlines, lakes",
+          "url": "https://www.naturalearthdata.com/",
+          "license": "Public domain (Natural Earth terms of use)"
+        },
+        "city_climate": {
+          "source": "Open-Meteo Historical Weather API, model=ERA5",
+          "url": "https://open-meteo.com/en/docs/historical-weather-api",
+          "license": "Copernicus Climate Change Service (C3S) / ERA5, CC BY 4.0",
+          "note": "9 km 网格再分析值，不是城市气象站观测；日值按城市查询坐标提取。",
+          "period": "2024-01-01..2024-12-31 (Asia/Shanghai)"
+        }
+      },
+      "projection": "AlbersEqualArea(118.5, 32, parallels=(25, 40))",
+      "extent": [
+        113.5,
+        122.5,
+        23.2,
+        38.8
+      ],
+      "palette": "cividis"
+    }
+  },
+  "generated_at": "2026-12-05T09:43:38+00:00"
+}

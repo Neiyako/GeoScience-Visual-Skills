@@ -1,0 +1,6 @@
+# Statistical charts: general-purpose, discipline-neutral.
+-r core.txt
+seaborn>=0.13
+plotly>=5.20
+statsmodels>=0.14
+scikit-learn>=1.4

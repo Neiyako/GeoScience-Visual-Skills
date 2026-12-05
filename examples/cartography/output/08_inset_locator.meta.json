@@ -1,0 +1,70 @@
+{
+  "title": "Study area and locator",
+  "preset": "cartography",
+  "preset_file": "design-presets/cartography.yaml",
+  "palettes": {
+    "categorical": "gsvi-earth",
+    "sequential": "gsvi-monsoon",
+    "diverging": "gsvi-temperature",
+    "cyclic": "gsvi-windrose",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 183.0,
+    "height": 120.0,
+    "preset_width": 183,
+    "preset_height": 120
+  },
+  "dpi": 300,
+  "files": [
+    "examples/cartography/output/08_inset_locator.png",
+    "examples/cartography/output/08_inset_locator.pdf"
+  ],
+  "files_mm": {
+    "08_inset_locator.png": {
+      "width": 183.0,
+      "height": 120.0,
+      "dpi": 300.0
+    },
+    "08_inset_locator.pdf": {
+      "width": 183.0,
+      "height": 120.0
+    }
+  },
+  "qa": "examples/cartography/output/08_inset_locator.qa.json",
+  "meta": {
+    "title": "Study area and locator",
+    "subject": "Study-area map with a synthetic locator inset",
+    "keywords": "study area, locator inset, provinces, Albers, synthetic geography",
+    "script": "examples/cartography/08_inset_locator.py",
+    "data": {
+      "synthetic": true,
+      "generator": "synthetic_geography",
+      "seed": 31,
+      "note": "Fictional geography for method demonstration; not a real place.",
+      "projection": "AlbersEqualArea(5, 45, parallels=(40, 50))",
+      "extent": [
+        -0.8,
+        10.8,
+        39.2,
+        50.8
+      ],
+      "study_extent": [
+        3.0,
+        7.0,
+        43.0,
+        47.0
+      ],
+      "inset_extent": [
+        -2,
+        12,
+        38,
+        52
+      ],
+      "palette_subset": "journal-earth[0, 2, 3, 6, 8]",
+      "palette_verdict": "CONDITIONAL_PASS (greyscale dL*=1.2; direct labels mitigate)"
+    }
+  },
+  "generated_at": "2026-12-05T09:44:07+00:00"
+}

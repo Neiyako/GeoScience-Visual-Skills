@@ -1,0 +1,114 @@
+{
+  "title": "华东城市气候：2024 年季节结构",
+  "preset": "nature",
+  "preset_file": "design-presets/nature.yaml",
+  "palettes": {
+    "categorical": "okabe-ito",
+    "sequential": "batlow",
+    "diverging": "vik",
+    "cyclic": "twilight",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 183.0,
+    "height": 150.0,
+    "preset_width": 89,
+    "preset_height": 60
+  },
+  "dpi": 300,
+  "files": [
+    "examples/real/output/02_east_china_climate_panel.png",
+    "examples/real/output/02_east_china_climate_panel.pdf"
+  ],
+  "files_mm": {
+    "02_east_china_climate_panel.png": {
+      "width": 183.0,
+      "height": 149.9,
+      "dpi": 300.0
+    },
+    "02_east_china_climate_panel.pdf": {
+      "width": 183.0,
+      "height": 150.0
+    }
+  },
+  "qa": "examples/real/output/02_east_china_climate_panel.qa.json",
+  "meta": {
+    "title": "华东城市气候：2024 年季节结构",
+    "subject": "East China 2024 climate panel from ERA5 city query points",
+    "keywords": "East China, ERA5, precipitation, seasonal cycle, daily temperature, slope chart, real data",
+    "script": "examples/real/02_east_china_climate_panel.py",
+    "data": {
+      "synthetic": false,
+      "period": "2024-01-01..2024-12-31",
+      "model": "ERA5 reanalysis via Open-Meteo (9 km grid)",
+      "cities": [
+        {
+          "slug": "shanghai",
+          "name": "上海",
+          "tmean_annual": 18.19,
+          "precip_annual": 1532.9
+        },
+        {
+          "slug": "nanjing",
+          "name": "南京",
+          "tmean_annual": 17.43,
+          "precip_annual": 1347.8
+        },
+        {
+          "slug": "hangzhou",
+          "name": "杭州",
+          "tmean_annual": 19.25,
+          "precip_annual": 1643.3
+        },
+        {
+          "slug": "hefei",
+          "name": "合肥",
+          "tmean_annual": 17.77,
+          "precip_annual": 1224.0
+        },
+        {
+          "slug": "fuzhou",
+          "name": "福州",
+          "tmean_annual": 22.41,
+          "precip_annual": 2051.3
+        },
+        {
+          "slug": "nanchang",
+          "name": "南昌",
+          "tmean_annual": 20.05,
+          "precip_annual": 1696.3
+        },
+        {
+          "slug": "jinan",
+          "name": "济南",
+          "tmean_annual": 15.35,
+          "precip_annual": 571.7
+        },
+        {
+          "slug": "qingdao",
+          "name": "青岛",
+          "tmean_annual": 14.54,
+          "precip_annual": 1334.7
+        }
+      ],
+      "provenance": {
+        "city_climate": {
+          "source": "Open-Meteo Historical Weather API, model=ERA5",
+          "url": "https://open-meteo.com/en/docs/historical-weather-api",
+          "license": "Copernicus Climate Change Service (C3S) / ERA5, CC BY 4.0",
+          "note": "9 km 网格再分析值，不是城市气象站观测；日值按城市查询坐标提取。",
+          "period": "2024-01-01..2024-12-31 (Asia/Shanghai)"
+        },
+        "boundaries": {
+          "source": "Natural Earth 1:10m admin_1_states_provinces",
+          "url": "https://www.naturalearthdata.com/",
+          "license": "Public domain (Natural Earth terms of use)",
+          "note": "示意性省界，非中国官方标准地图；仅用于方法演示，不得作为行政边界依据。"
+        }
+      },
+      "highlight_threshold": "four labelled cities only; all eight drawn"
+    }
+  },
+  "generated_at": "2026-12-05T09:43:50+00:00"
+}

@@ -1,0 +1,84 @@
+{
+  "title": "Regional comparison of synthetic precipitation",
+  "preset": "cartography",
+  "preset_file": "design-presets/cartography.yaml",
+  "palettes": {
+    "categorical": "gsvi-earth",
+    "sequential": "gsvi-monsoon",
+    "diverging": "gsvi-temperature",
+    "cyclic": "gsvi-windrose",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 183.0,
+    "height": 150.0,
+    "preset_width": 183,
+    "preset_height": 120
+  },
+  "dpi": 300,
+  "files": [
+    "examples/cartography/output/07_multi_region.png",
+    "examples/cartography/output/07_multi_region.pdf"
+  ],
+  "files_mm": {
+    "07_multi_region.png": {
+      "width": 183.0,
+      "height": 149.9,
+      "dpi": 300.0
+    },
+    "07_multi_region.pdf": {
+      "width": 183.0,
+      "height": 150.0
+    }
+  },
+  "qa": "examples/cartography/output/07_multi_region.qa.json",
+  "meta": {
+    "title": "Regional comparison of synthetic precipitation",
+    "subject": "Four-region precipitation comparison on fictional geography; Plate Carree",
+    "keywords": "multi-panel, regional comparison, shared scale, precipitation, Plate Carree, synthetic geography",
+    "script": "examples/cartography/07_multi_region.py",
+    "data": {
+      "synthetic": true,
+      "generator": "synth_precip_field",
+      "seed": 11,
+      "note": "Synthetic precipitation; not observations.",
+      "units": "mm yr-1",
+      "shape": [
+        220,
+        220
+      ],
+      "mask": "shapely.contains_xy(land)",
+      "vmin": 0.0,
+      "vmax": 2200.0,
+      "regions": {
+        "Northwest": [
+          0.0,
+          5.0,
+          45.0,
+          50.0
+        ],
+        "Northeast": [
+          5.0,
+          10.0,
+          45.0,
+          50.0
+        ],
+        "Southwest": [
+          0.0,
+          5.0,
+          40.0,
+          45.0
+        ],
+        "Southeast": [
+          5.0,
+          10.0,
+          40.0,
+          45.0
+        ]
+      },
+      "projection": "PlateCarree (equirectangular, north-up)"
+    }
+  },
+  "generated_at": "2026-12-05T09:44:04+00:00"
+}

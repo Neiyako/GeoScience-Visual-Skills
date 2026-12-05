@@ -1,0 +1,16 @@
+# Core runtime: colour, presets, rendering, QA and synthetic data.
+# Tested with Python 3.13 and the versions in the project environment.
+matplotlib>=3.8
+numpy>=1.26
+pandas>=2.0
+scipy>=1.11
+PyYAML>=6.0
+Pillow>=10.0
+pypdf>=4.0
+fonttools>=4.50
+cmocean>=3.0
+colorcet>=3.0
+cmcrameri>=1.8
+statsmodels>=0.14
+scikit-learn>=1.4
+scikit-image>=0.22

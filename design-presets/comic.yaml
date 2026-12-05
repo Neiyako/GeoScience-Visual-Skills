@@ -1,0 +1,65 @@
+schema: gsvi-preset/1
+id: comic
+name: Comic Creative
+description: >
+  User-preferred informal style built on Comic Sans MS and Xiaolai CJK,
+  thick strokes, cream paper and a playful categorical palette. Use it
+  whenever the audience values warmth over formal journal convention.
+extends: minimal
+font:
+  family: sans-serif
+  latin: ["Comic Sans MS", "Comic Sans", "DejaVu Sans"]
+  cjk: ["Xiaolai", "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC", "STHeiti", "Songti SC"]
+  math: dejavusans
+  base_size: 11
+  title_size: 16
+  label_size: 12
+  tick_size: 10
+  legend_size: 10
+  panel_size: 14
+  title_weight: bold
+  label_weight: normal
+figure:
+  width_mm: 160
+  height_mm: 100
+  facecolor: "#fffaf0"
+axes:
+  facecolor: "#fffaf0"
+  edgecolor: "#222222"
+  linewidth_pt: 1.2
+  spines: [left, right, top, bottom]
+  tick_direction: out
+  tick_length_pt: 4.0
+  tick_width_pt: 1.0
+  grid: true
+  grid_color: "#e8dcc8"
+  grid_linewidth_pt: 0.8
+  grid_linestyle: ":"
+lines:
+  width_pt: 2.0
+  widths_pt: [1.5, 2.0, 2.5, 3.0]
+  markersize_pt: 6.0
+  markeredgewidth_pt: 1.0
+legend:
+  frame: true
+  edgecolor: "#222222"
+  fontsize: 10
+  handlelength: 1.8
+palette:
+  categorical: gsvi-pastel
+  sequential: gsvi-arid
+  diverging: gsvi-anomaly
+  cyclic: gsvi-windrose
+  terrain: terrain
+  density: magma
+ink:
+  primary: "#222222"
+  secondary: "#555555"
+  muted: "#8a7f6a"
+notes:
+  use_for: >
+    Teaching, explainers, workshop handouts, children's science communication
+    and deliberately informal internal reports.
+  avoid_for: >
+    Venues that explicitly forbid informal faces, or contexts where a formal
+    serif/sans face is mandated by the submission guidelines.

@@ -1,0 +1,392 @@
+{
+  "verdict": "PASS",
+  "counts": {
+    "pass": 28,
+    "warn": 0,
+    "fail": 0,
+    "not_run": 0
+  },
+  "context": {
+    "script": "examples/excellent/01_panel_2x2.py",
+    "figure": "examples/excellent/output/01_panel_2x2",
+    "title": "Synthetic island system: spatial and temporal structure",
+    "preset": "agu",
+    "palettes": {
+      "categorical": "okabe-ito",
+      "sequential": "batlow",
+      "diverging": "vik",
+      "cyclic": "twilight",
+      "terrain": "gsvi-hypsometric",
+      "density": "inferno"
+    },
+    "dpi": 300,
+    "formats": [
+      "png",
+      "pdf"
+    ],
+    "data": {
+      "geography": {
+        "synthetic": true,
+        "generator": "synthetic_geography",
+        "seed": 31,
+        "note": "Fictional geography for method demonstration; not a real place."
+      },
+      "precipitation": {
+        "synthetic": true,
+        "generator": "synth_precip_field",
+        "seed": 11,
+        "units": "mm yr-1",
+        "note": "Synthetic precipitation; not observations."
+      },
+      "sensor": {
+        "generator": "sensor_series",
+        "seed": 103,
+        "n": 365,
+        "sensor": "Sensor 1",
+        "rolling_window_days": 31,
+        "ci_display_smoothing": "31-day centered mean"
+      },
+      "hovmoller": {
+        "synthetic": true,
+        "generator": "time_space_field",
+        "seed": 19,
+        "time_units": "day",
+        "space_units": "km",
+        "note": "Synthetic propagating signal for method demonstration.",
+        "display_smoothing": "Gaussian sigma=3 bins"
+      },
+      "palette_verdict": "CONDITIONAL_PASS (greyscale dL*=1.0-2.9; direct white-halo labels mitigate)"
+    }
+  },
+  "checks": [
+    {
+      "id": "figure.size",
+      "category": "output",
+      "status": "pass",
+      "message": "figure is 183.0 x 150.0 mm",
+      "evidence": {
+        "width_mm": 183.0,
+        "height_mm": 150.0
+      },
+      "required": true
+    },
+    {
+      "id": "figure.text_inside_canvas",
+      "category": "visual",
+      "status": "pass",
+      "message": "all visible text lies inside the canvas",
+      "evidence": {
+        "examples": []
+      },
+      "required": true
+    },
+    {
+      "id": "visual.min_font_size",
+      "category": "visual",
+      "status": "pass",
+      "message": "no text below 4.5 pt",
+      "evidence": {
+        "below_hard_min": []
+      },
+      "required": true
+    },
+    {
+      "id": "visual.small_font_warning",
+      "category": "visual",
+      "status": "pass",
+      "message": "all text at or above 6.0 pt",
+      "evidence": {
+        "small": []
+      },
+      "required": true
+    },
+    {
+      "id": "visual.text_overlap",
+      "category": "visual",
+      "status": "pass",
+      "message": "no severe text-text overlap detected",
+      "evidence": {
+        "pairs": []
+      },
+      "required": true
+    },
+    {
+      "id": "scientific.axis_labels",
+      "category": "visual",
+      "status": "pass",
+      "message": "numeric axes have labels",
+      "evidence": {
+        "missing": []
+      },
+      "required": true
+    },
+    {
+      "id": "scientific.colorbar_label",
+      "category": "visual",
+      "status": "pass",
+      "message": "colorbar labels present",
+      "evidence": {
+        "unlabeled": []
+      },
+      "required": true
+    },
+    {
+      "id": "visual.legend_inside_canvas",
+      "category": "visual",
+      "status": "pass",
+      "message": "legends inside canvas",
+      "evidence": {
+        "axes": []
+      },
+      "required": true
+    },
+    {
+      "id": "visual.empty_axes",
+      "category": "visual",
+      "status": "pass",
+      "message": "no empty axes",
+      "evidence": {
+        "axes_indices": []
+      },
+      "required": true
+    },
+    {
+      "id": "output.file_size",
+      "category": "output",
+      "status": "pass",
+      "message": "file size is 918.7 KiB",
+      "evidence": {
+        "bytes": 940765
+      },
+      "required": true
+    },
+    {
+      "id": "output.format",
+      "category": "output",
+      "status": "pass",
+      "message": "format is PNG",
+      "evidence": {
+        "format": "PNG"
+      },
+      "required": true
+    },
+    {
+      "id": "output.dimensions",
+      "category": "output",
+      "status": "pass",
+      "message": "image is 2161 x 1771 px",
+      "evidence": {
+        "width_px": 2161,
+        "height_px": 1771,
+        "min_width_px": 600
+      },
+      "required": true
+    },
+    {
+      "id": "output.dpi_metadata",
+      "category": "output",
+      "status": "pass",
+      "message": "DPI metadata is 300",
+      "evidence": {
+        "dpi": 299.9994,
+        "source": "info"
+      },
+      "required": true
+    },
+    {
+      "id": "output.dpi_expected",
+      "category": "output",
+      "status": "pass",
+      "message": "DPI 300 vs requested 300",
+      "evidence": {
+        "actual": 299.9994,
+        "expected": 300
+      },
+      "required": true
+    },
+    {
+      "id": "output.dpi_minimum",
+      "category": "output",
+      "status": "pass",
+      "message": "DPI 300 vs minimum 300",
+      "evidence": {
+        "actual": 299.9994,
+        "minimum": 300
+      },
+      "required": true
+    },
+    {
+      "id": "output.color_mode",
+      "category": "output",
+      "status": "pass",
+      "message": "colour mode is RGBA",
+      "evidence": {
+        "mode": "RGBA"
+      },
+      "required": true
+    },
+    {
+      "id": "visual.ink_coverage",
+      "category": "visual",
+      "status": "pass",
+      "message": "ink covers 40.9% of the image",
+      "evidence": {
+        "ink_fraction": 0.4085
+      },
+      "required": true
+    },
+    {
+      "id": "visual.edge_clipping",
+      "category": "visual",
+      "status": "pass",
+      "message": "no non-uniform ink area touches the canvas edge",
+      "evidence": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.0,
+        "right": 0.0
+      },
+      "required": true
+    },
+    {
+      "id": "visual.blank_band",
+      "category": "visual",
+      "status": "pass",
+      "message": "largest blank band is 3% of the image",
+      "evidence": {
+        "row": 0.031,
+        "column": 0.034
+      },
+      "required": true
+    },
+    {
+      "id": "visual.tonal_contrast",
+      "category": "visual",
+      "status": "pass",
+      "message": "luminance standard deviation is 0.197",
+      "evidence": {
+        "std_luminance": 0.1968
+      },
+      "required": true
+    },
+    {
+      "id": "visual.colour_count",
+      "category": "visual",
+      "status": "pass",
+      "message": "17714 unique colours in the downsampled image",
+      "evidence": {
+        "unique_colours": 17714
+      },
+      "required": true
+    },
+    {
+      "id": "output.pdf_pages",
+      "category": "output",
+      "status": "pass",
+      "message": "1 page(s)",
+      "evidence": {
+        "pages": 1
+      },
+      "required": true
+    },
+    {
+      "id": "output.pdf_page_size",
+      "category": "output",
+      "status": "pass",
+      "message": "first page is 183.0 x 150.0 mm",
+      "evidence": {
+        "pages_mm": [
+          {
+            "width_mm": 183.0,
+            "height_mm": 150.0
+          }
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "output.pdf_fonts_present",
+      "category": "output",
+      "status": "pass",
+      "message": "3 font resource(s) found",
+      "evidence": {
+        "fonts": [
+          {
+            "base_font": "CVXDMW+ArialMT",
+            "subtype": "Type0",
+            "embedded": true,
+            "font_files": [
+              "/FontFile2"
+            ]
+          },
+          {
+            "base_font": "FORFGL+Arial-BoldMT",
+            "subtype": "Type0",
+            "embedded": true,
+            "font_files": [
+              "/FontFile2"
+            ]
+          },
+          {
+            "base_font": "HKIDKR+STIXGeneral-Regular",
+            "subtype": "Type0",
+            "embedded": true,
+            "font_files": [
+              "/FontFile2"
+            ]
+          }
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "output.pdf_fonts_embedded",
+      "category": "output",
+      "status": "pass",
+      "message": "all discovered fonts are embedded",
+      "evidence": {
+        "non_embedded": []
+      },
+      "required": true
+    },
+    {
+      "id": "output.pdf_size",
+      "category": "output",
+      "status": "pass",
+      "message": "file size is 1807.5 KiB",
+      "evidence": {
+        "bytes": 1850916
+      },
+      "required": true
+    },
+    {
+      "id": "visual.min_outer_margin",
+      "category": "visual",
+      "status": "pass",
+      "message": "smallest non-white margin is 3.64 mm (>= 2.0 mm required)",
+      "evidence": {
+        "left": 6.35,
+        "right": 4.32,
+        "top": 3.64,
+        "bottom": 4.49
+      },
+      "required": true
+    },
+    {
+      "id": "visual.font_family",
+      "category": "visual",
+      "status": "pass",
+      "message": "no Comic Sans in the PDF font inventory",
+      "evidence": {
+        "families": [
+          "CVXDMW+ArialMT",
+          "FORFGL+Arial-BoldMT",
+          "HKIDKR+STIXGeneral-Regular"
+        ],
+        "forbidden": []
+      },
+      "required": true
+    }
+  ],
+  "generated_at": "2026-12-05T09:44:15+00:00"
+}

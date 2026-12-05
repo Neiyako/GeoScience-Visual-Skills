@@ -1,0 +1,35 @@
+{
+  "title": "Starter 3D DEM",
+  "dpi": 300,
+  "figure_mm": {
+    "width": 152.4,
+    "height": 101.6
+  },
+  "files_mm": {
+    "start.png": {
+      "width": 152.4,
+      "height": 101.6,
+      "dpi": 300.0
+    }
+  },
+  "file": "templates/3d/output/start.png",
+  "meta": {
+    "title": "Starter 3D DEM",
+    "vertical_exaggeration": 3.0,
+    "synthetic": true,
+    "generator": "synth_dem",
+    "seed": 7,
+    "shape": [
+      260,
+      260
+    ],
+    "extent": [
+      2,
+      8,
+      42,
+      48
+    ],
+    "note": "Synthetic terrain for method demonstration; not a real place."
+  },
+  "generated_at": "2026-12-05T09:46:21+00:00"
+}

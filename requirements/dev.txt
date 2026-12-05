@@ -1,0 +1,5 @@
+# Everything needed to run the full example suite and the test suite.
+-r statistical.txt
+-r geographic.txt
+-r 3d.txt
+pytest>=8.0

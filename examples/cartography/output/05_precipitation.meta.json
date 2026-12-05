@@ -1,0 +1,56 @@
+{
+  "title": "Synthetic annual precipitation",
+  "preset": "cartography",
+  "preset_file": "design-presets/cartography.yaml",
+  "palettes": {
+    "categorical": "gsvi-earth",
+    "sequential": "gsvi-monsoon",
+    "diverging": "gsvi-temperature",
+    "cyclic": "gsvi-windrose",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 183.0,
+    "height": 120.0,
+    "preset_width": 183,
+    "preset_height": 120
+  },
+  "dpi": 300,
+  "files": [
+    "examples/cartography/output/05_precipitation.png",
+    "examples/cartography/output/05_precipitation.pdf"
+  ],
+  "files_mm": {
+    "05_precipitation.png": {
+      "width": 183.0,
+      "height": 120.0,
+      "dpi": 300.0
+    },
+    "05_precipitation.pdf": {
+      "width": 183.0,
+      "height": 120.0
+    }
+  },
+  "qa": "examples/cartography/output/05_precipitation.qa.json",
+  "meta": {
+    "title": "Synthetic annual precipitation",
+    "subject": "Thematic precipitation map, Albers Equal Area",
+    "keywords": "precipitation, isohyet, stations, thematic map, Albers",
+    "script": "examples/cartography/05_precipitation.py",
+    "data": {
+      "synthetic": true,
+      "generator": "synth_precip_field",
+      "seed": 11,
+      "shape": [
+        220,
+        220
+      ],
+      "units": "mm yr-1",
+      "mask": "shapely.contains_xy(land)",
+      "note": "Synthetic climatology; not observations"
+    },
+    "projection": "Albers Equal Area, central lon 5E, lat 45N, SP 41.7/48.3N"
+  },
+  "generated_at": "2026-12-05T09:43:58+00:00"
+}

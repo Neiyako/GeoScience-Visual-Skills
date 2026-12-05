@@ -1,0 +1,45 @@
+{
+  "title": "Starter map",
+  "preset": "cartography",
+  "preset_file": "design-presets/cartography.yaml",
+  "palettes": {
+    "categorical": "gsvi-earth",
+    "sequential": "gsvi-monsoon",
+    "diverging": "gsvi-temperature",
+    "cyclic": "gsvi-windrose",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 183.0,
+    "height": 120.0,
+    "preset_width": 183,
+    "preset_height": 120
+  },
+  "dpi": 300,
+  "files": [
+    "templates/geographic/output/start.png",
+    "templates/geographic/output/start.pdf"
+  ],
+  "files_mm": {
+    "start.png": {
+      "width": 183.0,
+      "height": 120.0,
+      "dpi": 300.0
+    },
+    "start.pdf": {
+      "width": 183.0,
+      "height": 120.0
+    }
+  },
+  "qa": "templates/geographic/output/start.qa.json",
+  "meta": {
+    "title": "Starter map",
+    "projection": "Albers Equal Area",
+    "data": {
+      "generator": "synthetic_geography",
+      "synthetic": true
+    }
+  },
+  "generated_at": "2026-12-05T09:45:24+00:00"
+}

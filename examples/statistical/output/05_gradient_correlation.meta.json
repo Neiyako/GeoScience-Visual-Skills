@@ -1,0 +1,49 @@
+{
+  "title": "Feature correlation structure",
+  "preset": "nature",
+  "preset_file": "design-presets/nature.yaml",
+  "palettes": {
+    "categorical": "okabe-ito",
+    "sequential": "batlow",
+    "diverging": "vik",
+    "cyclic": "twilight",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 110.0,
+    "height": 95.0,
+    "preset_width": 89,
+    "preset_height": 60
+  },
+  "dpi": 300,
+  "files": [
+    "examples/statistical/output/05_gradient_correlation.png",
+    "examples/statistical/output/05_gradient_correlation.pdf"
+  ],
+  "files_mm": {
+    "05_gradient_correlation.png": {
+      "width": 110.0,
+      "height": 95.0,
+      "dpi": 300.0
+    },
+    "05_gradient_correlation.pdf": {
+      "width": 110.0,
+      "height": 95.0
+    }
+  },
+  "qa": "examples/statistical/output/05_gradient_correlation.qa.json",
+  "meta": {
+    "title": "Feature correlation structure",
+    "subject": "Pearson correlation matrix, hierarchically ordered",
+    "keywords": "correlation matrix, hierarchical clustering, Pearson r, vik",
+    "script": "examples/statistical/05_gradient_correlation.py",
+    "data": {
+      "generator": "multivariate_sample",
+      "n": 240,
+      "seed": 107,
+      "synthetic": true
+    }
+  },
+  "generated_at": "2026-12-05T09:44:54+00:00"
+}

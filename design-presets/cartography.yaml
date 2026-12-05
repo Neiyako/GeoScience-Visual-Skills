@@ -1,0 +1,52 @@
+schema: gsvi-preset/1
+id: cartography
+name: Professional Cartography
+description: >
+  Map-first design: Comic Sans MS titles with a formal serif fallback, neutral
+  land and water, restrained boundaries, a visible graticule and furniture for
+  scale and orientation.
+extends: nature
+font:
+  family: serif
+  latin: ["Comic Sans MS", "Comic Sans", "Times New Roman", "STIX Two Text", "DejaVu Serif"]
+  cjk: ["Xiaolai", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "STHeiti"]
+  math: stix
+  base_size: 8
+  title_size: 11
+  label_size: 9
+  tick_size: 7.5
+  legend_size: 8
+  panel_size: 12
+figure:
+  width_mm: 183
+  height_mm: 120
+axes:
+  spines: [left, right, top, bottom]
+  linewidth_pt: 0.8
+  tick_direction: out
+  tick_length_pt: 3.5
+  grid: false
+palette:
+  categorical: gsvi-earth
+  sequential: gsvi-monsoon
+  diverging: gsvi-temperature
+  cyclic: gsvi-windrose
+  terrain: gsvi-hypsometric
+  density: inferno
+map:
+  land: "#f2efe9"
+  water: "#dce8ee"
+  boundary: "#8c8c8c"
+  graticule: "#bdbdbd"
+  highlight: "#b5483a"
+colorbar:
+  outline: false
+  fraction: 0.045
+  aspect: 22
+notes:
+  use_for: >
+    Regional and global thematic maps, atlas plates, multi-region comparisons
+    with shared legends and insets.
+  avoid_for: >
+    Statistical charts without a spatial component; tiny thumbnails where
+    map furniture would dominate.

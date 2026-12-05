@@ -1,0 +1,39 @@
+schema: gsvi-preset/1
+id: editorial
+name: Editorial
+description: >
+  Magazine-grade hierarchy: Helvetica Neue/Arial body, larger title, strong
+  whitespace and a muted earth palette for long-form science stories.
+extends: minimal
+font:
+  family: sans-serif
+  latin: ["Comic Sans MS", "Comic Sans", "Helvetica Neue", "Helvetica", "Arial", "DejaVu Sans"]
+  base_size: 8.5
+  title_size: 12
+  label_size: 9
+  tick_size: 8
+  legend_size: 8
+  panel_size: 12
+figure:
+  width_mm: 170
+  height_mm: 100
+palette:
+  categorical: gsvi-earth
+  sequential: gsvi-glacier
+  diverging: gsvi-anomaly
+  cyclic: twilight
+  terrain: terrain
+  density: gsvi-density-ink
+axes:
+  linewidth_pt: 0.5
+  spines: [left, bottom]
+  grid: false
+colorbar:
+  outline: false
+notes:
+  use_for: >
+    Long-form science features, annual reports, museum panels and web stories
+    where typographic hierarchy carries the narrative.
+  avoid_for: >
+    Dense journal multi-panels; figures reproduced in greyscale without a
+    contrast check.

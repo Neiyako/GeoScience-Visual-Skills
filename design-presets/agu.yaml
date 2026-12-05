@@ -1,0 +1,36 @@
+schema: gsvi-preset/1
+id: agu
+name: AGU / AMS Earth Science
+description: >
+  Earth-science workhorse: boxed axes, light grid, generous colorbar and
+  double-column width. Visual reference only, not a claim of journal rules.
+extends: nature
+font:
+  base_size: 8
+  title_size: 10
+  label_size: 9
+  tick_size: 8
+  legend_size: 8
+  panel_size: 11
+figure:
+  width_mm: 190
+  height_mm: 120
+axes:
+  spines: [left, right, top, bottom]
+  tick_direction: out
+  grid: true
+  grid_color: "#e9e9e9"
+  grid_linewidth_pt: 0.4
+  grid_alpha: 0.9
+colorbar:
+  outline: true
+  fraction: 0.055
+  aspect: 20
+panels:
+  label_size: 11
+notes:
+  use_for: >
+    Atmospheric, oceanic and hydrological maps and multi-panel process figures
+    that need a visible graticule and a prominent scale.
+  avoid_for: >
+    Minimal editorial layouts; single-column figures narrower than 80 mm.

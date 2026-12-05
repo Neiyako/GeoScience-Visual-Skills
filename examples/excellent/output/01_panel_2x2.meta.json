@@ -1,0 +1,96 @@
+{
+  "title": "Synthetic island system: spatial and temporal structure",
+  "preset": "agu",
+  "preset_file": "design-presets/agu.yaml",
+  "palettes": {
+    "categorical": "okabe-ito",
+    "sequential": "batlow",
+    "diverging": "vik",
+    "cyclic": "twilight",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 183.0,
+    "height": 150.0,
+    "preset_width": 190,
+    "preset_height": 120
+  },
+  "dpi": 300,
+  "files": [
+    "examples/excellent/output/01_panel_2x2.png",
+    "examples/excellent/output/01_panel_2x2.pdf"
+  ],
+  "files_mm": {
+    "01_panel_2x2.png": {
+      "width": 183.0,
+      "height": 149.9,
+      "dpi": 300.0
+    },
+    "01_panel_2x2.pdf": {
+      "width": 183.0,
+      "height": 150.0
+    }
+  },
+  "qa": "examples/excellent/output/01_panel_2x2.qa.json",
+  "meta": {
+    "title": "Synthetic island system: spatial and temporal structure",
+    "subject": "2x2 plate: provinces, precipitation, sensor series, Hovmoller",
+    "keywords": "multi-panel, Albers, precipitation, uncertainty, Hovmoller, synthetic, fictional geography",
+    "script": "examples/excellent/01_panel_2x2.py",
+    "figure_mm_actual": {
+      "width": 183.0,
+      "height": 150.0
+    },
+    "palette_subset_used": {
+      "province_fills": "journal-muted[3,4,5,6,7]",
+      "precipitation": "gsvi-monsoon",
+      "sensor": "okabe-ito + gsvi-glacier blues",
+      "amplitude": "vik"
+    },
+    "color_limits": {
+      "precipitation_mm_yr": [
+        0,
+        2200
+      ],
+      "amplitude_display_au": [
+        -1.0,
+        1.0
+      ]
+    },
+    "data": {
+      "geography": {
+        "synthetic": true,
+        "generator": "synthetic_geography",
+        "seed": 31,
+        "note": "Fictional geography for method demonstration; not a real place."
+      },
+      "precipitation": {
+        "synthetic": true,
+        "generator": "synth_precip_field",
+        "seed": 11,
+        "units": "mm yr-1",
+        "note": "Synthetic precipitation; not observations."
+      },
+      "sensor": {
+        "generator": "sensor_series",
+        "seed": 103,
+        "n": 365,
+        "sensor": "Sensor 1",
+        "rolling_window_days": 31,
+        "ci_display_smoothing": "31-day centered mean"
+      },
+      "hovmoller": {
+        "synthetic": true,
+        "generator": "time_space_field",
+        "seed": 19,
+        "time_units": "day",
+        "space_units": "km",
+        "note": "Synthetic propagating signal for method demonstration.",
+        "display_smoothing": "Gaussian sigma=3 bins"
+      },
+      "palette_verdict": "CONDITIONAL_PASS (greyscale dL*=1.0-2.9; direct white-halo labels mitigate)"
+    }
+  },
+  "generated_at": "2026-12-05T09:44:14+00:00"
+}

@@ -1,0 +1,570 @@
+schema: gsvi-engine-registry/1
+updated: 2026-12-04
+notes: >
+  Descriptive registry, not a ranking. `gradient` and `three_d` describe the
+  native ceiling, not what a skilled user can hack together. Installation is
+  probed at query time; `unknown` means the probe was not run.
+engines:
+  # ------------------------------------------------------------------ python
+  - id: matplotlib
+    name: Matplotlib
+    language: python
+    category: static-2d
+    summary: Publication-grade static 2D, precise layout, full control.
+    capabilities: [2d, statistical, publication, layout, gradients, animation, maps-with-cartopy, vector-output]
+    gradient: strong
+    three_d: limited
+    formats_out: [png, pdf, svg, eps, tif]
+    install: {type: python, module: matplotlib, package: matplotlib}
+    docs: https://matplotlib.org/stable/
+    license: "PSF-based (Matplotlib licence)"
+    notes: The default for final static figures; 3D via mplot3d is for simple surfaces only.
+
+  - id: seaborn
+    name: Seaborn
+    language: python
+    category: statistical
+    summary: Statistical chart grammar on top of Matplotlib; good defaults for distributions and regression.
+    capabilities: [2d, statistical, distribution, uncertainty, gradient, layout]
+    gradient: basic
+    three_d: none
+    formats_out: [png, pdf, svg, eps]
+    install: {type: python, module: seaborn, package: seaborn}
+    docs: https://seaborn.pydata.org/
+    license: "BSD-3-Clause"
+    notes: Fast exploration and raincloud-style composites; drop to Matplotlib for final control.
+
+  - id: plotly
+    name: Plotly (Python)
+    language: python
+    category: interactive
+    summary: Interactive 2D/3D charts with a large widget and dashboard ecosystem.
+    capabilities: [2d, 3d, statistical, interactive, webgl, animation, gradient]
+    gradient: strong
+    three_d: strong
+    formats_out: [html, png, svg, pdf, json]
+    install: {type: python, module: plotly, package: plotly}
+    docs: https://plotly.com/python/
+    license: "MIT"
+    notes: Static export needs Kaleido; 3D is convenient but weak for dense volumes.
+
+  - id: altair
+    name: Altair
+    language: python
+    category: interactive
+    summary: Declarative Vega-Lite grammar; concise, reproducible interactive charts.
+    capabilities: [2d, statistical, interactive, web, gradient]
+    gradient: basic
+    three_d: none
+    formats_out: [html, png, svg, json]
+    install: {type: python, module: altair, package: altair}
+    docs: https://altair-viz.github.io/
+    license: "BSD-3-Clause"
+    notes: Best when the output is a web page or a small dashboard, not a print figure.
+
+  - id: bokeh
+    name: Bokeh
+    language: python
+    category: interactive
+    summary: Interactive browser plots with server-side streaming.
+    capabilities: [2d, statistical, interactive, web, streaming]
+    gradient: basic
+    three_d: none
+    formats_out: [html, png, svg]
+    install: {type: python, module: bokeh, package: bokeh}
+    docs: https://docs.bokeh.org/
+    license: "BSD-3-Clause"
+    notes: Choose for live dashboards; not for print typography.
+
+  - id: holoviews
+    name: HoloViews
+    language: python
+    category: interactive
+    summary: Declarative data containers with multiple rendering backends.
+    capabilities: [2d, statistical, interactive, web, large-data, gradient]
+    gradient: basic
+    three_d: limited
+    formats_out: [html, png, svg]
+    install: {type: python, module: holoviews, package: holoviews}
+    docs: https://holoviews.org/
+    license: "BSD-3-Clause"
+    notes: Pairs with Datashader for large point clouds.
+
+  - id: datashader
+    name: Datashader
+    language: python
+    category: interactive
+    summary: Rasterizes very large datasets before rendering; density-first.
+    capabilities: [2d, large-data, density, interactive, gradient, maps]
+    gradient: strong
+    three_d: none
+    formats_out: [png, html]
+    install: {type: python, module: datashader, package: datashader}
+    docs: https://datashader.org/
+    license: "BSD-3-Clause"
+    notes: The right tool for millions of points; it computes density, not raw scatter.
+
+  - id: proplot
+    name: ProPlot
+    language: python
+    category: static-2d
+    summary: Matplotlib wrapper with stronger subplot, colorbar and typography defaults.
+    capabilities: [2d, statistical, publication, layout, gradients]
+    gradient: strong
+    three_d: limited
+    formats_out: [png, pdf, svg, eps]
+    install: {type: python, module: proplot, package: proplot}
+    docs: https://proplot.readthedocs.io/
+    license: "MIT"
+    notes: Useful if already installed; GSVI does not depend on it.
+
+  - id: geopandas
+    name: GeoPandas
+    language: python
+    category: geographic
+    summary: "Vector GIS dataframes: read, reproject, join, plot."
+    capabilities: [2d, maps, vector, projections, publication]
+    gradient: limited
+    three_d: none
+    formats_out: [png, pdf, svg, geojson, gpkg, shp]
+    install: {type: python, module: geopandas, package: geopandas}
+    docs: https://geopandas.org/
+    license: "BSD-3-Clause"
+    notes: Data engine, not a cartographic layout engine; pair with Cartopy or Matplotlib.
+
+  - id: cartopy
+    name: Cartopy
+    language: python
+    category: geographic
+    summary: Map projections and geospatial features for Matplotlib.
+    capabilities: [2d, maps, projections, vector, raster, publication, layout]
+    gradient: limited
+    three_d: none
+    formats_out: [png, pdf, svg, eps]
+    install: {type: python, module: cartopy, package: cartopy}
+    docs: https://scitools.org.uk/cartopy/docs/latest/
+    license: "LGPL-3.0"
+    notes: Projection engine for Matplotlib; scale bars/insets are composed manually.
+
+  - id: pygmt
+    name: PyGMT
+    language: python
+    category: geographic
+    summary: Python interface to GMT's cartographic engine.
+    capabilities: [2d, maps, projections, publication, raster, vector, gradients]
+    gradient: strong
+    three_d: limited
+    formats_out: [png, pdf, eps, ps]
+    install: {type: python, module: pygmt, package: pygmt}
+    docs: https://www.pygmt.org/
+    license: "BSD-3-Clause"
+    notes: Excellent map typography and graticules; requires the GMT binary.
+
+  - id: pyvista
+    name: PyVista
+    language: python
+    category: three-d
+    summary: VTK-native 3D surfaces, volumes, isosurfaces and point clouds.
+    capabilities: [3d, volume, point-cloud, vector-fields, animation, publication]
+    gradient: strong
+    three_d: strong
+    formats_out: [png, pdf, svg, vtk, gltf, obj]
+    install: {type: python, module: pyvista, package: pyvista}
+    docs: https://docs.pyvista.org/
+    license: "MIT"
+    notes: Default for scientific 3D; offscreen rendering works on this machine.
+
+  - id: mayavi
+    name: Mayavi
+    language: python
+    category: three-d
+    summary: Interactive VTK-based 3D scientific visualization.
+    capabilities: [3d, volume, point-cloud, interactive]
+    gradient: strong
+    three_d: strong
+    formats_out: [png, pdf, x3d]
+    install: {type: python, module: mayavi, package: mayavi}
+    docs: https://docs.enthought.com/mayavi/mayavi/
+    license: "BSD-3-Clause"
+    notes: Older stack; PyVista is preferred for new work.
+
+  - id: rasterio
+    name: Rasterio
+    language: python
+    category: geographic
+    summary: GDAL-backed raster I/O, reprojection and windowed reads.
+    capabilities: [raster, projections, gdal, large-data]
+    gradient: none
+    three_d: none
+    formats_out: [tif, png, geotiff]
+    install: {type: python, module: rasterio, package: rasterio}
+    docs: https://rasterio.readthedocs.io/
+    license: "BSD-3-Clause"
+    notes: Use for real GeoTIFF/DEM pipelines; examples use arrays.
+
+  - id: xarray
+    name: xarray
+    language: python
+    category: statistical
+    summary: Labeled N-dimensional arrays for NetCDF and gridded fields.
+    capabilities: [2d, netcdf, large-data, statistical]
+    gradient: none
+    three_d: none
+    formats_out: [netcdf, csv, png]
+    install: {type: python, module: xarray, package: xarray}
+    docs: https://docs.xarray.dev/
+    license: "Apache-2.0"
+    notes: Data engine; plot with Matplotlib, Cartopy or PyVista.
+
+  - id: rioxarray
+    name: rioxarray
+    language: python
+    category: geographic
+    summary: xarray + rasterio bridge with CRS-aware operations.
+    capabilities: [raster, projections, netcdf, gdal]
+    gradient: none
+    three_d: none
+    formats_out: [tif, netcdf, png]
+    install: {type: python, module: rioxarray, package: rioxarray}
+    docs: https://corteva.github.io/rioxarray/stable/
+    license: "Apache-2.0"
+    notes: Best for reprojecting and clipping real rasters.
+
+  - id: contextily
+    name: contextily
+    language: python
+    category: geographic
+    summary: Web basemap tiles for GeoPandas/Matplotlib maps.
+    capabilities: [maps, web, vector]
+    gradient: none
+    three_d: none
+    formats_out: [png, pdf, svg]
+    install: {type: python, module: contextily, package: contextily}
+    docs: https://contextily.readthedocs.io/
+    license: "BSD-3-Clause"
+    notes: Basemap terms of use apply; not used by the synthetic examples.
+
+  - id: open3d
+    name: Open3D
+    language: python
+    category: three-d
+    summary: Point-cloud and mesh processing with rendering.
+    capabilities: [3d, point-cloud, mesh]
+    gradient: limited
+    three_d: strong
+    formats_out: [png, ply, pcd, obj]
+    install: {type: python, module: open3d, package: open3d}
+    docs: https://www.open3d.org/docs/
+    license: "MIT"
+    notes: Choose for registration/filtering of point clouds; PyVista for presentation.
+
+  # ------------------------------------------------------------------ R
+  - id: ggplot2
+    name: ggplot2
+    language: r
+    category: statistical
+    summary: Grammar-of-graphics statistical plots with a mature theme system.
+    capabilities: [2d, statistical, publication, layout, gradients]
+    gradient: strong
+    three_d: none
+    formats_out: [png, pdf, svg, tif]
+    install: {type: r, package: ggplot2}
+    docs: https://ggplot2.tidyverse.org/
+    license: "MIT"
+    notes: Excellent for statistical figures; maps via sf/tmap/ggspatial.
+
+  - id: tmap
+    name: tmap
+    language: r
+    category: geographic
+    summary: Thematic map grammar with strong layer and legend control.
+    capabilities: [2d, maps, projections, publication, layout]
+    gradient: basic
+    three_d: none
+    formats_out: [png, pdf, svg, html]
+    install: {type: r, package: tmap}
+    docs: https://r-tmap.github.io/tmap/
+    license: "GPL-3.0"
+    notes: A strong alternative to Python cartography.
+
+  - id: ggspatial
+    name: ggspatial
+    language: r
+    category: geographic
+    summary: "Spatial layers for ggplot2: scale bars, north arrows, basemaps."
+    capabilities: [maps, projections, layout]
+    gradient: none
+    three_d: none
+    formats_out: [png, pdf, svg]
+    install: {type: r, package: ggspatial}
+    docs: https://paleolimbot.github.io/ggspatial/
+    license: "GPL-3.0"
+    notes: Pairs with ggplot2 for map furniture.
+
+  - id: plotly-r
+    name: Plotly (R)
+    language: r
+    category: interactive
+    summary: Interactive charts from R.
+    capabilities: [2d, 3d, statistical, interactive, web]
+    gradient: basic
+    three_d: limited
+    formats_out: [html, png, pdf, svg]
+    install: {type: r, package: plotly}
+    docs: https://plotly.com/r/
+    license: "MIT"
+    notes: Static export needs the Kaleido/reticulate stack.
+
+  - id: terra
+    name: terra
+    language: r
+    category: geographic
+    summary: Raster algebra, terrain and spatial data I/O.
+    capabilities: [raster, terrain, projections, large-data, gdal]
+    gradient: none
+    three_d: none
+    formats_out: [tif, png, nc]
+    install: {type: r, package: terra}
+    docs: https://rspatial.github.io/terra/
+    license: "GPL-3.0"
+    notes: The modern replacement for raster/sp.
+
+  - id: sf
+    name: sf
+    language: r
+    category: geographic
+    summary: Simple-features vector data in R.
+    capabilities: [vector, projections, maps]
+    gradient: none
+    three_d: none
+    formats_out: [gpkg, geojson, shp]
+    install: {type: r, package: sf}
+    docs: https://r-spatial.github.io/sf/
+    license: "GPL-2.0"
+    notes: The vector foundation for tmap/ggplot2 maps.
+
+  - id: rayshader
+    name: rayshader
+    language: r
+    category: three-d
+    summary: Raytraced 3D terrain and relief from R.
+    capabilities: [3d, terrain, maps, publication]
+    gradient: strong
+    three_d: strong
+    formats_out: [png, mp4, gif]
+    install: {type: r, package: rayshader}
+    docs: https://www.rayshader.com/
+    license: "GPL-3.0"
+    notes: Beautiful terrain renders; check vertical exaggeration and lighting honesty.
+
+  - id: rgl
+    name: rgl
+    language: r
+    category: three-d
+    summary: Interactive OpenGL 3D in R.
+    capabilities: [3d, interactive, point-cloud, mesh]
+    gradient: basic
+    three_d: strong
+    formats_out: [html, png, pdf]
+    install: {type: r, package: rgl}
+    docs: https://rgl.posit.co/
+    license: "GPL-2.0"
+    notes: Good for exploratory 3D; less reproducible for print.
+
+  # ------------------------------------------------------------------ JavaScript
+  - id: d3
+    name: D3.js
+    language: javascript
+    category: web
+    summary: Low-level SVG/Canvas visualization with total control.
+    capabilities: [2d, web, interactive, gradients, animation, statistical]
+    gradient: strong
+    three_d: none
+    formats_out: [svg, png, html]
+    install: {type: node, package: d3}
+    docs: https://d3js.org/
+    license: "ISC"
+    notes: Maximum control, maximum code; use Vega-Lite when possible.
+
+  - id: vega-lite
+    name: Vega-Lite
+    language: javascript
+    category: web
+    summary: Declarative grammar for interactive web charts.
+    capabilities: [2d, statistical, web, interactive, gradients]
+    gradient: basic
+    three_d: none
+    formats_out: [svg, png, html, json]
+    install: {type: node, package: vega-lite}
+    docs: https://vega.github.io/vega-lite/
+    license: "BSD-3-Clause"
+    notes: Excellent for reproducible interactive figures.
+
+  - id: echarts
+    name: Apache ECharts
+    language: javascript
+    category: web
+    summary: Rich interactive charting library with strong dashboard support.
+    capabilities: [2d, 3d, statistical, web, interactive, gradients, animation]
+    gradient: strong
+    three_d: limited
+    formats_out: [png, svg, html]
+    install: {type: node, package: echarts}
+    docs: https://echarts.apache.org/
+    license: "Apache-2.0"
+    notes: 3D via echarts-gl; convenience over scientific precision.
+
+  - id: observable-plot
+    name: Observable Plot
+    language: javascript
+    category: web
+    summary: Concise, expressive grammar for exploratory charts.
+    capabilities: [2d, statistical, web, interactive]
+    gradient: basic
+    three_d: none
+    formats_out: [svg, png, html]
+    install: {type: node, package: "@observablehq/plot"}
+    docs: https://observablehq.com/plot/
+    license: "ISC"
+    notes: Great for data journalism; less control over publication detail.
+
+  - id: three-js
+    name: Three.js
+    language: javascript
+    category: web
+    summary: WebGL 3D scenes for terrain, meshes and point clouds.
+    capabilities: [3d, webgl, web, animation, point-cloud, mesh]
+    gradient: limited
+    three_d: strong
+    formats_out: [png, glb, html]
+    install: {type: node, package: three}
+    docs: https://threejs.org/
+    license: "MIT"
+    notes: Requires a web delivery context; not a print engine.
+
+  - id: cesium
+    name: CesiumJS
+    language: javascript
+    category: web
+    summary: Virtual globe for geospatial 3D and time-dynamic data.
+    capabilities: [3d, maps, webgl, web, animation, large-data]
+    gradient: limited
+    three_d: strong
+    formats_out: [html, png]
+    install: {type: node, package: cesium}
+    docs: https://cesium.com/platform/cesiumjs/
+    license: "Apache-2.0"
+    notes: Choose for globe-scale interactive stories, not static journal figures.
+
+  - id: deck-gl
+    name: deck.gl
+    language: javascript
+    category: web
+    summary: GPU-accelerated large-scale geospatial layers.
+    capabilities: [2d, 3d, maps, webgl, large-data, interactive]
+    gradient: basic
+    three_d: limited
+    formats_out: [html, png]
+    install: {type: node, package: deck.gl}
+    docs: https://deck.gl/
+    license: "MIT"
+    notes: Millions of points/lines; pair with MapLibre for basemaps.
+
+  - id: maplibre
+    name: MapLibre GL JS
+    language: javascript
+    category: web
+    summary: Open-source vector-tile map renderer.
+    capabilities: [2d, 3d, maps, webgl, web, tiled-maps]
+    gradient: limited
+    three_d: limited
+    formats_out: [html, png]
+    install: {type: node, package: maplibre-gl}
+    docs: https://maplibre.org/maplibre-gl-js/docs/
+    license: "BSD-3-Clause"
+    notes: Web maps, not analytical cartography.
+
+  # ------------------------------------------------------------------ GIS / desktop
+  - id: qgis
+    name: QGIS
+    language: cli
+    category: gis
+    summary: Full desktop GIS with print layouts and processing toolbox.
+    capabilities: [maps, projections, raster, vector, layout, publication, gdal]
+    gradient: basic
+    three_d: limited
+    formats_out: [png, pdf, svg, tif, gpkg]
+    install: {type: cli, command: qgis}
+    docs: https://docs.qgis.org/
+    license: "GPL-2.0"
+    notes: Strong for production maps and layout; automate via PyQGIS/processing.
+
+  - id: grass
+    name: GRASS GIS
+    language: cli
+    category: gis
+    summary: Geospatial analysis and raster/vector modelling.
+    capabilities: [raster, vector, terrain, maps, projections, gdal]
+    gradient: none
+    three_d: limited
+    formats_out: [tif, png, pdf]
+    install: {type: cli, command: grass}
+    docs: https://grass.osgeo.org/
+    license: "GPL-2.0"
+    notes: Analysis engine; export to a cartographic renderer for final layout.
+
+  - id: saga
+    name: SAGA GIS
+    language: cli
+    category: gis
+    summary: Terrain analysis and geoscientific raster toolbox.
+    capabilities: [raster, terrain, maps, gdal]
+    gradient: none
+    three_d: limited
+    formats_out: [tif, png, sgrd]
+    install: {type: cli, command: saga_cmd}
+    docs: https://saga-gis.sourceforge.io/
+    license: "GPL"
+    notes: Strong terrain metrics; dated interface.
+
+  - id: gmt
+    name: GMT
+    language: cli
+    category: gis
+    summary: Cartographic scripting engine with excellent map production.
+    capabilities: [maps, projections, publication, raster, vector, gradients]
+    gradient: strong
+    three_d: limited
+    formats_out: [png, pdf, eps, ps]
+    install: {type: cli, command: gmt}
+    docs: https://www.generic-mapping-tools.org/
+    license: "LGPL-3.0"
+    notes: Superb maps and graticules; PyGMT provides the Python bridge.
+
+  - id: paraview
+    name: ParaView
+    language: cli
+    category: three-d
+    summary: Large-scale scientific visualization and volume rendering.
+    capabilities: [3d, volume, point-cloud, vector-fields, animation, large-data]
+    gradient: strong
+    three_d: strong
+    formats_out: [png, pdf, mp4, vtk]
+    install: {type: cli, command: paraview}
+    docs: https://www.paraview.org/
+    license: "BSD-3-Clause"
+    notes: Best for very large volumetric data; scripting via Python.
+
+  - id: blender
+    name: Blender
+    language: cli
+    category: three-d
+    summary: 3D modelling, lighting and cinematic rendering.
+    capabilities: [3d, mesh, animation, publication, point-cloud]
+    gradient: strong
+    three_d: strong
+    formats_out: [png, exr, mp4, glb, obj]
+    install: {type: cli, command: blender}
+    docs: https://www.blender.org/
+    license: "GPL-3.0"
+    notes: Final polish for hero 3D figures; preserve a reproducible scene file.

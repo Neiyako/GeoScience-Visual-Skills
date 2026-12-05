@@ -1,0 +1,81 @@
+{
+  "title": "Four journal reference palettes in practice",
+  "preset": "journal-reference",
+  "preset_file": "design-presets/journal-reference.yaml",
+  "palettes": {
+    "categorical": "journal-soft",
+    "sequential": "batlow",
+    "diverging": "vik",
+    "cyclic": "twilight",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno",
+    "categorical_subset": [
+      0,
+      1,
+      3,
+      8
+    ]
+  },
+  "figure_mm": {
+    "width": 183.0,
+    "height": 140.0,
+    "preset_width": 160,
+    "preset_height": 100
+  },
+  "dpi": 300,
+  "files": [
+    "examples/statistical/output/09_journal_palette_panel.png",
+    "examples/statistical/output/09_journal_palette_panel.pdf"
+  ],
+  "files_mm": {
+    "09_journal_palette_panel.png": {
+      "width": 183.0,
+      "height": 140.0,
+      "dpi": 300.0
+    },
+    "09_journal_palette_panel.pdf": {
+      "width": 183.0,
+      "height": 140.0
+    }
+  },
+  "qa": "examples/statistical/output/09_journal_palette_panel.qa.json",
+  "meta": {
+    "title": "Four journal reference palettes in practice",
+    "subject": "2x2 palette demonstration: boxplots, gradient violins, PCA scores with 95% ellipses, gradient mean bars",
+    "keywords": "journal palettes, categorical, PCA, violin, synthetic",
+    "script": "examples/statistical/09_journal_palette_panel.py",
+    "figure_mm_actual": {
+      "width": 183,
+      "height": 140
+    },
+    "palette_subset_used": {
+      "journal-soft": [
+        0,
+        1,
+        3
+      ],
+      "journal-muted": [
+        3,
+        4,
+        5
+      ],
+      "journal-earth": [
+        0,
+        2
+      ],
+      "journal-pastel": [
+        0,
+        1,
+        3
+      ]
+    },
+    "data": {
+      "synthetic": true,
+      "generators": [
+        "experiment_groups(seed=101)",
+        "multivariate_sample(seed=107)"
+      ]
+    }
+  },
+  "generated_at": "2026-12-05T09:45:06+00:00"
+}
