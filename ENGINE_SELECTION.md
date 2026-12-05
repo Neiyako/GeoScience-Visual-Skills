@@ -129,3 +129,32 @@ only when a concrete deliverable needs it (for example, a GMT map plate with a
 journal template, or Blender lighting for a 3D scene); record the version and
 the reason in the figure sidecar. Do not install an engine just to appear
 capable — `gsvi engines` reports `missing` honestly.
+
+## 8. Status chain (V2)
+
+Registration is not verification. Every engine now has five distinct states:
+
+| State | Meaning | How it is established |
+|---|---|---|
+| registered | present in `engine_registry.yaml` | registry load |
+| installed | package or binary detectable | import / `which` probe |
+| executable | runtime can start it | deep probe |
+| verified | a real artefact was produced in this process | `probe_render()` |
+| applicable | capability matches the requested task | `tasks_for()` + `select_engine()` |
+
+```bash
+.venv/bin/python -m gsvi verify-engine matplotlib --status
+.venv/bin/python -m gsvi verify-engine pyvista
+.venv/bin/python -m gsvi engines --capability map --available
+```
+
+Rules:
+
+- Never write "supported" because an engine is registered. Write
+  "registered but not installed" or "verified by a probe in this environment".
+- `probe_render()` only verifies Matplotlib, Seaborn, Plotly, PyVista, Cartopy
+  and GeoPandas. Other engines return `NOT_RUN` by design, not `PASS`.
+- Verification is per process: a new process must probe again. Do not cache a
+  `verified` claim in the repository.
+- A probe that cannot run because of a missing optional package is reported as
+  `NOT_RUN` with the reason; it is not silently skipped and passed.

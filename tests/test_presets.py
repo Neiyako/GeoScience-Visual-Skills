@@ -26,6 +26,19 @@ def test_twelve_presets_are_loadable():
             "journal-reference"} == ids
 
 
+def test_manifest_keeps_local_presets_out_of_the_public_contract(root):
+    import yaml
+
+    manifest = root / "design-presets" / "manifest.yaml"
+    assert manifest.exists()
+    data = yaml.safe_load(manifest.read_text(encoding="utf-8"))
+    assert data["schema"] == "gsvi-preset-manifest/1"
+    assert len(data["presets"]) == 12
+    # An unlisted YAML may exist locally (e.g. research artefact) but must not
+    # change list_presets(); the manifest is the single source of enumeration.
+    assert {p.id for p in list_presets()} == set(data["presets"])
+
+
 def test_inheritance_merges_parent_and_child():
     preset = load_preset("journal-reference")
     assert preset.extends == "nature"

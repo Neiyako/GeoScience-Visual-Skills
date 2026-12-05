@@ -175,3 +175,45 @@ def terrain_profile(
     distance = np.concatenate([[0.0], np.cumsum(step)])
     return {"distance_km": distance, "elevation": z, "lon": lon, "lat": lat,
             "start": start, "end": end}
+
+
+def hypsometric_curve(
+    elevation: np.ndarray,
+    *,
+    bins: int = 50,
+    valid_mask: np.ndarray | None = None,
+) -> dict[str, Any]:
+    """Area–elevation curve for a DEM.
+
+    Returns relative elevation (0 = lowest, 1 = highest) and the fraction of
+    valid cells at or above each elevation, so the curve starts at 1 when all
+    terrain is above the minimum. Cells failing ``valid_mask`` are excluded.
+    """
+    z = np.asarray(elevation, dtype=float)
+    valid = np.isfinite(z)
+    if valid_mask is not None:
+        valid &= np.asarray(valid_mask, dtype=bool)
+    values = z[valid]
+    if values.size == 0:
+        raise ValueError("hypsometric_curve needs at least one valid elevation")
+    low, high = float(values.min()), float(values.max())
+    if high <= low:
+        raise ValueError("elevation is constant; the hypsometric curve is undefined")
+    edges = np.linspace(low, high, bins + 1)
+    counts, _ = np.histogram(values, bins=edges)
+    total = int(values.size)
+    above = np.cumsum(counts[::-1])[::-1] / total
+    centers = (edges[:-1] + edges[1:]) / 2
+    relative_elevation = (centers - low) / (high - low)
+    integral = float(np.trapezoid(above, relative_elevation)) if hasattr(np, "trapezoid") \
+        else float(np.trapz(above, relative_elevation))
+    return {
+        "elevation": centers,
+        "relative_elevation": relative_elevation,
+        "area_fraction_above": above,
+        "bin_counts": counts,
+        "min": low,
+        "max": high,
+        "valid_cells": total,
+        "hypsometric_integral": integral,
+    }

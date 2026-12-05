@@ -33,6 +33,8 @@
     }
   },
   "qa": "examples/statistical/output/08_hovmoller.qa.json",
+  "scientific_qa": null,
+  "visual_qa": "examples/statistical/output/08_hovmoller.visual-qa.json",
   "meta": {
     "title": "Propagating signal (Hovmoller diagram)",
     "subject": "Space-time diagram of a synthetic propagating wave",
@@ -49,5 +51,21 @@
       "n_space": 120
     }
   },
-  "generated_at": "2026-12-05T09:45:00+00:00"
+  "environment": {
+    "python": "3.13.13",
+    "dependencies": {
+      "gsvi": "0.2.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "scipy": "1.18.1",
+      "Pillow": "13.0.0",
+      "scikit-image": "0.26.0",
+      "pyvista": "0.49.3",
+      "geopandas": "1.2.1",
+      "rasterio": "1.5.2",
+      "xarray": "2026.12.0"
+    }
+  },
+  "generated_at": "2026-12-05T11:07:27+00:00"
 }

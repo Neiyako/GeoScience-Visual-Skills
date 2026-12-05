@@ -123,3 +123,31 @@ def test_ink_margin_fails_when_content_touches_edge():
     result = _ink_margin(_ink_canvas(margin=0), dpi=300)
     assert result.status == "fail"
     assert result.evidence["min_mm"] == 0.0
+
+
+def test_save_figure_writes_split_scientific_and_visual_reports(tmp_path):
+    from gsvi.qa import check
+
+    result = save_figure(
+        _figure(), tmp_path / "split", preset="nature",
+        formats=("png",), meta={"title": "Split QA"},
+        scientific_checks=[check("scientific.fixture", "scientific", True, "ok")],
+        scientific_context={"data": {"source": "fixture"}},
+    )
+    for suffix in ("qa.json", "scientific-qa.json", "visual-qa.json"):
+        assert (tmp_path / f"split.{suffix}").exists(), suffix
+    assert result["scientific_qa"]["verdict"] == "PASS"
+    assert result["visual_qa"]["verdict"] in ("PASS", "CONDITIONAL_PASS")
+    assert result["qa"]["verdict"] in ("PASS", "CONDITIONAL_PASS")
+    sidecar = json.loads((tmp_path / "split.meta.json").read_text())
+    assert sidecar["scientific_qa"].endswith("split.scientific-qa.json")
+    assert sidecar["visual_qa"].endswith("split.visual-qa.json")
+    assert sidecar["environment"]["python"]
+    assert "matplotlib" in sidecar["environment"]["dependencies"]
+
+
+def test_save_figure_without_scientific_checks_does_not_claim_science(tmp_path):
+    result = save_figure(_figure(), tmp_path / "plain", formats=("png",))
+    assert result["scientific_qa"] is None
+    assert not (tmp_path / "plain.scientific-qa.json").exists()
+    assert (tmp_path / "plain.visual-qa.json").exists()

@@ -198,6 +198,212 @@ def query(
     return rows
 
 
+TASK_CAPABILITIES: dict[str, tuple[str, ...]] = {
+    "statistical": ("statistical", "distribution", "uncertainty", "publication"),
+    "map": ("maps", "maps-with-cartopy", "spatial", "cartography", "raster"),
+    "3d": ("3d", "volume", "isosurface", "point-cloud"),
+    "interactive": ("interactive", "web"),
+    "animation": ("animation",),
+    "gradient": ("gradient", "gradients"),
+    "large-raster": ("raster", "big-data", "datashader"),
+    "publication": ("publication", "vector-output"),
+}
+
+_VERIFIED: dict[str, dict[str, Any]] = {}
+
+
+def engine_by_id(engine_id: str) -> Engine:
+    for engine in load_registry():
+        if engine.id == engine_id:
+            return engine
+    known = ", ".join(engine.id for engine in load_registry())
+    raise KeyError(f"unknown engine {engine_id!r}; known: {known}")
+
+
+def tasks_for(engine: Engine | str) -> list[str]:
+    """Which task families this engine declares support for."""
+    engine = engine_by_id(engine) if isinstance(engine, str) else engine
+    tasks = []
+    for task, capabilities in TASK_CAPABILITIES.items():
+        if any(capability in engine.capabilities for capability in capabilities):
+            tasks.append(task)
+    return tasks
+
+
+def status_chain(engine_id: str, *, deep: bool = False) -> dict[str, Any]:
+    """Report registered → installed → executable → verified → applicable.
+
+    ``verified`` is true only after ``probe_render`` produced a real artefact in
+    this process. Import success alone is never reported as verified.
+    """
+    engine = engine_by_id(engine_id)
+    detected = detect(engine, deep=deep)
+    installed = detected["status"] in ("available", "runtime_only")
+    executable = detected["status"] == "available"
+    verification = _VERIFIED.get(engine.id)
+    return {
+        "id": engine.id,
+        "name": engine.name,
+        "registered": True,
+        "installed": installed,
+        "executable": executable,
+        "verified": bool(verification and verification.get("verified")),
+        "applicable_tasks": tasks_for(engine),
+        "status": detected["status"],
+        "version": detected.get("version"),
+        "verification": verification,
+    }
+
+
+def probe_render(engine_id: str, *, tmp_dir: str | Path | None = None) -> dict[str, Any]:
+    """Run a minimal real render for engines with a supported probe.
+
+    Engines without a probe return ``verified: false, status: NOT_RUN``. A
+    failed probe is ``FAIL``, never a pass.
+    """
+    import tempfile
+    import time
+
+    engine = engine_by_id(engine_id)
+    started = time.time()
+    directory = Path(tmp_dir or tempfile.mkdtemp(prefix="gsvi-engine-probe-"))
+    directory.mkdir(parents=True, exist_ok=True)
+    try:
+        if engine_id == "matplotlib":
+            import matplotlib
+
+            matplotlib.use("Agg")
+            import matplotlib.pyplot as plt
+
+            fig, ax = plt.subplots(figsize=(1.2, 0.8))
+            ax.plot([0, 1], [0, 1])
+            path = directory / "probe.png"
+            fig.savefig(path, dpi=72)
+            plt.close(fig)
+            ok = path.exists() and path.stat().st_size > 1000
+            evidence = {"file": str(path), "bytes": path.stat().st_size}
+        elif engine_id == "seaborn":
+            import matplotlib
+
+            matplotlib.use("Agg")
+            import matplotlib.pyplot as plt
+            import seaborn as sns
+
+            fig, ax = plt.subplots(figsize=(1.2, 0.8))
+            sns.lineplot(x=[0, 1], y=[0, 1], ax=ax)
+            path = directory / "probe.png"
+            fig.savefig(path, dpi=72)
+            plt.close(fig)
+            ok = path.exists() and path.stat().st_size > 1000
+            evidence = {"file": str(path), "bytes": path.stat().st_size}
+        elif engine_id == "plotly":
+            import plotly.graph_objects as go
+
+            figure = go.Figure(go.Scatter(x=[0, 1], y=[0, 1]))
+            payload = figure.to_json()
+            ok = len(payload) > 100
+            evidence = {"json_bytes": len(payload)}
+        elif engine_id == "pyvista":
+            import pyvista as pv
+
+            plotter = pv.Plotter(off_screen=True)
+            plotter.add_mesh(pv.Sphere())
+            image = plotter.screenshot(return_img=True)
+            plotter.close()
+            ok = image is not None and getattr(image, "size", 0) > 0
+            evidence = {"image_shape": list(image.shape) if image is not None else None}
+        elif engine_id == "cartopy":
+            import matplotlib
+
+            matplotlib.use("Agg")
+            import matplotlib.pyplot as plt
+            import cartopy.crs as ccrs
+
+            fig = plt.figure(figsize=(1.4, 0.9))
+            ax = fig.add_subplot(projection=ccrs.PlateCarree())
+            ax.set_global()
+            path = directory / "probe.png"
+            fig.savefig(path, dpi=72)
+            plt.close(fig)
+            ok = path.exists() and path.stat().st_size > 1000
+            evidence = {"file": str(path), "bytes": path.stat().st_size}
+        elif engine_id == "geopandas":
+            import matplotlib
+
+            matplotlib.use("Agg")
+            import matplotlib.pyplot as plt
+            import geopandas as gpd
+            from shapely.geometry import Point
+
+            frame = gpd.GeoDataFrame(geometry=[Point(0, 0).buffer(1)],
+                                     crs="EPSG:4326")
+            fig, ax = plt.subplots(figsize=(1.2, 0.8))
+            frame.plot(ax=ax)
+            path = directory / "probe.png"
+            fig.savefig(path, dpi=72)
+            plt.close(fig)
+            ok = path.exists() and path.stat().st_size > 1000
+            evidence = {"file": str(path), "bytes": path.stat().st_size}
+        else:
+            return {
+                "id": engine_id,
+                "verified": False,
+                "status": "NOT_RUN",
+                "reason": "no render probe implemented for this engine",
+                "duration_s": None,
+            }
+        result = {
+            "id": engine_id,
+            "verified": bool(ok),
+            "status": "PASS" if ok else "FAIL",
+            "evidence": evidence,
+            "duration_s": round(time.time() - started, 3),
+        }
+        if ok:
+            _VERIFIED[engine_id] = result
+        return result
+    except Exception as exc:
+        return {
+            "id": engine_id,
+            "verified": False,
+            "status": "FAIL",
+            "error": f"{type(exc).__name__}: {exc}",
+            "duration_s": round(time.time() - started, 3),
+        }
+
+
+def select_engine(task: str, *, language: str | None = None,
+                  available_only: bool = True,
+                  limit: int = 5) -> list[dict[str, Any]]:
+    """Rank engines for a task by declared capability and live availability."""
+    if task not in TASK_CAPABILITIES:
+        raise ValueError(
+            f"unknown task {task!r}; known: {', '.join(sorted(TASK_CAPABILITIES))}")
+    rows = []
+    for engine in load_registry():
+        matched = [capability for capability in TASK_CAPABILITIES[task]
+                   if capability in engine.capabilities]
+        if not matched:
+            continue
+        if language and engine.language != language:
+            continue
+        detected = detect(engine)
+        available = detected["status"] == "available"
+        if available_only and not available:
+            continue
+        rows.append({
+            "id": engine.id,
+            "name": engine.name,
+            "language": engine.language,
+            "status": detected["status"],
+            "available": available,
+            "matched_capabilities": matched,
+            "score": len(matched) * 2 + (1 if available else 0),
+        })
+    rows.sort(key=lambda row: (-row["score"], row["id"]))
+    return rows[:limit]
+
+
 def matrix_markdown(deep: bool = False) -> str:
     rows = query(deep=deep)
     categories = []

@@ -1,0 +1,367 @@
+{
+  "verdict": "CONDITIONAL_PASS",
+  "counts": {
+    "pass": 17,
+    "warn": 1,
+    "fail": 0,
+    "not_run": 0
+  },
+  "context": {
+    "figure": "templates/3d/output/start.png",
+    "dpi": 300,
+    "meta": {
+      "title": "Starter 3D DEM",
+      "vertical_exaggeration": 3.0,
+      "synthetic": true,
+      "generator": "synth_dem",
+      "seed": 7,
+      "shape": [
+        260,
+        260
+      ],
+      "extent": [
+        2,
+        8,
+        42,
+        48
+      ],
+      "note": "Synthetic terrain for method demonstration; not a real place."
+    },
+    "journal": null
+  },
+  "checks": [
+    {
+      "id": "output.file_size",
+      "category": "output",
+      "status": "pass",
+      "message": "file size is 444.2 KiB",
+      "evidence": {
+        "bytes": 454895
+      },
+      "required": true
+    },
+    {
+      "id": "output.format",
+      "category": "output",
+      "status": "pass",
+      "message": "format is PNG",
+      "evidence": {
+        "format": "PNG"
+      },
+      "required": true
+    },
+    {
+      "id": "output.dimensions",
+      "category": "output",
+      "status": "pass",
+      "message": "image is 1800 x 1200 px",
+      "evidence": {
+        "width_px": 1800,
+        "height_px": 1200,
+        "min_width_px": 600
+      },
+      "required": true
+    },
+    {
+      "id": "output.dpi_metadata",
+      "category": "output",
+      "status": "pass",
+      "message": "DPI metadata is 300",
+      "evidence": {
+        "dpi": 299.9994,
+        "source": "info"
+      },
+      "required": true
+    },
+    {
+      "id": "output.dpi_expected",
+      "category": "output",
+      "status": "pass",
+      "message": "DPI 300 vs requested 300",
+      "evidence": {
+        "actual": 299.9994,
+        "expected": 300
+      },
+      "required": true
+    },
+    {
+      "id": "output.dpi_minimum",
+      "category": "output",
+      "status": "pass",
+      "message": "DPI 300 vs minimum 300",
+      "evidence": {
+        "actual": 299.9994,
+        "minimum": 300
+      },
+      "required": true
+    },
+    {
+      "id": "output.color_mode",
+      "category": "output",
+      "status": "pass",
+      "message": "colour mode is RGB",
+      "evidence": {
+        "mode": "RGB"
+      },
+      "required": true
+    },
+    {
+      "id": "visual.ink_coverage",
+      "category": "visual",
+      "status": "pass",
+      "message": "ink covers 25.3% of the image",
+      "evidence": {
+        "ink_fraction": 0.2528
+      },
+      "required": true
+    },
+    {
+      "id": "visual.edge_clipping",
+      "category": "visual",
+      "status": "pass",
+      "message": "no non-uniform ink area touches the canvas edge",
+      "evidence": {
+        "top": 0.0,
+        "bottom": 0.001,
+        "left": 0.0,
+        "right": 0.0
+      },
+      "required": true
+    },
+    {
+      "id": "visual.blank_band",
+      "category": "visual",
+      "status": "pass",
+      "message": "largest blank band is 24% of the image",
+      "evidence": {
+        "row": 0.245,
+        "column": 0.071
+      },
+      "required": true
+    },
+    {
+      "id": "visual.tonal_contrast",
+      "category": "visual",
+      "status": "pass",
+      "message": "luminance standard deviation is 0.225",
+      "evidence": {
+        "std_luminance": 0.2253
+      },
+      "required": true
+    },
+    {
+      "id": "visual.colour_count",
+      "category": "visual",
+      "status": "pass",
+      "message": "12952 unique colours in the downsampled image",
+      "evidence": {
+        "unique_colours": 12952
+      },
+      "required": true
+    },
+    {
+      "id": "visual.grayscale_separation",
+      "category": "visual",
+      "status": "pass",
+      "message": "greyscale separation is adequate (3.7 L* minimum)",
+      "evidence": {
+        "min_delta_l": 3.68,
+        "colours": [
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.807843137254902,
+            0.7686274509803922,
+            0.6274509803921569
+          ],
+          [
+            0.5764705882352941,
+            0.6549019607843137,
+            0.396078431372549
+          ],
+          [
+            0.5176470588235295,
+            0.5803921568627451,
+            0.34509803921568627
+          ],
+          [
+            0.403921568627451,
+            0.5450980392156862,
+            0.30980392156862746
+          ],
+          [
+            0.5882352941176471,
+            0.44313725490196076,
+            0.2980392156862745
+          ],
+          [
+            0.4470588235294118,
+            0.4117647058823529,
+            0.25098039215686274
+          ],
+          [
+            0.3411764705882353,
+            0.4980392156862745,
+            0.28627450980392155
+          ],
+          [
+            0.2901960784313726,
+            0.4627450980392157,
+            0.27450980392156865
+          ],
+          [
+            0.20784313725490197,
+            0.4,
+            0.25882352941176473
+          ]
+        ],
+        "weights": [
+          0.7406,
+          0.0195,
+          0.0367,
+          0.0243,
+          0.0446,
+          0.0172,
+          0.0111,
+          0.0361,
+          0.0343,
+          0.0285
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.cvd_separation",
+      "category": "visual",
+      "status": "warn",
+      "message": "minimum deuteranopia separation is 5.0 ΔE76; verify categorical encodings",
+      "evidence": {
+        "min_delta_e76_deuteranopia": 4.99,
+        "colours": [
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.807843137254902,
+            0.7686274509803922,
+            0.6274509803921569
+          ],
+          [
+            0.5764705882352941,
+            0.6549019607843137,
+            0.396078431372549
+          ],
+          [
+            0.5176470588235295,
+            0.5803921568627451,
+            0.34509803921568627
+          ],
+          [
+            0.403921568627451,
+            0.5450980392156862,
+            0.30980392156862746
+          ],
+          [
+            0.5882352941176471,
+            0.44313725490196076,
+            0.2980392156862745
+          ],
+          [
+            0.4470588235294118,
+            0.4117647058823529,
+            0.25098039215686274
+          ],
+          [
+            0.3411764705882353,
+            0.4980392156862745,
+            0.28627450980392155
+          ],
+          [
+            0.2901960784313726,
+            0.4627450980392157,
+            0.27450980392156865
+          ],
+          [
+            0.20784313725490197,
+            0.4,
+            0.25882352941176473
+          ]
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.text_contrast",
+      "category": "visual",
+      "status": "pass",
+      "message": "best foreground/background contrast is 7.6:1",
+      "evidence": {
+        "contrast_ratio": 7.56,
+        "background": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.canvas_ratio",
+      "category": "visual",
+      "status": "pass",
+      "message": "image aspect ratio is 1.50:1",
+      "evidence": {
+        "ratio": 1.5,
+        "width_px": 1800,
+        "height_px": 1200
+      },
+      "required": true
+    },
+    {
+      "id": "visual.ink_balance",
+      "category": "visual",
+      "status": "pass",
+      "message": "ink is centred (offset 0.11)",
+      "evidence": {
+        "offset": 0.114,
+        "centroid": [
+          0.52,
+          0.613
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.ink_margin",
+      "category": "visual",
+      "status": "pass",
+      "message": "minimum ink margin 2.03 mm at the bottom edge",
+      "evidence": {
+        "min_mm": 2.03,
+        "nearest_edge": "bottom",
+        "margins_mm": {
+          "top": 24.98,
+          "bottom": 2.03,
+          "left": 10.84,
+          "right": 4.23
+        },
+        "margins_px": {
+          "top": 295,
+          "bottom": 24,
+          "left": 128,
+          "right": 50
+        },
+        "warn_mm": 1.5,
+        "fail_mm": 0.5,
+        "threshold": 8
+      },
+      "required": true
+    }
+  ],
+  "generated_at": "2026-12-05T11:07:49+00:00"
+}

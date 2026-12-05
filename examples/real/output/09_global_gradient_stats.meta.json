@@ -33,6 +33,8 @@
     }
   },
   "qa": "examples/real/output/09_global_gradient_stats.qa.json",
+  "scientific_qa": null,
+  "visual_qa": "examples/real/output/09_global_gradient_stats.visual-qa.json",
   "meta": {
     "title": "全球气候的渐变编码：GISTEMP 与莫纳罗亚 CO₂",
     "subject": "Global GISTEMP and Mauna Loa CO2 gradients",
@@ -76,5 +78,21 @@
       }
     }
   },
-  "generated_at": "2026-12-05T09:44:39+00:00"
+  "environment": {
+    "python": "3.13.13",
+    "dependencies": {
+      "gsvi": "0.1.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "scipy": "1.18.1",
+      "Pillow": "13.0.0",
+      "scikit-image": "0.26.0",
+      "pyvista": "0.49.3",
+      "geopandas": "1.2.1",
+      "rasterio": "1.5.2",
+      "xarray": "2026.12.0"
+    }
+  },
+  "generated_at": "2026-12-05T10:49:13+00:00"
 }

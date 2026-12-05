@@ -33,6 +33,8 @@
     }
   },
   "qa": "examples/excellent/output/01_panel_2x2.qa.json",
+  "scientific_qa": null,
+  "visual_qa": "examples/excellent/output/01_panel_2x2.visual-qa.json",
   "meta": {
     "title": "Synthetic island system: spatial and temporal structure",
     "subject": "2x2 plate: provinces, precipitation, sensor series, Hovmoller",
@@ -92,5 +94,21 @@
       "palette_verdict": "CONDITIONAL_PASS (greyscale dL*=1.0-2.9; direct white-halo labels mitigate)"
     }
   },
-  "generated_at": "2026-12-05T09:44:14+00:00"
+  "environment": {
+    "python": "3.13.13",
+    "dependencies": {
+      "gsvi": "0.2.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "scipy": "1.18.1",
+      "Pillow": "13.0.0",
+      "scikit-image": "0.26.0",
+      "pyvista": "0.49.3",
+      "geopandas": "1.2.1",
+      "rasterio": "1.5.2",
+      "xarray": "2026.12.0"
+    }
+  },
+  "generated_at": "2026-12-05T11:06:43+00:00"
 }

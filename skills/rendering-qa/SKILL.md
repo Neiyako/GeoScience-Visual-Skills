@@ -118,16 +118,41 @@ is also the per-check status. A check-level `not_run` is never a pass.
 
 | Domain | Implemented by the tools | Requires a human |
 |---|---|---|
-| Scientific | Presence of axis and colorbar labels only | Completeness, units, CRS/projection, numerical mapping, boundary accuracy, ranges, provenance, uncertainty |
-| Visual | Text inside canvas, minimum font size, severe text–text overlap, legend bbox, empty axes, image ink/contrast/edge/blank-band heuristics | Perceived contrast in print, line weights, occlusion of marks, legend completeness and meaning, hierarchy, whitespace judgment |
-| Output | Raster dimensions/DPI/metadata, PDF page size and font embedding, file decodability, perceptual regression | Physical-size confirmation against the target, SVG embedding, print-specific TIFF/compression checks, colour management |
+| Scientific | DataFrame shape/types/missing/duplicates/units/time; array finite/range; vector CRS/geometry/lon-lat/boundary provenance; raster CRS/nodata/orientation/resolution/grid; vector–raster alignment; sample size, p-value, CI order, causal wording, multiple comparisons, interpolation, log scale, colour range | Domain theory, model assumptions, sampling representativeness, whether the chosen statistical test fits the design |
+| Visual | Font-size/family variety, type hierarchy, legend occlusion, panel spacing, whitespace balance, canvas ratio, dominant colours, greyscale ΔL, deuteranopia ΔE76, text contrast, ink balance | Perceived contrast in print, occlusion of marks, legend meaning, hierarchy judgment at final size |
+| Output | Raster dimensions/DPI/metadata, PDF page size and font embedding, file decodability, perceptual regression, journal width/DPI/format | Physical-size confirmation against the target, SVG embedding, print-specific TIFF/compression checks, colour management |
+
+### Split QA reports (0.2.0)
+
+`save_figure()` always writes `<stem>.visual-qa.json` (visual + output) and
+writes `<stem>.scientific-qa.json` only when `scientific_checks=` is supplied.
+Both are also merged into the historical `<stem>.qa.json`.
+
+```python
+from gsvi.qa.scientific import inspect_dataframe, inspect_geo, audit_statistics
+from gsvi.render import save_figure
+
+checks = inspect_dataframe(frame, units={"T": "degC"}, time_column="time")
+checks += inspect_geo(boundary, official=False, require_provenance=True)
+checks += audit_statistics(n=len(frame), ci=(0.1, 0.5), design="observational",
+                           claim="warming causes the shift")
+
+save_figure(fig, "out/fig1", formats=("png", "pdf"),
+            scientific_checks=checks,
+            scientific_context={"source": "ERA5", "period": "1991-2020"},
+            journal="nature")
+```
+
+If no scientific checks are supplied, the scientific verdict is `null` /
+`NOT_RUN`; do not report it as `PASS`. See [SCIENTIFIC_QA.md](../../SCIENTIFIC_QA.md)
+and [VISUAL_QA.md](../../VISUAL_QA.md).
 
 ### Severity rules
 
 - Hard fails in the current suite are narrow: missing or unreadable raster,
-  unparseable or zero-page PDF, text below 4.5 pt, and regression below the
-  `FAIL` thresholds. Most image and PDF checks are warn-level and therefore
-  produce `CONDITIONAL_PASS`, not `FAIL`.
+  unparseable or zero-page PDF, text below 4.5 pt, image text contrast below
+  3:1, and regression below the `FAIL` thresholds. Most image and PDF checks
+  are warn-level and therefore produce `CONDITIONAL_PASS`, not `FAIL`.
 - `CONDITIONAL_PASS` is not "almost pass". Each warning needs a reason and a
   remediation or a signed exception.
 - `INSUFFICIENT_EVIDENCE` cannot be relabelled `PASS` because the figure looks
@@ -144,7 +169,11 @@ requires: a named CRS or projection; declared projected units; a study extent
 that matches the data; authoritative boundaries for real places (the bundled
 island is fictional and must say so); a scale bar whose ground length is valid
 at the central latitude; and a north arrow only when the map is north-up.
-These are manual checks; no `gsvi.qa` inspector validates them.
+`inspect_geo`, `inspect_raster` and `inspect_alignment` automate CRS, geometry,
+lon/lat range, resolution and alignment checks when the layer is available;
+boundary provenance is checked only if the caller passes `official`,
+`publisher`, `license` and `scale`. Scale-bar ground length, projection
+suitability and boundary authority remain manual judgments.
 
 ## Engine and tooling
 

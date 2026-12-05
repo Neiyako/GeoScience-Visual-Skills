@@ -1,8 +1,8 @@
 {
-  "verdict": "PASS",
+  "verdict": "CONDITIONAL_PASS",
   "counts": {
-    "pass": 15,
-    "warn": 0,
+    "pass": 17,
+    "warn": 3,
     "fail": 0,
     "not_run": 0
   },
@@ -80,7 +80,8 @@
         "sea_treatment": "negative elevations omitted from the land mesh; a flat, unlit #e8e8e8 sea plane sits at 0 m",
         "provenance": "Cached Terrarium/Mapzen tiles; visualization only, coastlines are not authoritative."
       }
-    }
+    },
+    "journal": null
   },
   "checks": [
     {
@@ -213,6 +214,194 @@
       "required": true
     },
     {
+      "id": "visual.grayscale_separation",
+      "category": "visual",
+      "status": "warn",
+      "message": "minimum pairwise lightness difference is 0.7 L*; add texture or direct labels",
+      "evidence": {
+        "min_delta_l": 0.73,
+        "colours": [
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.996078431372549
+          ],
+          [
+            0.9607843137254902,
+            0.9607843137254902,
+            0.9607843137254902
+          ],
+          [
+            0.9019607843137255,
+            0.9137254901960784,
+            0.8745098039215686
+          ],
+          [
+            0.8666666666666667,
+            0.8823529411764706,
+            0.807843137254902
+          ],
+          [
+            0.8,
+            0.8666666666666667,
+            0.6078431372549019
+          ],
+          [
+            0.796078431372549,
+            0.8549019607843137,
+            0.6078431372549019
+          ],
+          [
+            0.788235294117647,
+            0.8470588235294118,
+            0.596078431372549
+          ],
+          [
+            0.7568627450980392,
+            0.8313725490196079,
+            0.5686274509803921
+          ],
+          [
+            0.6980392156862745,
+            0.7647058823529411,
+            0.5647058823529412
+          ],
+          [
+            0.5411764705882353,
+            0.5764705882352941,
+            0.47058823529411764
+          ]
+        ],
+        "weights": [
+          0.6952,
+          0.0106,
+          0.0172,
+          0.0396,
+          0.0148,
+          0.0305,
+          0.0319,
+          0.0508,
+          0.0458,
+          0.0271,
+          0.031
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.cvd_separation",
+      "category": "visual",
+      "status": "warn",
+      "message": "minimum deuteranopia separation is 0.9 ΔE76; verify categorical encodings",
+      "evidence": {
+        "min_delta_e76_deuteranopia": 0.9,
+        "colours": [
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            0.996078431372549
+          ],
+          [
+            0.9607843137254902,
+            0.9607843137254902,
+            0.9607843137254902
+          ],
+          [
+            0.9019607843137255,
+            0.9137254901960784,
+            0.8745098039215686
+          ],
+          [
+            0.8666666666666667,
+            0.8823529411764706,
+            0.807843137254902
+          ],
+          [
+            0.8,
+            0.8666666666666667,
+            0.6078431372549019
+          ],
+          [
+            0.796078431372549,
+            0.8549019607843137,
+            0.6078431372549019
+          ],
+          [
+            0.788235294117647,
+            0.8470588235294118,
+            0.596078431372549
+          ],
+          [
+            0.7568627450980392,
+            0.8313725490196079,
+            0.5686274509803921
+          ],
+          [
+            0.6980392156862745,
+            0.7647058823529411,
+            0.5647058823529412
+          ],
+          [
+            0.5411764705882353,
+            0.5764705882352941,
+            0.47058823529411764
+          ]
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.text_contrast",
+      "category": "visual",
+      "status": "warn",
+      "message": "low contrast ceiling 3.9:1 against the dominant background",
+      "evidence": {
+        "contrast_ratio": 3.95,
+        "background": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.canvas_ratio",
+      "category": "visual",
+      "status": "pass",
+      "message": "image aspect ratio is 1.50:1",
+      "evidence": {
+        "ratio": 1.5,
+        "width_px": 2400,
+        "height_px": 1600
+      },
+      "required": true
+    },
+    {
+      "id": "visual.ink_balance",
+      "category": "visual",
+      "status": "pass",
+      "message": "ink is centred (offset 0.02)",
+      "evidence": {
+        "offset": 0.017,
+        "centroid": [
+          0.487,
+          0.49
+        ]
+      },
+      "required": true
+    },
+    {
       "id": "visual.ink_margin",
       "category": "visual",
       "status": "pass",
@@ -277,5 +466,5 @@
       "required": true
     }
   ],
-  "generated_at": "2026-12-05T09:46:20+00:00"
+  "generated_at": "2026-12-05T10:48:49+00:00"
 }

@@ -1,8 +1,8 @@
 {
-  "verdict": "PASS",
+  "verdict": "CONDITIONAL_PASS",
   "counts": {
-    "pass": 15,
-    "warn": 0,
+    "pass": 19,
+    "warn": 1,
     "fail": 0,
     "not_run": 0
   },
@@ -97,7 +97,8 @@
           1.0
         ]
       }
-    }
+    },
+    "journal": null
   },
   "checks": [
     {
@@ -230,6 +231,150 @@
       "required": true
     },
     {
+      "id": "visual.grayscale_separation",
+      "category": "visual",
+      "status": "pass",
+      "message": "fewer than two ink clusters; greyscale separation not applicable",
+      "evidence": {
+        "min_delta_l": null,
+        "colours": [
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.9647058823529412,
+            0.9647058823529412,
+            0.9686274509803922
+          ],
+          [
+            0.9333333333333333,
+            0.9333333333333333,
+            0.9333333333333333
+          ],
+          [
+            0.8901960784313725,
+            0.8901960784313725,
+            0.8862745098039215
+          ],
+          [
+            0.7725490196078432,
+            0.7686274509803922,
+            0.7450980392156863
+          ],
+          [
+            0.7254901960784313,
+            0.6980392156862745,
+            0.5764705882352941
+          ],
+          [
+            0.4745098039215686,
+            0.49019607843137253,
+            0.5098039215686274
+          ]
+        ],
+        "weights": [
+          0.8799,
+          0.0153,
+          0.0132,
+          0.0207,
+          0.0148,
+          0.0186,
+          0.0102
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.cvd_separation",
+      "category": "visual",
+      "status": "pass",
+      "message": "fewer than two ink clusters; CVD separation not applicable",
+      "evidence": {
+        "min_delta_e76_deuteranopia": null,
+        "colours": [
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.9647058823529412,
+            0.9647058823529412,
+            0.9686274509803922
+          ],
+          [
+            0.9333333333333333,
+            0.9333333333333333,
+            0.9333333333333333
+          ],
+          [
+            0.8901960784313725,
+            0.8901960784313725,
+            0.8862745098039215
+          ],
+          [
+            0.7725490196078432,
+            0.7686274509803922,
+            0.7450980392156863
+          ],
+          [
+            0.7254901960784313,
+            0.6980392156862745,
+            0.5764705882352941
+          ],
+          [
+            0.4745098039215686,
+            0.49019607843137253,
+            0.5098039215686274
+          ]
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.text_contrast",
+      "category": "visual",
+      "status": "warn",
+      "message": "low contrast ceiling 4.2:1 against the dominant background",
+      "evidence": {
+        "contrast_ratio": 4.19,
+        "background": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.canvas_ratio",
+      "category": "visual",
+      "status": "pass",
+      "message": "image aspect ratio is 1.50:1",
+      "evidence": {
+        "ratio": 1.5,
+        "width_px": 2400,
+        "height_px": 1600
+      },
+      "required": true
+    },
+    {
+      "id": "visual.ink_balance",
+      "category": "visual",
+      "status": "pass",
+      "message": "ink is centred (offset 0.01)",
+      "evidence": {
+        "offset": 0.013,
+        "centroid": [
+          0.487,
+          0.5
+        ]
+      },
+      "required": true
+    },
+    {
       "id": "visual.ink_margin",
       "category": "visual",
       "status": "pass",
@@ -294,5 +439,5 @@
       "required": true
     }
   ],
-  "generated_at": "2026-12-05T09:46:08+00:00"
+  "generated_at": "2026-12-05T11:07:02+00:00"
 }

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import platform
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping, Sequence
@@ -13,7 +14,10 @@ from .qa import (
     aggregate,
     check,
     inspect_figure,
+    inspect_figure_visual,
     inspect_image,
+    inspect_image_visual,
+    inspect_journal_conformance,
     inspect_pdf,
     write_report,
 )
@@ -29,6 +33,50 @@ def _relative(path: Path) -> str:
 
 def _stamp() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def _dependency_versions() -> dict[str, str]:
+    import importlib.metadata
+
+    names = ("gsvi", "numpy", "pandas", "matplotlib", "scipy", "Pillow",
+             "scikit-image", "pyvista", "geopandas", "rasterio", "xarray")
+    versions: dict[str, str] = {}
+    for name in names:
+        try:
+            versions[name] = importlib.metadata.version(name)
+        except Exception:
+            continue
+    return versions
+
+
+def _qa_bundle(
+    checks: Sequence[Check],
+    stem: Path,
+    context: dict[str, Any],
+    *,
+    scientific_checks: Sequence[Check] | None = None,
+    scientific_context: Mapping[str, Any] | None = None,
+) -> tuple[dict[str, Any], dict[str, Any] | None, dict[str, Any], dict[str, str | None]]:
+    """Write scientific-qa, visual-qa and the backward-compatible combined qa."""
+    scientific = list(scientific_checks or [])
+    visual = [c for c in checks if c.category in ("visual", "output")]
+    combined_checks = list(checks) + scientific
+    scientific_report = (
+        aggregate(scientific, dict(scientific_context or context))
+        if scientific else None
+    )
+    visual_report = aggregate(visual, context)
+    combined_report = aggregate(combined_checks, context)
+    paths: dict[str, str | None] = {
+        "qa": _relative(write_report(combined_report, stem.with_suffix(".qa.json"))),
+        "visual": _relative(write_report(visual_report,
+                                         stem.with_suffix(".visual-qa.json"))),
+        "scientific": None,
+    }
+    if scientific_report is not None:
+        paths["scientific"] = _relative(write_report(
+            scientific_report, stem.with_suffix(".scientific-qa.json")))
+    return combined_report, scientific_report, visual_report, paths
 
 
 def _metadata(preset: Preset, meta: Mapping[str, Any], dpi: int) -> dict[str, str]:
@@ -55,11 +103,17 @@ def save_figure(
     run_qa: bool = True,
     meta: Mapping[str, Any] | None = None,
     strict: bool = False,
+    scientific_checks: Sequence[Check] | None = None,
+    scientific_context: Mapping[str, Any] | None = None,
+    journal: str | None = None,
 ) -> dict[str, Any]:
     """Save one figure in one or more formats, then inspect the output.
 
     Returns a dict with written files, design metadata and the QA report. The
     QA verdict is PASS / CONDITIONAL_PASS / FAIL / INSUFFICIENT_EVIDENCE.
+    Scientific checks supplied by the caller are written to a separate
+    ``.scientific-qa.json``; visual and output checks go to ``.visual-qa.json``;
+    the historical combined ``.qa.json`` keeps the merged verdict.
     """
     p = preset if isinstance(preset, Preset) else load_preset(preset)
     path = Path(path)
@@ -92,12 +146,21 @@ def save_figure(
         files.append(out)
 
     qa_report = None
+    scientific_report = None
+    visual_report = None
+    qa_paths: dict[str, str | None] = {}
     if run_qa:
+        journal = journal or (str(meta.get("journal")) if meta.get("journal") else None)
         checks = inspect_figure(fig)
+        checks += inspect_figure_visual(fig)
+        image_visual_checked = False
         for out in files:
             suffix = out.suffix.lower()
             if suffix in (".png", ".jpg", ".jpeg", ".tif", ".tiff", ".gif", ".webp"):
                 checks += inspect_image(out, expected_dpi=dpi)
+                if not image_visual_checked:
+                    checks += inspect_image_visual(out)
+                    image_visual_checked = True
             elif suffix == ".pdf":
                 checks += inspect_pdf(out)
             elif suffix == ".svg":
@@ -105,6 +168,9 @@ def save_figure(
                     check("output.svg_present", "output", out.stat().st_size > 1000,
                           f"SVG written ({out.stat().st_size / 1024:.1f} KiB)", warn=True)
                 )
+        width_mm = float(fig.get_size_inches()[0]) * 25.4
+        checks += inspect_journal_conformance(
+            journal=journal, width_mm=width_mm, dpi=dpi, formats=formats)
         context = {
             "script": _relative(Path(meta.get("script", ""))) if meta.get("script") else "",
             "figure": _relative(stem),
@@ -113,10 +179,21 @@ def save_figure(
             "palettes": dict(p.raw.get("palette", {})),
             "dpi": dpi,
             "formats": list(formats),
+            "journal": journal,
             "data": meta.get("data", {}),
         }
-        qa_report = aggregate(checks, context)
-        write_report(qa_report, stem.with_suffix(".qa.json"))
+        scientific_ctx = {
+            "figure": _relative(stem),
+            "title": title,
+            "preset": p.id,
+            "data": meta.get("data", {}),
+            **dict(scientific_context or {}),
+        }
+        qa_report, scientific_report, visual_report, qa_paths = _qa_bundle(
+            checks, stem, context,
+            scientific_checks=scientific_checks,
+            scientific_context=scientific_ctx,
+        )
 
     files_mm: dict[str, dict[str, float]] = {}
     for out in files:
@@ -162,8 +239,14 @@ def save_figure(
         "dpi": dpi,
         "files": [_relative(f) for f in files],
         "files_mm": files_mm,
-        "qa": _relative(stem.with_suffix(".qa.json")) if qa_report else None,
+        "qa": qa_paths.get("qa"),
+        "scientific_qa": qa_paths.get("scientific"),
+        "visual_qa": qa_paths.get("visual"),
         "meta": meta,
+        "environment": {
+            "python": platform.python_version(),
+            "dependencies": _dependency_versions(),
+        },
         "generated_at": _stamp(),
     }
     (stem.with_suffix(".meta.json")).write_text(
@@ -177,6 +260,8 @@ def save_figure(
     return {
         "files": [str(f) for f in files],
         "qa": qa_report,
+        "scientific_qa": scientific_report,
+        "visual_qa": visual_report,
         "meta": sidecar,
     }
 
@@ -220,11 +305,15 @@ def save_image(
     run_qa: bool = True,
     meta: Mapping[str, Any] | None = None,
     extra_checks: Sequence[Check] | None = None,
+    scientific_checks: Sequence[Check] | None = None,
+    scientific_context: Mapping[str, Any] | None = None,
+    journal: str | None = None,
 ) -> dict[str, Any]:
     """Save a NumPy RGB/RGBA array or image file with DPI metadata and QA.
 
     ``extra_checks`` lets engine-specific callers (e.g. ``save_pyvista``) merge
-    additional raster checks into the same ``.qa.json`` report.
+    additional raster checks into the same report. Scientific checks supplied
+    by the caller are written to a separate ``.scientific-qa.json``.
     """
     from PIL import Image
 
@@ -251,24 +340,51 @@ def save_image(
     px_w, px_h = img.size
     width_mm = round(px_w / dpi * 25.4, 1)
     height_mm = round(px_h / dpi * 25.4, 1)
+    stem = path.with_suffix("")
     report = None
+    scientific_report = None
+    visual_report = None
+    qa_paths: dict[str, str | None] = {}
     if run_qa:
+        journal = journal or (str(meta.get("journal")) if meta.get("journal") else None)
         checks = inspect_image(path, expected_dpi=dpi)
+        checks += inspect_image_visual(path)
         if extra_checks:
             checks += list(extra_checks)
-        report = aggregate(checks, {"figure": _relative(path), "dpi": dpi,
-                                    "meta": meta})
-        write_report(report, path.with_suffix(".qa.json"))
+        checks += inspect_journal_conformance(
+            journal=journal, width_mm=float(width_mm), dpi=dpi,
+            formats=(path.suffix,))
+        context = {"figure": _relative(path), "dpi": dpi, "meta": meta,
+                   "journal": journal}
+        scientific_ctx = {
+            "figure": _relative(path), "dpi": dpi,
+            "meta": meta, **dict(scientific_context or {}),
+        }
+        report, scientific_report, visual_report, qa_paths = _qa_bundle(
+            checks, stem, context,
+            scientific_checks=scientific_checks,
+            scientific_context=scientific_ctx,
+        )
     sidecar = {"title": meta.get("title", path.stem), "dpi": dpi,
                "figure_mm": {"width": width_mm, "height": height_mm},
                "files_mm": {path.name: {"width": width_mm, "height": height_mm,
                                         "dpi": float(dpi)}},
-               "file": _relative(path), "meta": meta, "generated_at": _stamp()}
+               "file": _relative(path),
+               "qa": qa_paths.get("qa"),
+               "scientific_qa": qa_paths.get("scientific"),
+               "visual_qa": qa_paths.get("visual"),
+               "meta": meta,
+               "environment": {
+                   "python": platform.python_version(),
+                   "dependencies": _dependency_versions(),
+               },
+               "generated_at": _stamp()}
     path.with_suffix(".meta.json").write_text(
         json.dumps(sidecar, indent=2, ensure_ascii=False, default=str) + "\n",
         encoding="utf-8",
     )
-    return {"file": str(path), "qa": report}
+    return {"file": str(path), "qa": report,
+            "scientific_qa": scientific_report, "visual_qa": visual_report}
 
 
 def save_pyvista(
@@ -282,6 +398,9 @@ def save_pyvista(
     meta: Mapping[str, Any] | None = None,
     text_sizes_px: Mapping[str, float | Sequence[float]] | None = None,
     min_text_pt: float = 6.0,
+    scientific_checks: Sequence[Check] | None = None,
+    scientific_context: Mapping[str, Any] | None = None,
+    journal: str | None = None,
 ) -> dict[str, Any]:
     """Render a PyVista plotter offscreen and save a DPI-tagged PNG.
 
@@ -299,4 +418,7 @@ def save_pyvista(
     return save_image(
         image, path, dpi=dpi, run_qa=run_qa, meta=meta,
         extra_checks=extra_checks,
+        scientific_checks=scientific_checks,
+        scientific_context=scientific_context,
+        journal=journal,
     )

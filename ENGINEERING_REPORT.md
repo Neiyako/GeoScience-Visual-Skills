@@ -223,3 +223,22 @@ gsvi install-skills      # 安装 9 个 Skills 到 Claude skills 目录
 | 模板 | CONDITIONAL_PASS | 4 PASS + 1 CONDITIONAL_PASS（2.5d bbox 误报，目检通过） |
 
 > 完整命令与原始日志：`tests/run_all.sh`。
+
+## V2 验收（0.2.0，2026-12-05）
+
+上表是 v0.1.0 的历史证据，保留不改。V2 的当前证据：
+
+| 项目 | 结果 | 证据 |
+|---|---|---|
+| 单元测试 | PASS | `pytest -q` → 240 passed, 1 skipped |
+| 全量门禁 | PASS | `tests/run_all.sh` → `GATE_EXIT=0` |
+| QA sidecar | CONDITIONAL_PASS | 34 个：9 PASS + 25 CONDITIONAL_PASS，0 FAIL |
+| 导出尺寸 | PASS | 62 个文件与声明画布误差 ≤1 mm |
+| 回归 | PASS | examples 29 图、templates 5 图 |
+| GeoBoundary 真实集成 | PASS（技术）/ NOT_RUN（官方性） | Bhutan ADM1 20 图元、哈希一致、validate 14/14；官方性与法律合规未核验 |
+| Windows CI | NOT_RUN | 仅配置，未执行 |
+| 真实 ERA5/CF 验收 | NOT_RUN | 未使用真实文件 |
+
+完整前后架构、覆盖范围、未完成项与已知问题见
+[V2_UPGRADE_REPORT.md](V2_UPGRADE_REPORT.md)。V2 总体结论为
+**CONDITIONAL_PASS**，不是 PASS。

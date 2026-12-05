@@ -1,0 +1,16 @@
+schema: gsvi-preset-manifest/1
+# Shipped presets. Local research presets may live in design-presets/*.yaml but
+# must not be enumerated as part of the public contract unless listed here.
+presets:
+  - nature
+  - science
+  - agu
+  - minimal
+  - gradient
+  - cartography
+  - terrain
+  - 3d
+  - comic
+  - chinese-academic
+  - editorial
+  - journal-reference

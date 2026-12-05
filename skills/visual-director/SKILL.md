@@ -49,7 +49,18 @@ Synthetic data is the default for every plan; never download real data for a dem
 
 ### Handoff contract
 
-The handoff is the only object the rendering skill needs; `references/output-spec.md` validates every field.
+The handoff is the only object the rendering skill needs; `references/output-spec.md` validates every field. `gsvi.plan.plan_figure()` can generate the machine-readable starting point, and `gsvi.plan.write_plan()` writes it to JSON:
+
+```bash
+.venv/bin/python -m gsvi plan "Compare seasonal warming across East China" \
+  --rows 240 --time --json
+```
+
+The plan records assumptions and open questions separately. When a critical
+scientific parameter is unknown (units, baseline period, aggregation level,
+sample size, CRS or uncertainty definition), ask the user instead of filling a
+default. The QA block in the handoff must keep scientific and visual verdicts
+separate; `NOT_RUN` is not a pass.
 
 ```json
 {

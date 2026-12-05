@@ -33,6 +33,8 @@
     }
   },
   "qa": "examples/real/output/06_east_china_hillshade_slope.qa.json",
+  "scientific_qa": null,
+  "visual_qa": "examples/real/output/06_east_china_hillshade_slope.visual-qa.json",
   "meta": {
     "title": "华东地形：光照、坡度与坡向（真实 DEM）",
     "subject": "Hillshade, slope, aspect and hypsometric relief of the real East China DEM",
@@ -96,5 +98,21 @@
       "provenance": "DEM: Terrarium/Mapzen (AWS Open Data), ~1 km; 仅地形可视化，非测绘成果"
     }
   },
-  "generated_at": "2026-12-05T09:44:10+00:00"
+  "environment": {
+    "python": "3.13.13",
+    "dependencies": {
+      "gsvi": "0.1.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "scipy": "1.18.1",
+      "Pillow": "13.0.0",
+      "scikit-image": "0.26.0",
+      "pyvista": "0.49.3",
+      "geopandas": "1.2.1",
+      "rasterio": "1.5.2",
+      "xarray": "2026.12.0"
+    }
+  },
+  "generated_at": "2026-12-05T10:48:46+00:00"
 }

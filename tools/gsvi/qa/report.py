@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any, Iterable, Sequence
 
 VERDICTS = ("PASS", "CONDITIONAL_PASS", "FAIL", "INSUFFICIENT_EVIDENCE", "NOT_RUN")
+CATEGORIES = ("scientific", "visual", "output")
 
 
 @dataclass
@@ -88,6 +89,36 @@ def merge(*reports: dict[str, Any], context: dict[str, Any] | None = None) -> di
     if context:
         merged_context.update(context)
     return aggregate(checks, merged_context)
+
+
+def filter_category(checks: Sequence[Check], *categories: str) -> list[Check]:
+    """Return the checks whose category is in ``categories``."""
+    allowed = set(categories)
+    return [c for c in checks if c.category in allowed]
+
+
+def aggregate_split(
+    checks: Sequence[Check],
+    context: dict[str, Any] | None = None,
+) -> dict[str, dict[str, Any] | None]:
+    """Aggregate the same checks into scientific, visual and combined reports.
+
+    Scientific QA and Visual QA are independent systems with independent
+    verdicts. ``visual`` intentionally includes ``output`` checks (export
+    dimensions, DPI, font embedding) because they describe the rendered
+    artefact. ``combined`` keeps the historical single-report contract; its
+    verdict is the worst of the input checks.
+    """
+    checks = list(checks)
+    scientific = filter_category(checks, "scientific")
+    visual = filter_category(checks, "visual", "output")
+    return {
+        "combined": aggregate(checks, context),
+        "scientific": aggregate(scientific, context) if scientific else None,
+        "visual": aggregate(visual, context) if visual else None,
+        "scientific_checks": scientific,
+        "visual_checks": visual,
+    }
 
 
 def write_report(report: dict[str, Any], path: str | Path) -> Path:

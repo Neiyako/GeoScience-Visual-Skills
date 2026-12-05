@@ -1,8 +1,8 @@
 {
-  "verdict": "PASS",
+  "verdict": "CONDITIONAL_PASS",
   "counts": {
-    "pass": 26,
-    "warn": 0,
+    "pass": 35,
+    "warn": 3,
     "fail": 0,
     "not_run": 0
   },
@@ -24,6 +24,7 @@
       "png",
       "pdf"
     ],
+    "journal": null,
     "data": {
       "synthetic": false,
       "provenance": {
@@ -147,6 +148,108 @@
       "message": "no empty axes",
       "evidence": {
         "axes_indices": []
+      },
+      "required": true
+    },
+    {
+      "id": "visual.font_size_variety",
+      "category": "visual",
+      "status": "warn",
+      "message": "7 distinct font sizes indicate weak hierarchy: [6.3, 6.4, 6.5, 7.0, 8.0, 9.0, 11.0]",
+      "evidence": {
+        "sizes_pt": [
+          6.3,
+          6.4,
+          6.5,
+          7.0,
+          8.0,
+          9.0,
+          11.0
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.font_family_variety",
+      "category": "visual",
+      "status": "pass",
+      "message": "1 font families: ['Comic Sans MS']",
+      "evidence": {
+        "families": [
+          "Comic Sans MS"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.type_hierarchy",
+      "category": "visual",
+      "status": "pass",
+      "message": "largest/smallest text ratio is 1.75",
+      "evidence": {
+        "ratio": 1.746,
+        "sizes_pt": [
+          6.3,
+          6.4,
+          6.5,
+          7.0,
+          8.0,
+          9.0,
+          11.0
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.legend_occlusion",
+      "category": "visual",
+      "status": "pass",
+      "message": "legends do not dominate their axes",
+      "evidence": {
+        "occlusions": []
+      },
+      "required": true
+    },
+    {
+      "id": "visual.panel_spacing",
+      "category": "visual",
+      "status": "pass",
+      "message": "panel gaps are consistent (min 10.0 mm, CV=0.20)",
+      "evidence": {
+        "gaps_mm": [
+          9.99,
+          14.87
+        ],
+        "min_mm": 9.99,
+        "cv": 0.196
+      },
+      "required": true
+    },
+    {
+      "id": "visual.whitespace_balance",
+      "category": "visual",
+      "status": "pass",
+      "message": "margins are balanced",
+      "evidence": {
+        "margins": {
+          "left": 0.065,
+          "right": 0.09,
+          "top": 0.138,
+          "bottom": 0.126
+        },
+        "axes_area_fraction": 0.622
+      },
+      "required": true
+    },
+    {
+      "id": "visual.canvas_ratio",
+      "category": "visual",
+      "status": "pass",
+      "message": "canvas aspect ratio is 1.31:1",
+      "evidence": {
+        "ratio": 1.307,
+        "width_mm": 183.0,
+        "height_mm": 140.0
       },
       "required": true
     },
@@ -280,6 +383,183 @@
       "required": true
     },
     {
+      "id": "visual.grayscale_separation",
+      "category": "visual",
+      "status": "warn",
+      "message": "minimum pairwise lightness difference is 1.9 L*; add texture or direct labels",
+      "evidence": {
+        "min_delta_l": 1.9,
+        "colours": [
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.9921568627450981,
+            0.9882352941176471,
+            0.9882352941176471
+          ],
+          [
+            0.9725490196078431,
+            0.9725490196078431,
+            0.9686274509803922
+          ],
+          [
+            0.9568627450980393,
+            0.9450980392156862,
+            0.9294117647058824
+          ],
+          [
+            0.9254901960784314,
+            0.9333333333333333,
+            0.9372549019607843
+          ],
+          [
+            0.8745098039215686,
+            0.9176470588235294,
+            0.9450980392156862
+          ],
+          [
+            0.9137254901960784,
+            0.8392156862745098,
+            0.788235294117647
+          ],
+          [
+            0.7686274509803922,
+            0.8274509803921568,
+            0.8588235294117647
+          ],
+          [
+            0.7098039215686275,
+            0.7019607843137254,
+            0.7019607843137254
+          ],
+          [
+            0.5215686274509804,
+            0.5411764705882353,
+            0.5529411764705883
+          ]
+        ],
+        "weights": [
+          0.6283,
+          0.0244,
+          0.025,
+          0.0449,
+          0.0478,
+          0.0516,
+          0.0505,
+          0.0325,
+          0.0478,
+          0.0403
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.cvd_separation",
+      "category": "visual",
+      "status": "warn",
+      "message": "minimum deuteranopia separation is 4.8 ΔE76; verify categorical encodings",
+      "evidence": {
+        "min_delta_e76_deuteranopia": 4.76,
+        "colours": [
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.9921568627450981,
+            0.9882352941176471,
+            0.9882352941176471
+          ],
+          [
+            0.9725490196078431,
+            0.9725490196078431,
+            0.9686274509803922
+          ],
+          [
+            0.9568627450980393,
+            0.9450980392156862,
+            0.9294117647058824
+          ],
+          [
+            0.9254901960784314,
+            0.9333333333333333,
+            0.9372549019607843
+          ],
+          [
+            0.8745098039215686,
+            0.9176470588235294,
+            0.9450980392156862
+          ],
+          [
+            0.9137254901960784,
+            0.8392156862745098,
+            0.788235294117647
+          ],
+          [
+            0.7686274509803922,
+            0.8274509803921568,
+            0.8588235294117647
+          ],
+          [
+            0.7098039215686275,
+            0.7019607843137254,
+            0.7019607843137254
+          ],
+          [
+            0.5215686274509804,
+            0.5411764705882353,
+            0.5529411764705883
+          ]
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.text_contrast",
+      "category": "visual",
+      "status": "pass",
+      "message": "best foreground/background contrast is 4.9:1",
+      "evidence": {
+        "contrast_ratio": 4.95,
+        "background": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.canvas_ratio",
+      "category": "visual",
+      "status": "pass",
+      "message": "image aspect ratio is 1.31:1",
+      "evidence": {
+        "ratio": 1.307,
+        "width_px": 2161,
+        "height_px": 1653
+      },
+      "required": true
+    },
+    {
+      "id": "visual.ink_balance",
+      "category": "visual",
+      "status": "pass",
+      "message": "ink is centred (offset 0.01)",
+      "evidence": {
+        "offset": 0.01,
+        "centroid": [
+          0.49,
+          0.502
+        ]
+      },
+      "required": true
+    },
+    {
       "id": "output.pdf_pages",
       "category": "output",
       "status": "pass",
@@ -368,5 +648,5 @@
       "required": true
     }
   ],
-  "generated_at": "2026-12-05T09:44:39+00:00"
+  "generated_at": "2026-12-05T10:49:13+00:00"
 }

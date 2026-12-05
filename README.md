@@ -9,7 +9,9 @@
 
 ![可爱风真实数据示例](docs/images/hero.jpg)
 
-**9 个 Claude Code Skills · 12 套设计预设 · 33 个语义色板 · 40 个引擎注册 · 37 个可执行示例 · 5 个模板**
+**9 个 Claude Code Skills · 12 套设计预设 · 4 套视觉系统 · 33 个语义色板 · 40 个引擎注册 · 37 个可执行示例 · 5 个模板 · 241 项测试**
+
+> V2 在不移除任何既有 preset、色板、示例或 skill 的前提下，新增独立的 **Scientific QA** 与 **Visual QA**、结构化 Figure Plan、地理/气候数据基础设施、引擎状态链与四套视觉系统路由。科学判定与视觉判定不再混为一谈；未运行的检查写 `NOT_RUN`，不写 `PASS`。
 
 ## 可爱，但不失严谨
 
@@ -20,7 +22,7 @@
 
 ## 真实数据 × 可爱风展示
 
-下面 9 张图全部由 `examples/real/` 的脚本从仓库内真实数据缓存生成，输出 PNG + PDF + SVG，并附带 `.meta.json` 与 `.qa.json`。9 张图的导出规格与结构 QA 均为 **PASS**。图中的中文使用小赖字体，拉丁与数字使用 Comic Sans MS；可爱是默认外观，结论与数据不受影响。
+下面 9 张图全部由 `examples/real/` 的脚本从仓库内真实数据缓存生成，输出 PNG + PDF + SVG，并附带 `.meta.json` 与 `.qa.json`。9 张图的结构 QA 为 **PASS**；V2 的视觉 QA 已重跑，9 张全部为 **CONDITIONAL_PASS**（主要警告为灰度分离、CVD 分离、字号种类与留白），0 FAIL。图中的中文使用小赖字体，拉丁与数字使用 Comic Sans MS；可爱是默认外观，结论与数据不受影响。这些真实示例没有附带 Scientific QA 输入，其科学正确性判定为 **NOT_RUN**，不能把结构/视觉 QA 的结果当成科学通过。
 
 | | | |
 |---|---|---|
@@ -47,10 +49,16 @@
 
 ## 核心能力
 
-- **12 套可执行 preset**：`nature`、`science`、`agu`、`minimal`、`gradient`、`cartography`、`terrain`、`3d`、`comic`（可爱风完整方案）、`chinese-academic`、`editorial`、`journal-reference`。支持 `extends` 深合并，可导出 Matplotlib rcParams、Plotly template、ggplot2 theme、CSS variables 与 JSON tokens。
+- **12 套可执行 preset**：`nature`、`science`、`agu`、`minimal`、`gradient`、`cartography`、`terrain`、`3d`、`comic`（可爱风完整方案）、`chinese-academic`、`editorial`、`journal-reference`。支持 `extends` 深合并，可导出 Matplotlib rcParams、Plotly template、ggplot2 theme、CSS variables 与 JSON tokens。`design-presets/manifest.yaml` 固定公开契约，本地新增 YAML 不会改变 preset 数量。
+- **4 套视觉系统**：`cute`、`academic`、`nature-editorial`、`modern-data`，通过 `design-presets/systems.yaml` 路由到现有 preset；不复制字体与色板。
 - **33 个语义色板**：按 sequential / diverging / qualitative / cyclic / terrain / density 分类。发散色围绕有意义的 0 或阈值；定性色不插值成渐变；禁止 jet/rainbow。
-- **40 个引擎注册表**：18 个 Python、8 个 R、8 个 JavaScript、6 个 CLI。`gsvi engines` 在运行时如实探测，缺失引擎标为 `missing`，不假装可用。
-- **结构化 QA**：`PASS` / `CONDITIONAL_PASS` / `FAIL` / `INSUFFICIENT_EVIDENCE` / `NOT_RUN` 五态，`NOT_RUN ≠ PASS`；检查文本越界、最小字号、DPI、字体嵌入、导出尺寸与图像结构。
+- **40 个引擎注册表**：18 个 Python、8 个 R、8 个 JavaScript、6 个 CLI。状态链区分 registered / installed / executable / verified / applicable；`verify-engine` 会生成真实产物后才标 verified，其余如实 `NOT_RUN`。
+- **Scientific QA（42 个检查）**：数据维度、缺失、类型、单位、时间顺序；矢量 CRS、几何有效性、经纬度范围、边界来源；栅格配准、分辨率、方向、对齐；样本量、CI、因果措辞、多重比较、插值、对数坐标与色标范围。独立写入 `.scientific-qa.json`。
+- **Visual QA（18 个检查）**：字号与层级、图例遮挡、面板间距、灰度与 deuteranopia 分离、文字对比度、墨量、画布比例、期刊宽度/DPI/格式。独立写入 `.visual-qa.json`；合并 `.qa.json` 仅为向后兼容。
+- **Figure Plan**：`gsvi.plan.plan_figure()` 把问题转成结构化计划（图表、数据映射、统计、坐标轴、颜色、字体、图例、面板、引擎、输出、QA、假设与待确认问题），可写 JSON 交接给下游。
+- **地理与气候数据基础设施**：矢量 SHP/GeoJSON/GPKG/GeoParquet/FlatGeobuf 与 GeoTIFF/COG/NetCDF/GRIB/HDF5/Zarr 读取、CRS/bbox/修复/对齐、SHA-256 provenance；CF 诊断、距平、趋势、Hovmöller、气压层与纬度加权平均。
+- **GeoBoundary 可选集成**：v0.6.0 真实 resolve/fetch 已联调（Bhutan ADM1，20 个图元，EPSG:4326，SHA-256 一致，原生 validate 14/14）；默认禁网，边界官方性与许可合规仍需人工确认。
+- **扩展统计图**：ECDF、ridgeline、ROC/PR、校准、残差、Bland–Altman、bootstrap CI、forest、Kaplan–Meier、PCA biplot、平行坐标、相关矩阵、雷达图，以及渐变 heatmap/hexbin/KDE/contour。
 - **真实数据示例**：地图、统计、2.5D、地形坡面与 PyVista 3D，全部可从本地缓存复现。
 - **回归基线**：dHash + SSIM 对比 `baselines/`，视觉改动不再靠肉眼记忆。
 
@@ -64,7 +72,7 @@ python3 -m venv .venv
 .venv/bin/python -m gsvi.cli env
 ```
 
-运行单元测试与全量门禁：
+运行单元测试与全量门禁（当前基线：240 passed, 1 skipped）：
 
 ```bash
 .venv/bin/python -m pytest -q
@@ -90,7 +98,7 @@ for f in examples/real/0*.py; do .venv/bin/python "$f"; done
 ```text
 把 https://github.com/Neiyako/GeoScience-Visual-Skills 部署到 ~/GeoScience-Visual-Skills：
 克隆后运行 python3 -m venv .venv && .venv/bin/pip install -e ".[dev,statistical,geographic,three-d]"，
-再运行 .venv/bin/python -m gsvi.cli env、.venv/bin/python -m pytest -q（应 138 passed）、bash tests/run_all.sh，
+再运行 .venv/bin/python -m gsvi.cli env、.venv/bin/python -m pytest -q（应 240 passed, 1 skipped）、bash tests/run_all.sh，
 并用 .venv/bin/python -m gsvi.cli install-skills --target ~/.claude/skills 安装 9 个 Skills。
 同名 skill 先问我；不装 R/GMT/QGIS，不改全局配置，不把 NOT_RUN 当 PASS；
 最后报告安装路径、pytest 结果、skills 列表与门禁结论。
@@ -99,23 +107,32 @@ for f in examples/real/0*.py; do .venv/bin/python "$f"; done
 ## 目录
 
 ```
-DESIGN_SYSTEM.md          设计原则、色板语义、渐变规则、字体与版式
+ARCHITECTURE.md           仓库审计、V2 架构、阶段计划与验证政策
+DESIGN_SYSTEM.md          设计原则、色板语义、渐变规则、字体、版式与四套视觉系统
+SCIENTIFIC_QA.md          科学正确性检查、五态判定、API 与边界
+VISUAL_QA.md              视觉/输出检查、阈值、期刊约束与边界
+DATA_SOURCES.md           10 个数据源登记、provenance 与不自动下载政策
+GEOGRAPHIC_DATA.md        矢量/栅格读取、CRS、对齐、地形、水文与基础设施
+GEOBOUNDARY_INTEGRATION.md GeoBoundary v0.6.0 审计、适配器与真实联调证据
+ROADMAP.md                V2 各阶段五态状态与下一优先级
+V2_UPGRADE_REPORT.md      V2 验收报告：前后架构、测试、限制与未完成项
 SKILL_INDEX.md            9 个 Skills 的路由表与 12 步工作流
-ENGINE_SELECTION.md       40 个引擎的能力矩阵与选择规则
+ENGINE_SELECTION.md       40 个引擎的能力矩阵、状态链与选择规则
 CONTRIBUTING.md           Skill 格式、统计/地图分线、合成数据政策
 SKILLS_INSTALL.md         把 9 个 Skills 安装到 Claude Code
 ENGINEERING_REPORT.md     工程验收报告与已知问题记录
 skills/                   9 个 SKILL.md + 各自一层 references/
-design-presets/           12 套 YAML，可导出 Matplotlib/Plotly/ggplot2/CSS/JSON
+design-presets/           12 套 YAML + manifest.yaml + systems.yaml
 palettes/                 33 个语义色板 + catalog.yaml + 预览
 tools/gsvi/               核心 Python 包与 CLI
 tools/*/                  6 个薄封装脚本
 examples/                 37 个示例：28 个合成数据 + 9 个真实数据
-data/                     合成数据说明 + data/real 真实数据缓存与来源
+data/                     合成数据说明 + data/real 缓存 + data-sources.yaml
 tests/                    pytest 与 tests/run_all.sh
 templates/                5 个起始模板：statistical / geographic / terrain / 2.5d / 3d
 baselines/                dHash + SSIM 回归基线
 docs/images/              README 展示图（由 examples/real 输出压缩生成）
+scripts/                  fetch_real_data.py 与 verify_geoboundary.py 等数据/联调脚本
 requirements/             core / statistical / geographic / 3d / dev
 ```
 
@@ -146,6 +163,10 @@ requirements/             core / statistical / geographic / 3d / dev
 
 ```bash
 gsvi env
+gsvi plan "比较 1991–2020 与 2021–2024 的生长季升温" --rows 240 --time --json
+gsvi systems --json
+gsvi sources --health --json
+gsvi verify-engine matplotlib --status
 gsvi palette-analyze journal-soft
 gsvi palette-preview --kind qualitative --out palettes/preview/qualitative.png
 gsvi font-check --preset nature --preview palettes/preview/fonts-nature.png
@@ -157,31 +178,43 @@ gsvi regression check --baseline out/baseline-statistical --current examples/sta
 gsvi install-skills --target ~/.claude/skills
 ```
 
-Python API 的入口是 `gsvi.render.save_figure`：一次调用完成 PNG/PDF 保存、元数据 sidecar 与结构 QA。3D 使用 `gsvi.render.save_pyvista`，动画使用 `gsvi.render.save_animation`。
+Python API 的入口是 `gsvi.render.save_figure`：一次调用完成 PNG/PDF 保存、元数据 sidecar、合并 QA 与分项 QA。传入 `scientific_checks=` 才会写科学 QA；视觉 QA 总是运行。3D 使用 `gsvi.render.save_pyvista`，动画使用 `gsvi.render.save_animation`。Figure Plan 使用 `gsvi.plan.plan_figure` / `write_plan`。
 
 ## 测试与验收
 
-- **138 个 pytest 用例**：颜色空间、色板、preset、字体、引擎、QA 五态、回归、Skills 格式、示例与模板契约、真实数据 roundtrip。
+- **241 个 pytest 用例**（240 passed，1 个环境相关 skip）：颜色空间、色板、preset、字体、引擎状态链、QA 五态与分项报告、回归、Skills 格式、示例与模板契约、真实数据 roundtrip、地理/栅格读取、统计数据、气候工作流、Figure Plan、数据源登记与 GeoBoundary 适配器。
 - **全量门禁** `tests/run_all.sh`：单元测试 → 全部合成示例 → 5 个模板 → QA sidecar → 导出尺寸核对 → 与 `baselines/` 的 dHash + SSIM 回归。任一 FAIL / INSUFFICIENT_EVIDENCE / NOT_RUN、尺寸超出 1 mm 或回归 FAIL 即失败。
-- **当前门禁结果**：`pytest 138 passed`；35 个 QA（34 PASS + 1 CONDITIONAL_PASS）；62 个导出文件尺寸吻合；examples 回归 29 张、templates 回归 5 张全 PASS。
-- **CI**：GitHub Actions 在 Ubuntu + macOS 上运行 138 个单元测试（Linux 安装 Noto CJK 字体）。全量门禁含逐像素回归，基线依赖本机字体，因此在本地运行。
+- **当前门禁结果**：`pytest 240 passed, 1 skipped`；默认门禁 34 个 QA sidecar（9 PASS + 25 CONDITIONAL_PASS，0 FAIL）；62 个导出文件尺寸吻合；examples 回归 29 张、templates 回归 5 张全 PASS。真实示例另行重跑：9 个视觉 QA 全部 CONDITIONAL_PASS，0 FAIL；科学 QA 未提供输入，判定 NOT_RUN。
+- **CI**：GitHub Actions 在 Ubuntu + macOS + Windows 上运行 241 个单元测试（Linux 安装 Noto CJK 字体）。Windows job 已配置但尚未在远端或本机执行，状态为 `NOT_RUN`。全量门禁含逐像素回归，基线依赖本机字体，因此在本地运行。
 
-结构 QA 只能证明「没有发现结构性缺陷」，不能证明科学结论正确。所有示例仍需人工在最终印刷尺寸下目检，并检查灰度与 deuteranopia 版本。
+结构 QA 只能证明「没有发现结构性缺陷」，不能证明科学结论正确。Scientific QA 与 Visual QA 是两条独立线路：前者检查数据/统计/空间假设，后者检查可读性与输出约束。所有示例仍需人工在最终印刷尺寸下目检，并检查灰度与 deuteranopia 版本。未提供 Scientific QA 输入的示例，其科学判定是 `NOT_RUN`。
 
 ## 已知限制
 
-- **环境**：当前机器未安装 R、GMT、QGIS、GRASS、SAGA、ParaView、Blender；`gsvi engines` 会如实报告 `missing`。PyVista 使用无头渲染；3D 示例输出静态 PNG/GIF，不是交互式场景。
+- **环境**：当前机器未安装 R、GMT、QGIS、GRASS、SAGA、ParaView、Blender；`gsvi engines` 会如实报告 `missing`。GeoBoundary 0.6.0 仅为联调安装在项目 venv 中，不是 GSVI 必装依赖。PyVista 使用无头渲染；3D 示例输出静态 PNG/GIF，不是交互式场景。
+- **macOS 可编辑安装**：Python 3.13 的 `site.py` 会跳过带 UF_HIDDEN 标志的 `.pth`，导致 `import gsvi` 失败。处理方式是升级 setuptools，并对 `.venv/lib/python*/site-packages/__editable__*.pth` 执行 `chflags nohidden`；若系统反复重置该标志，可把 `tools/gsvi` 符号链接到 `.venv/lib/python*/site-packages/gsvi` 作为开发环境兜底。这是本机环境问题，不是仓库代码缺陷。
 - **PDF**：字体嵌入检查依赖 `pypdf`；某些系统字体的子集化行为可能因平台而异。示例默认使用本机可解析的字体链。
-- **QA 边界**：文本越界、字号、颜色语义、DPI、字体嵌入等可自动检查；科学正确性、投影适宜性、统计模型合理性必须人工判断。
+- **QA 边界**：Scientific QA 只能检查可测的数据/统计/空间假设，不能证明领域结论；Visual QA 不能发现遮挡关键数据或误导性坐标轴截断。科学正确性与最终印刷可读性仍需人工判断。
+- **GeoBoundary**：可选集成已完成真实联调：Bhutan ADM1 20 个图元、EPSG:4326、本地文件 SHA-256 与来源一致、GeoBoundary 原生 validate 14/14 通过。GSVI 不依赖它，也不会自动下载边界；网络必须显式开启。边界官方性、目标地区制图合规与法律许可审查仍为 `NOT_RUN`。详见 [GEOBOUNDARY_INTEGRATION.md](GEOBOUNDARY_INTEGRATION.md)。
+- **Agent 执行循环**：V2 提供 Figure Plan 与分项 QA，但尚未实现自动「检查 → 渲染 → QA → 修复」闭环；关键科学参数未知时仍需向用户提问。
+- **示例覆盖**：四套视觉系统、每个新增统计图和气候工作流尚未各自配齐专属示例与模板；真实 ERA5/CF 文件未用于验收。
 - **配色版权**：四套 journal 参考色板来自用户截图转录，未声明原始许可；仓库不主张其版权，再分发前请核实。
 - **示例数据**：`examples/` 下 28 个合成示例不能用于真实科学推断；`examples/real/` 的 9 幅图使用 Natural Earth、ERA5（Open-Meteo）、NASA GISTEMP 与 NOAA CO₂ 的真实数据，由 `scripts/fetch_real_data.py` 生成缓存，来源与许可见 `data/real/SOURCES.json`。边界为示意性数据，非中国官方标准地图。
 - **许可**：代码与文档以 MIT 发布，见 [LICENSE](LICENSE)。
 
 ## 文档
 
+- [ARCHITECTURE.md](ARCHITECTURE.md) — 审计、前后架构与验证政策
+- [SCIENTIFIC_QA.md](SCIENTIFIC_QA.md) — 科学正确性审核
+- [VISUAL_QA.md](VISUAL_QA.md) — 视觉与输出审核
+- [DATA_SOURCES.md](DATA_SOURCES.md) — 数据源登记与来源政策
+- [GEOGRAPHIC_DATA.md](GEOGRAPHIC_DATA.md) — 地理数据系统
+- [GEOBOUNDARY_INTEGRATION.md](GEOBOUNDARY_INTEGRATION.md) — GeoBoundary 集成与未验证项
+- [ROADMAP.md](ROADMAP.md) — V2 阶段状态
+- [V2_UPGRADE_REPORT.md](V2_UPGRADE_REPORT.md) — V2 验收报告
 - [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) — 设计原则、色板语义、字体与版式
 - [SKILL_INDEX.md](SKILL_INDEX.md) — 9 个 Skills 的路由与 12 步工作流
-- [ENGINE_SELECTION.md](ENGINE_SELECTION.md) — 40 个引擎的能力矩阵
+- [ENGINE_SELECTION.md](ENGINE_SELECTION.md) — 40 个引擎的能力矩阵与状态链
 - [SKILLS_INSTALL.md](SKILLS_INSTALL.md) — 安装到 Claude Code
 - [CONTRIBUTING.md](CONTRIBUTING.md) — 贡献与数据政策
 - [ENGINEERING_REPORT.md](ENGINEERING_REPORT.md) — 工程验收报告

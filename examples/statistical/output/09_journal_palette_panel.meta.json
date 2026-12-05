@@ -39,6 +39,8 @@
     }
   },
   "qa": "examples/statistical/output/09_journal_palette_panel.qa.json",
+  "scientific_qa": null,
+  "visual_qa": "examples/statistical/output/09_journal_palette_panel.visual-qa.json",
   "meta": {
     "title": "Four journal reference palettes in practice",
     "subject": "2x2 palette demonstration: boxplots, gradient violins, PCA scores with 95% ellipses, gradient mean bars",
@@ -77,5 +79,21 @@
       ]
     }
   },
-  "generated_at": "2026-12-05T09:45:06+00:00"
+  "environment": {
+    "python": "3.13.13",
+    "dependencies": {
+      "gsvi": "0.2.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "scipy": "1.18.1",
+      "Pillow": "13.0.0",
+      "scikit-image": "0.26.0",
+      "pyvista": "0.49.3",
+      "geopandas": "1.2.1",
+      "rasterio": "1.5.2",
+      "xarray": "2026.12.0"
+    }
+  },
+  "generated_at": "2026-12-05T11:07:32+00:00"
 }

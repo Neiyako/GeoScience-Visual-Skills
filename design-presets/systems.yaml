@@ -1,0 +1,105 @@
+schema: gsvi-visual-systems/1
+updated: 2026-12-05
+note: >
+  Four visual systems. Each maps to shipped presets; the preset supplies the
+  executable fonts and palettes. Examples are existing generated figures, not
+  new renders. A system is a routing layer, not a claim that every preset has
+  been visually re-reviewed.
+systems:
+  cute:
+    name: Cute Scientific
+    description: Warm teaching and outreach voice with strict quantitative checks.
+    default_preset: comic
+    presets: [comic]
+    fonts:
+      latin: ["Comic Sans MS", "Arial", "DejaVu Sans"]
+      cjk: ["Xiaolai", "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC"]
+      math: dejavusans
+    palettes:
+      categorical: gsvi-pastel
+      sequential: batlow
+      diverging: vik
+      terrain: gsvi-hypsometric
+    layout:
+      panel_label: lowercase
+      density: low
+      grid: dotted
+      whitespace: generous
+    use_for: [teaching, outreach, workshops, open-source documentation]
+    avoid_for: [venues that forbid informal faces, dense multi-panel journal plates]
+    examples: [docs/images/gallery-01-temperature-map.jpg,
+               docs/images/gallery-04-co2.jpg]
+    tests: [tests/test_presets.py, tests/test_systems.py]
+
+  academic:
+    name: Academic Scientific
+    description: Formal thesis and journal voice with restrained colour and grid.
+    default_preset: chinese-academic
+    presets: [chinese-academic, science]
+    fonts:
+      latin: ["Times New Roman", "Comic Sans MS", "Arial"]
+      cjk: ["Source Han Serif SC", "Songti SC", "STSong", "Xiaolai"]
+      math: stix
+    palettes:
+      categorical: okabe-ito
+      sequential: batlow
+      diverging: vik
+      terrain: gsvi-hypsometric
+    layout:
+      panel_label: uppercase
+      density: medium
+      grid: off
+      whitespace: moderate
+    use_for: [theses, journal manuscripts, grant reports, bilingual reports]
+    avoid_for: [purely promotional graphics, venues forbidding CJK fallback]
+    examples: [docs/images/gallery-02-climate-panel.jpg]
+    tests: [tests/test_presets.py, tests/test_systems.py]
+
+  nature-editorial:
+    name: Nature / Science Editorial
+    description: Dense, precise multi-panel editorial layout with a restrained palette.
+    default_preset: nature
+    presets: [nature, agu, journal-reference, cartography, terrain]
+    fonts:
+      latin: ["Comic Sans MS", "Arial", "Helvetica", "DejaVu Sans"]
+      cjk: ["Xiaolai", "PingFang SC", "Source Han Sans SC", "Noto Sans CJK SC"]
+      math: stix
+    palettes:
+      categorical: okabe-ito
+      sequential: batlow
+      diverging: vik
+      terrain: gsvi-hypsometric
+    layout:
+      panel_label: lowercase
+      density: high
+      grid: off
+      whitespace: compact
+    use_for: [high-level journal figures, multi-panel comparisons, atlas plates]
+    avoid_for: [venues that require a specific official template]
+    examples: [docs/images/gallery-03-gistemp.jpg,
+               docs/images/gallery-08-gradient-east-china.jpg]
+    tests: [tests/test_presets.py, tests/test_systems.py]
+
+  modern-data:
+    name: Modern Data Visualization
+    description: Contemporary information design with gradient encoding and soft surfaces.
+    default_preset: gradient
+    presets: [minimal, gradient, editorial, 3d]
+    fonts:
+      latin: ["Comic Sans MS", "Helvetica Neue", "Arial", "DejaVu Sans"]
+      cjk: ["Xiaolai", "PingFang SC", "Source Han Sans SC", "STHeiti"]
+      math: dejavusans
+    palettes:
+      categorical: journal-soft
+      sequential: thermal
+      diverging: vik
+      terrain: gsvi-hypsometric
+    layout:
+      panel_label: lowercase
+      density: medium
+      grid: light
+      whitespace: generous
+    use_for: [data journalism, annual reports, dashboards, web explainers]
+    avoid_for: [grayscale journal print without a contrast check]
+    examples: [docs/images/gallery-09-gradient-global.jpg]
+    tests: [tests/test_presets.py, tests/test_systems.py]

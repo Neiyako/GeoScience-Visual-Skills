@@ -1,0 +1,685 @@
+{
+  "verdict": "CONDITIONAL_PASS",
+  "counts": {
+    "pass": 36,
+    "warn": 2,
+    "fail": 0,
+    "not_run": 0
+  },
+  "context": {
+    "script": "examples/real/08_east_china_gradient_stats.py",
+    "figure": "examples/real/output/08_east_china_gradient_stats",
+    "title": "华东城市气候的渐变编码（2024）",
+    "preset": "nature",
+    "palettes": {
+      "categorical": "okabe-ito",
+      "sequential": "batlow",
+      "diverging": "vik",
+      "cyclic": "twilight",
+      "terrain": "gsvi-hypsometric",
+      "density": "inferno"
+    },
+    "dpi": 300,
+    "formats": [
+      "png",
+      "pdf"
+    ],
+    "journal": null,
+    "data": {
+      "synthetic": false,
+      "period": "2024-01-01..2024-12-31",
+      "model": "ERA5 reanalysis via Open-Meteo (9 km grid)",
+      "cities": [
+        {
+          "slug": "shanghai",
+          "name": "上海",
+          "lat": 31.2304,
+          "tmean_annual": 18.19,
+          "precip_annual": 1532.9
+        },
+        {
+          "slug": "nanjing",
+          "name": "南京",
+          "lat": 32.0603,
+          "tmean_annual": 17.43,
+          "precip_annual": 1347.8
+        },
+        {
+          "slug": "hangzhou",
+          "name": "杭州",
+          "lat": 30.2741,
+          "tmean_annual": 19.25,
+          "precip_annual": 1643.3
+        },
+        {
+          "slug": "hefei",
+          "name": "合肥",
+          "lat": 31.8206,
+          "tmean_annual": 17.77,
+          "precip_annual": 1224.0
+        },
+        {
+          "slug": "fuzhou",
+          "name": "福州",
+          "lat": 26.0745,
+          "tmean_annual": 22.41,
+          "precip_annual": 2051.3
+        },
+        {
+          "slug": "nanchang",
+          "name": "南昌",
+          "lat": 28.682,
+          "tmean_annual": 20.05,
+          "precip_annual": 1696.3
+        },
+        {
+          "slug": "jinan",
+          "name": "济南",
+          "lat": 36.6512,
+          "tmean_annual": 15.35,
+          "precip_annual": 571.7
+        },
+        {
+          "slug": "qingdao",
+          "name": "青岛",
+          "lat": 36.0671,
+          "tmean_annual": 14.54,
+          "precip_annual": 1334.7
+        }
+      ],
+      "provenance": {
+        "source": "Open-Meteo Historical Weather API, model=ERA5",
+        "url": "https://open-meteo.com/en/docs/historical-weather-api",
+        "license": "Copernicus Climate Change Service (C3S) / ERA5, CC BY 4.0",
+        "note": "9 km 网格再分析值，不是城市气象站观测；日值按城市查询坐标提取。",
+        "period": "2024-01-01..2024-12-31 (Asia/Shanghai)"
+      },
+      "gradient": {
+        "precip_bars": "within-bar light-to-value on a blue ramp",
+        "monthly_curves": "segment colour = month (seasonal ramp)",
+        "latitude_scatter": "point colour = annual mean temperature",
+        "daily_rolling": "line colour = day of year (seasonal ramp)"
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "figure.size",
+      "category": "output",
+      "status": "pass",
+      "message": "figure is 183.0 x 140.0 mm",
+      "evidence": {
+        "width_mm": 183.0,
+        "height_mm": 140.0
+      },
+      "required": true
+    },
+    {
+      "id": "figure.text_inside_canvas",
+      "category": "visual",
+      "status": "pass",
+      "message": "all visible text lies inside the canvas",
+      "evidence": {
+        "examples": []
+      },
+      "required": true
+    },
+    {
+      "id": "visual.min_font_size",
+      "category": "visual",
+      "status": "pass",
+      "message": "no text below 4.5 pt",
+      "evidence": {
+        "below_hard_min": []
+      },
+      "required": true
+    },
+    {
+      "id": "visual.small_font_warning",
+      "category": "visual",
+      "status": "pass",
+      "message": "all text at or above 6.0 pt",
+      "evidence": {
+        "small": []
+      },
+      "required": true
+    },
+    {
+      "id": "visual.text_overlap",
+      "category": "visual",
+      "status": "pass",
+      "message": "no severe text-text overlap detected",
+      "evidence": {
+        "pairs": []
+      },
+      "required": true
+    },
+    {
+      "id": "scientific.axis_labels",
+      "category": "visual",
+      "status": "pass",
+      "message": "numeric axes have labels",
+      "evidence": {
+        "missing": []
+      },
+      "required": true
+    },
+    {
+      "id": "scientific.colorbar_label",
+      "category": "visual",
+      "status": "pass",
+      "message": "colorbar labels present",
+      "evidence": {
+        "unlabeled": []
+      },
+      "required": true
+    },
+    {
+      "id": "visual.legend_inside_canvas",
+      "category": "visual",
+      "status": "pass",
+      "message": "legends inside canvas",
+      "evidence": {
+        "axes": []
+      },
+      "required": true
+    },
+    {
+      "id": "visual.empty_axes",
+      "category": "visual",
+      "status": "pass",
+      "message": "no empty axes",
+      "evidence": {
+        "axes_indices": []
+      },
+      "required": true
+    },
+    {
+      "id": "visual.font_size_variety",
+      "category": "visual",
+      "status": "pass",
+      "message": "6 distinct font sizes: [6.3, 6.4, 7.0, 8.0, 9.0, 11.0]",
+      "evidence": {
+        "sizes_pt": [
+          6.3,
+          6.4,
+          7.0,
+          8.0,
+          9.0,
+          11.0
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.font_family_variety",
+      "category": "visual",
+      "status": "pass",
+      "message": "1 font families: ['Comic Sans MS']",
+      "evidence": {
+        "families": [
+          "Comic Sans MS"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.type_hierarchy",
+      "category": "visual",
+      "status": "pass",
+      "message": "largest/smallest text ratio is 1.75",
+      "evidence": {
+        "ratio": 1.746,
+        "sizes_pt": [
+          6.3,
+          6.4,
+          7.0,
+          8.0,
+          9.0,
+          11.0
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.legend_occlusion",
+      "category": "visual",
+      "status": "pass",
+      "message": "legends do not dominate their axes",
+      "evidence": {
+        "occlusions": []
+      },
+      "required": true
+    },
+    {
+      "id": "visual.panel_spacing",
+      "category": "visual",
+      "status": "pass",
+      "message": "panel gaps are consistent (min 10.2 mm, CV=0.18)",
+      "evidence": {
+        "gaps_mm": [
+          10.22,
+          14.86
+        ],
+        "min_mm": 10.22,
+        "cv": 0.185
+      },
+      "required": true
+    },
+    {
+      "id": "visual.whitespace_balance",
+      "category": "visual",
+      "status": "pass",
+      "message": "margins are balanced",
+      "evidence": {
+        "margins": {
+          "left": 0.064,
+          "right": 0.018,
+          "top": 0.138,
+          "bottom": 0.126
+        },
+        "axes_area_fraction": 0.676
+      },
+      "required": true
+    },
+    {
+      "id": "visual.canvas_ratio",
+      "category": "visual",
+      "status": "pass",
+      "message": "canvas aspect ratio is 1.31:1",
+      "evidence": {
+        "ratio": 1.307,
+        "width_mm": 183.0,
+        "height_mm": 140.0
+      },
+      "required": true
+    },
+    {
+      "id": "output.file_size",
+      "category": "output",
+      "status": "pass",
+      "message": "file size is 413.4 KiB",
+      "evidence": {
+        "bytes": 423370
+      },
+      "required": true
+    },
+    {
+      "id": "output.format",
+      "category": "output",
+      "status": "pass",
+      "message": "format is PNG",
+      "evidence": {
+        "format": "PNG"
+      },
+      "required": true
+    },
+    {
+      "id": "output.dimensions",
+      "category": "output",
+      "status": "pass",
+      "message": "image is 2161 x 1653 px",
+      "evidence": {
+        "width_px": 2161,
+        "height_px": 1653,
+        "min_width_px": 600
+      },
+      "required": true
+    },
+    {
+      "id": "output.dpi_metadata",
+      "category": "output",
+      "status": "pass",
+      "message": "DPI metadata is 300",
+      "evidence": {
+        "dpi": 299.9994,
+        "source": "info"
+      },
+      "required": true
+    },
+    {
+      "id": "output.dpi_expected",
+      "category": "output",
+      "status": "pass",
+      "message": "DPI 300 vs requested 300",
+      "evidence": {
+        "actual": 299.9994,
+        "expected": 300
+      },
+      "required": true
+    },
+    {
+      "id": "output.dpi_minimum",
+      "category": "output",
+      "status": "pass",
+      "message": "DPI 300 vs minimum 300",
+      "evidence": {
+        "actual": 299.9994,
+        "minimum": 300
+      },
+      "required": true
+    },
+    {
+      "id": "output.color_mode",
+      "category": "output",
+      "status": "pass",
+      "message": "colour mode is RGBA",
+      "evidence": {
+        "mode": "RGBA"
+      },
+      "required": true
+    },
+    {
+      "id": "visual.ink_coverage",
+      "category": "visual",
+      "status": "pass",
+      "message": "ink covers 16.1% of the image",
+      "evidence": {
+        "ink_fraction": 0.1606
+      },
+      "required": true
+    },
+    {
+      "id": "visual.edge_clipping",
+      "category": "visual",
+      "status": "pass",
+      "message": "no non-uniform ink area touches the canvas edge",
+      "evidence": {
+        "top": 0.0,
+        "bottom": 0.059,
+        "left": 0.093,
+        "right": 0.0
+      },
+      "required": true
+    },
+    {
+      "id": "visual.blank_band",
+      "category": "visual",
+      "status": "pass",
+      "message": "largest blank band is 4% of the image",
+      "evidence": {
+        "row": 0.039,
+        "column": 0.016
+      },
+      "required": true
+    },
+    {
+      "id": "visual.tonal_contrast",
+      "category": "visual",
+      "status": "pass",
+      "message": "luminance standard deviation is 0.143",
+      "evidence": {
+        "std_luminance": 0.1429
+      },
+      "required": true
+    },
+    {
+      "id": "visual.colour_count",
+      "category": "visual",
+      "status": "pass",
+      "message": "8039 unique colours in the downsampled image",
+      "evidence": {
+        "unique_colours": 8039
+      },
+      "required": true
+    },
+    {
+      "id": "visual.grayscale_separation",
+      "category": "visual",
+      "status": "warn",
+      "message": "minimum pairwise lightness difference is 2.8 L*; add texture or direct labels",
+      "evidence": {
+        "min_delta_l": 2.77,
+        "colours": [
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.9921568627450981,
+            0.9921568627450981,
+            0.9921568627450981
+          ],
+          [
+            0.984313725490196,
+            0.9803921568627451,
+            0.9764705882352941
+          ],
+          [
+            0.9568627450980393,
+            0.9647058823529412,
+            0.9686274509803922
+          ],
+          [
+            0.9333333333333333,
+            0.9333333333333333,
+            0.9333333333333333
+          ],
+          [
+            0.8823529411764706,
+            0.9058823529411765,
+            0.9254901960784314
+          ],
+          [
+            0.7764705882352941,
+            0.8,
+            0.8196078431372549
+          ],
+          [
+            0.5764705882352941,
+            0.7450980392156863,
+            0.8549019607843137
+          ],
+          [
+            0.5372549019607843,
+            0.6313725490196078,
+            0.6980392156862745
+          ],
+          [
+            0.3607843137254902,
+            0.49019607843137253,
+            0.6039215686274509
+          ]
+        ],
+        "weights": [
+          0.7421,
+          0.0244,
+          0.0359,
+          0.0172,
+          0.0217,
+          0.0231,
+          0.028,
+          0.0309,
+          0.0377,
+          0.026
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.cvd_separation",
+      "category": "visual",
+      "status": "warn",
+      "message": "minimum deuteranopia separation is 4.4 ΔE76; verify categorical encodings",
+      "evidence": {
+        "min_delta_e76_deuteranopia": 4.44,
+        "colours": [
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.9921568627450981,
+            0.9921568627450981,
+            0.9921568627450981
+          ],
+          [
+            0.984313725490196,
+            0.9803921568627451,
+            0.9764705882352941
+          ],
+          [
+            0.9568627450980393,
+            0.9647058823529412,
+            0.9686274509803922
+          ],
+          [
+            0.9333333333333333,
+            0.9333333333333333,
+            0.9333333333333333
+          ],
+          [
+            0.8823529411764706,
+            0.9058823529411765,
+            0.9254901960784314
+          ],
+          [
+            0.7764705882352941,
+            0.8,
+            0.8196078431372549
+          ],
+          [
+            0.5764705882352941,
+            0.7450980392156863,
+            0.8549019607843137
+          ],
+          [
+            0.5372549019607843,
+            0.6313725490196078,
+            0.6980392156862745
+          ],
+          [
+            0.3607843137254902,
+            0.49019607843137253,
+            0.6039215686274509
+          ]
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.text_contrast",
+      "category": "visual",
+      "status": "pass",
+      "message": "best foreground/background contrast is 5.5:1",
+      "evidence": {
+        "contrast_ratio": 5.47,
+        "background": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.canvas_ratio",
+      "category": "visual",
+      "status": "pass",
+      "message": "image aspect ratio is 1.31:1",
+      "evidence": {
+        "ratio": 1.307,
+        "width_px": 2161,
+        "height_px": 1653
+      },
+      "required": true
+    },
+    {
+      "id": "visual.ink_balance",
+      "category": "visual",
+      "status": "pass",
+      "message": "ink is centred (offset 0.01)",
+      "evidence": {
+        "offset": 0.011,
+        "centroid": [
+          0.49,
+          0.504
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "output.pdf_pages",
+      "category": "output",
+      "status": "pass",
+      "message": "1 page(s)",
+      "evidence": {
+        "pages": 1
+      },
+      "required": true
+    },
+    {
+      "id": "output.pdf_page_size",
+      "category": "output",
+      "status": "pass",
+      "message": "first page is 183.0 x 140.0 mm",
+      "evidence": {
+        "pages_mm": [
+          {
+            "width_mm": 183.0,
+            "height_mm": 140.0
+          }
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "output.pdf_fonts_present",
+      "category": "output",
+      "status": "pass",
+      "message": "3 font resource(s) found",
+      "evidence": {
+        "fonts": [
+          {
+            "base_font": "BHPUCF+ComicSansMS-Bold",
+            "subtype": "Type0",
+            "embedded": true,
+            "font_files": [
+              "/FontFile2"
+            ]
+          },
+          {
+            "base_font": "GNCCQI+ComicSansMS",
+            "subtype": "Type0",
+            "embedded": true,
+            "font_files": [
+              "/FontFile2"
+            ]
+          },
+          {
+            "base_font": "REVSMN+Xiaolai",
+            "subtype": "Type0",
+            "embedded": true,
+            "font_files": [
+              "/FontFile2"
+            ]
+          }
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "output.pdf_fonts_embedded",
+      "category": "output",
+      "status": "pass",
+      "message": "all discovered fonts are embedded",
+      "evidence": {
+        "non_embedded": []
+      },
+      "required": true
+    },
+    {
+      "id": "output.pdf_size",
+      "category": "output",
+      "status": "pass",
+      "message": "file size is 80.6 KiB",
+      "evidence": {
+        "bytes": 82553
+      },
+      "required": true
+    }
+  ],
+  "generated_at": "2026-12-05T10:49:02+00:00"
+}

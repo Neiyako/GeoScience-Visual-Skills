@@ -275,7 +275,39 @@ to_css("nature")               # CSS custom properties
 to_tokens("nature")            # JSON design tokens
 ```
 
-## 8. Journal disclaimer
+## 8. Four visual systems
+
+`design-presets/systems.yaml` groups the twelve presets into four systems. A
+system is a routing contract, not a second copy of tokens: fonts, palettes and
+presets stay in their existing YAML files.
+
+| System | Default preset | Presets | Use | Avoid |
+|---|---|---|---|---|
+| `cute` | `comic` | `comic` | teaching, outreach, lab meetings, open-source figures | venues that forbid informal type |
+| `academic` | `chinese-academic` | `chinese-academic`, `science` | theses, Chinese journals, formal reports | playful explainers |
+| `nature-editorial` | `nature` | `nature`, `agu`, `journal-reference`, `cartography`, `terrain` | journal submission, formal maps and relief | decorative gradients without data meaning |
+| `modern-data` | `minimal` | `minimal`, `gradient`, `editorial`, `3d` | slides, dashboards, data-journalism-style reports | dump of 3D when 2D suffices |
+
+```python
+from gsvi.systems import get_system, preset_for, validate_systems
+
+get_system("nature-editorial")["default_preset"]   # "nature"
+preset_for("academic", None)                        # "chinese-academic"
+validate_systems()                                  # issues, not warnings hidden
+```
+
+Rules:
+
+- A preset may belong to one system only; `validate_systems()` reports
+  duplicates and unknown references.
+- A preset that is not assigned to any system is rejected by
+  `gsvi.plan._system_for`; it does not silently fall back to `cute`.
+- Switching systems changes typography, palette semantics and layout rules
+  together; it is not a cosmetic font swap.
+- The system does not override the venue. A journal's current author
+  guidelines still win; see §9.
+
+## 9. Journal disclaimer
 
 Nature, Science, AGU and AMS presets are **visual references**, not official
 submission specifications. Always check the target journal's current figure

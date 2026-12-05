@@ -1,0 +1,190 @@
+schema: gsvi-data-registry/1
+updated: 2026-12-05
+verification_policy: >
+  URL availability, licence terms and product versions were NOT probed in this
+  environment. Every entry starts as verification: NOT_RUN. A local cache file
+  can be checksum-verified, but that does not verify the upstream URL.
+  Downloading is never automatic: it requires an explicit user-approved step.
+sources:
+  - id: natural-earth
+    name: Natural Earth
+    data_type: vector
+    publisher: Natural Earth (NACIS)
+    url: https://www.naturalearthdata.com/
+    license: Public domain
+    license_verified: false
+    coverage: global
+    temporal: current
+    resolution: "1:10m, 1:50m, 1:110m"
+    version: "5.1.2"
+    updated: "2022-05"
+    access: manual-download
+    verification: NOT_RUN
+    cache: data/real
+    notes: >
+      Country and province polygons are illustrative cartographic data, not
+      official administrative boundaries for any jurisdiction.
+
+  - id: geoboundaries
+    name: geoBoundaries
+    data_type: vector
+    publisher: William & Mary geoLab
+    url: https://www.geoboundaries.org/
+    license: "Varies by source (see each dataset); verify before redistribution"
+    license_verified: false
+    coverage: global (ADM0–ADM5, coverage varies)
+    temporal: current
+    resolution: "simplified and full variants"
+    version: "release-dependent"
+    updated: unknown
+    access: api-or-manual
+    verification: NOT_RUN
+    cache: ""
+    notes: >
+      Optional consumer path: GeoBoundary adapter (gsvi.geoboundary_adapter).
+      On 2026-12-05 a real Bhutan ADM1 fetch through that adapter passed:
+      20 features, EPSG:4326, SHA-256 match, GeoBoundary native validate 14/14.
+      This does not verify global URL health, other countries, or official
+      boundary status; record official status separately.
+
+  - id: hydrosheds
+    name: HydroSHEDS / HydroRIVERS
+    data_type: vector+raster
+    publisher: WWF
+    url: https://www.hydrosheds.org/
+    license: "See HydroSHEDS product terms; verify per product"
+    license_verified: false
+    coverage: global
+    temporal: static
+    resolution: "15 arc-sec raster; river network vectors"
+    version: "product-dependent"
+    updated: unknown
+    access: manual-download
+    verification: NOT_RUN
+    cache: ""
+    notes: River order and connectivity must come from the product attributes.
+
+  - id: openstreetmap
+    name: OpenStreetMap
+    data_type: vector
+    publisher: OpenStreetMap contributors
+    url: https://www.openstreetmap.org/
+    license: ODbL 1.0 (attribution and share-alike)
+    license_verified: false
+    coverage: global (completeness varies)
+    temporal: continuous
+    resolution: "feature-dependent"
+    version: "live"
+    updated: continuous
+    access: api-or-extract
+    verification: NOT_RUN
+    cache: ""
+    notes: >
+      Attribution is mandatory. Do not present OSM roads as authoritative
+      infrastructure records.
+
+  - id: copernicus-dem
+    name: Copernicus DEM GLO-30 / GLO-90
+    data_type: raster
+    publisher: ESA / Copernicus
+    url: https://dataspace.copernicus.eu/
+    license: "Copernicus DEM licence; verify current ESA terms"
+    license_verified: false
+    coverage: global
+    temporal: "2011–2015 acquisition"
+    resolution: "30 m / 90 m"
+    version: "2023 release"
+    updated: "2023"
+    access: manual-download
+    verification: NOT_RUN
+    cache: ""
+    notes: State the DEM product and vertical datum in the figure provenance.
+
+  - id: srtm
+    name: SRTM 1 arc-second
+    data_type: raster
+    publisher: NASA / USGS
+    url: https://earthexplorer.usgs.gov/
+    license: Public domain (US Government)
+    license_verified: false
+    coverage: "60°N–56°S"
+    temporal: "2000-02"
+    resolution: "1 arc-sec (~30 m)"
+    version: "v3"
+    updated: "2014"
+    access: manual-download
+    verification: NOT_RUN
+    cache: data/dem
+    notes: SRTM voids and vegetation bias must be handled before terrain metrics.
+
+  - id: era5
+    name: ERA5 reanalysis
+    data_type: raster+climate
+    publisher: ECMWF / Copernicus Climate Change Service
+    url: https://cds.climate.copernicus.eu/
+    license: CC BY 4.0
+    license_verified: false
+    coverage: global
+    temporal: "1940–present"
+    resolution: "~9 km (0.25°); pressure levels"
+    version: "ERA5"
+    updated: monthly
+    access: api (registration required)
+    verification: NOT_RUN
+    cache: data/real
+    notes: >
+      Respect CF Conventions; verify variable name, units and vertical
+      coordinate instead of assuming them from a similar name.
+
+  - id: nasa-earthdata
+    name: NASA Earthdata
+    data_type: raster
+    publisher: NASA
+    url: https://www.earthdata.nasa.gov/
+    license: "Varies by product"
+    license_verified: false
+    coverage: global
+    temporal: varies
+    resolution: varies
+    version: product-dependent
+    updated: varies
+    access: api (registration required)
+    verification: NOT_RUN
+    cache: ""
+    notes: Check each product's licence and citation requirements.
+
+  - id: noaa
+    name: NOAA observational datasets
+    data_type: raster+tabular
+    publisher: NOAA
+    url: https://www.noaa.gov/
+    license: Public domain (US Government work)
+    license_verified: false
+    coverage: global
+    temporal: varies
+    resolution: varies
+    version: product-dependent
+    updated: varies
+    access: manual-or-api
+    verification: NOT_RUN
+    cache: data/real
+    notes: Record the station/version and the processing applied.
+
+  - id: user-provided
+    name: User-provided local files
+    data_type: any
+    publisher: User
+    url: ""
+    license: "User responsibility"
+    license_verified: false
+    coverage: user-defined
+    temporal: user-defined
+    resolution: user-defined
+    version: user-defined
+    updated: user-defined
+    access: local-file
+    verification: NOT_RUN
+    cache: ""
+    notes: >
+      GSVI reads the file and records a SHA-256 checksum. The user is
+      responsible for authority, licence and CRS correctness.

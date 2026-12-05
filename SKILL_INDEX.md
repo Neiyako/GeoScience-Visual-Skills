@@ -51,7 +51,27 @@ Cross-cutting: color-intelligence · typography
 | "Choose a palette for anomalies / land cover / wind" | `color-intelligence` | semantic colour roles |
 | "Which font / size / CJK mix / PDF embedding?" | `typography` | type system + export |
 | "Check this figure / why does it look wrong?" | `rendering-qa` | evidence-based QA |
-| "Plan a whole figure from a research question" | `visual-director` | intake, routing, consistency |
+| "Is the data, CRS, statistics or uncertainty defensible?" | `rendering-qa` + Scientific QA | data/statistics/space checks before visual checks |
+| "Is the font/contrast/panel spacing/journal width acceptable?" | `rendering-qa` + Visual QA | separate visual verdict |
+| "Which data source / boundary / licence should I use?" | `scientific-cartography` + `DATA_SOURCES.md` | provenance before plotting |
+| "Plan a whole figure from a research question" | `visual-director` | intake, routing, consistency, `gsvi.plan.FigurePlan` |
+
+## Two QA lines since 0.2.0
+
+`rendering-qa` no longer treats structural QA as one undifferentiated verdict:
+
+- **Scientific QA** (`gsvi.qa.scientific`): data shape/types/missing/units/time,
+  CRS/geometry/boundary provenance, raster registration/alignment, sample size,
+  CI, causal wording, multiple comparisons, interpolation, log scale and colour
+  range. Writes `.scientific-qa.json` only when checks are supplied.
+- **Visual QA** (`gsvi.qa.visual`): font hierarchy, legend occlusion, panel
+  spacing, whitespace, greyscale/CVD separation, text contrast, ink balance and
+  journal width/DPI/format. Writes `.visual-qa.json` on every render.
+- The historical combined `.qa.json` remains for compatibility; its verdict is
+  the worst of the input checks, not a substitute for the two independent
+  verdicts.
+
+A figure can be `PASS` visually and `NOT_RUN` scientifically. Report both.
 
 ## Skill files
 

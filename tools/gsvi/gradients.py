@@ -353,3 +353,98 @@ def gradient_scatter(ax, x, y, c, cmap="viridis", *, s=20, alpha=0.9, norm=None,
     c = np.asarray(c, dtype=float)
     norm = norm or Normalize(vmin=float(np.nanmin(c)), vmax=float(np.nanmax(c)) or 1.0)
     return ax.scatter(x, y, c=c, cmap=_cmap(cmap), norm=norm, s=s, alpha=alpha, **kwargs)
+
+
+def gradient_heatmap(ax, values, cmap="viridis", *, extent=None, origin="lower",
+                     norm=None, interpolation="nearest", aspect="auto",
+                     colorbar=True, zorder=2, **kwargs):
+    """Draw a 2D field and optionally attach a labelled colourbar.
+
+    The colour axis is the field value; do not use a heatmap for unordered
+    categories or for a decorative background.
+    """
+    from matplotlib.colors import Normalize
+
+    values = np.asarray(values, dtype=float)
+    norm = norm or Normalize(vmin=float(np.nanmin(values)),
+                             vmax=float(np.nanmax(values)) or 1.0)
+    image = ax.imshow(values, cmap=_cmap(cmap), norm=norm, extent=extent,
+                      origin=origin, interpolation=interpolation,
+                      aspect=aspect, zorder=zorder, **kwargs)
+    if colorbar:
+        ax.figure.colorbar(image, ax=ax)
+    return image
+
+
+def gradient_hexbin(ax, x, y, cmap="viridis", *, gridsize=30, mincnt=1,
+                    norm=None, reduce_C_function=np.mean, colorbar=True,
+                    zorder=2, **kwargs):
+    """Hexbin density/aggregation whose colour encodes the bin statistic."""
+    from matplotlib.colors import Normalize
+
+    x = np.asarray(x, dtype=float)
+    y = np.asarray(y, dtype=float)
+    collection = ax.hexbin(x, y, cmap=_cmap(cmap), gridsize=gridsize,
+                           mincnt=mincnt, norm=norm,
+                           reduce_C_function=reduce_C_function,
+                           zorder=zorder, **kwargs)
+    if colorbar:
+        ax.figure.colorbar(collection, ax=ax)
+    return collection
+
+
+def gradient_kde(ax, values, cmap="viridis", *, bw_method="scott",
+                 n=256, alpha=0.9, fill=True, line=True, zorder=2,
+                 colorbar=False):
+    """Kernel density estimate with a gradient tied to the density value."""
+    from scipy.stats import gaussian_kde
+
+    values = np.asarray(values, dtype=float)
+    values = values[np.isfinite(values)]
+    if values.size < 2:
+        raise ValueError("gradient_kde needs at least two finite values")
+    density = gaussian_kde(values, bw_method=bw_method)
+    grid = np.linspace(values.min(), values.max(), n)
+    estimate = density(grid)
+    artists = []
+    if fill:
+        from matplotlib.collections import PolyCollection
+
+        vertices = []
+        for index in range(n - 1):
+            vertices.append([
+                (grid[index], 0.0), (grid[index], estimate[index]),
+                (grid[index + 1], estimate[index + 1]), (grid[index + 1], 0.0)])
+        collection = PolyCollection(vertices, cmap=_cmap(cmap), alpha=alpha,
+                                    zorder=zorder, edgecolor="none")
+        collection.set_array(estimate[:-1])
+        ax.add_collection(collection)
+        artists.append(collection)
+    if line:
+        line_artist = gradient_line(ax, grid, estimate, cmap=cmap,
+                                    linewidth=1.4, zorder=zorder + 1)
+        artists.append(line_artist)
+    ax.update_datalim(np.column_stack([grid, estimate]))
+    ax.autoscale_view()
+    return {"grid": grid, "density": estimate, "artists": artists}
+
+
+def gradient_contour(ax, x, y, z, cmap="viridis", *, levels=12,
+                     filled=True, norm=None, colorbar=True, extend="neither",
+                     zorder=1, **kwargs):
+    """Contour/contourf whose colour encodes the field value."""
+    from matplotlib.colors import Normalize
+
+    x = np.asarray(x)
+    y = np.asarray(y)
+    z = np.asarray(z, dtype=float)
+    norm = norm or Normalize(vmin=float(np.nanmin(z)), vmax=float(np.nanmax(z)) or 1.0)
+    if filled:
+        artist = ax.contourf(x, y, z, levels=levels, cmap=_cmap(cmap),
+                             norm=norm, extend=extend, zorder=zorder, **kwargs)
+    else:
+        artist = ax.contour(x, y, z, levels=levels, cmap=_cmap(cmap),
+                            norm=norm, zorder=zorder, **kwargs)
+    if colorbar:
+        ax.figure.colorbar(artist, ax=ax)
+    return artist

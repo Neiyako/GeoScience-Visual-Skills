@@ -13,6 +13,9 @@
     }
   },
   "file": "examples/real/output/07_east_china_terrain_3d.png",
+  "qa": "examples/real/output/07_east_china_terrain_3d.qa.json",
+  "scientific_qa": null,
+  "visual_qa": "examples/real/output/07_east_china_terrain_3d.visual-qa.json",
   "meta": {
     "title": "East China terrain - 3D surface (VE x60)",
     "subject": "East China terrain from a real Terrarium DEM, cropped to 114.5-121.5 E / 24.5-35.5 N, 3D surface in local km, VE x60",
@@ -85,5 +88,21 @@
       "provenance": "Cached Terrarium/Mapzen tiles; visualization only, coastlines are not authoritative."
     }
   },
-  "generated_at": "2026-12-05T09:46:20+00:00"
+  "environment": {
+    "python": "3.13.13",
+    "dependencies": {
+      "gsvi": "0.1.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "scipy": "1.18.1",
+      "Pillow": "13.0.0",
+      "scikit-image": "0.26.0",
+      "pyvista": "0.49.3",
+      "geopandas": "1.2.1",
+      "rasterio": "1.5.2",
+      "xarray": "2026.12.0"
+    }
+  },
+  "generated_at": "2026-12-05T10:48:49+00:00"
 }

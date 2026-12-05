@@ -324,6 +324,122 @@ def cmd_install_skills(args) -> int:
     return 0
 
 
+def cmd_plan(args) -> int:
+    from .plan import DataProfile, plan_figure, write_plan
+
+    profile = DataProfile(
+        kind=args.data_kind,
+        rows=args.rows,
+        has_space=args.spatial,
+        has_crs=args.crs,
+        has_time=args.time,
+        units={},
+    )
+    plan = plan_figure(
+        args.question,
+        data_profile=profile,
+        visual_system=args.visual_system,
+        preset=args.preset,
+        journal=args.journal,
+        n_panels=args.panels,
+        requested_3d=args.three_d,
+        formats=tuple(args.formats or ("png", "pdf")),
+        width_mm=args.width,
+        dpi=args.dpi,
+    )
+    if args.json_out:
+        path = write_plan(plan, args.json_out)
+        print(f"wrote {path}")
+    elif args.json:
+        _dump_json(plan.to_dict())
+    else:
+        data = plan.to_dict()
+        print(f"Chart:  {data['chart_type']}")
+        print(f"System: {data['visual_system']}  Preset: {data['typography']['preset']}")
+        print(f"Engine: {data['engine']}  Dimensions: {data['dimensions']}")
+        print(f"Output: {', '.join(data['output']['formats'])} at "
+              f"{data['output']['width_mm']} mm, {data['output']['dpi']} dpi")
+        if data["questions"]:
+            print("Questions:")
+            for question in data["questions"]:
+                print(f"  - {question}")
+        if data["assumptions"]:
+            print("Assumptions:")
+            for assumption in data["assumptions"]:
+                print(f"  - {assumption}")
+    return 0
+
+
+def cmd_systems(args) -> int:
+    from .systems import list_systems, validate_systems
+
+    rows = list_systems()
+    issues = validate_systems()
+    if args.json:
+        _dump_json({"systems": rows, "issues": issues})
+        return 0 if not [i for i in issues if i["severity"] == "fail"] else 1
+    table = [[row["id"], row["name"], row["default_preset"],
+              ", ".join(row["presets"]), ", ".join(row["use_for"][:2])]
+             for row in rows]
+    print(_table(table, ["id", "name", "default", "presets", "use for"]))
+    failures = [issue for issue in issues if issue["severity"] == "fail"]
+    for issue in failures:
+        print(f"FAIL {issue['system']}.{issue['field']}: {issue['message']}")
+    return 0 if not failures else 1
+
+
+def cmd_sources(args) -> int:
+    from .datasources import get_source, health_check, list_sources, validate_registry
+
+    if args.id:
+        try:
+            source = get_source(args.id)
+        except KeyError as exc:
+            print(str(exc), file=sys.stderr)
+            return 2
+        if args.json:
+            _dump_json(source)
+        else:
+            for key, value in source.items():
+                print(f"{key}: {value}")
+        return 0
+    if args.health:
+        rows = health_check()
+        if args.json:
+            _dump_json(rows)
+            return 0
+        table = [[row["id"], row["local_status"], row["url_status"],
+                  str(row["license_verified"])] for row in rows]
+        print(_table(table, ["id", "local cache", "url", "license verified"]))
+        print("URL status is NOT_RUN: no network probe was performed.")
+        return 0
+    sources = list_sources()
+    issues = validate_registry()
+    if args.json:
+        _dump_json({"sources": sources, "issues": issues})
+    else:
+        table = [[source["id"], source["data_type"], source["publisher"],
+                  source["verification"]] for source in sources]
+        print(_table(table, ["id", "type", "publisher", "verification"]))
+        failures = [issue for issue in issues if issue["severity"] == "fail"]
+        for issue in failures:
+            print(f"FAIL {issue['source']}.{issue['field']}: {issue['message']}")
+    return 0 if not [i for i in issues if i["severity"] == "fail"] else 1
+
+
+def cmd_verify_engine(args) -> int:
+    from .engines import probe_render, status_chain
+
+    if args.status:
+        result = status_chain(args.engine, deep=args.deep)
+    else:
+        result = probe_render(args.engine)
+    print(json.dumps(result, indent=2, ensure_ascii=False, default=str))
+    if args.status:
+        return 0
+    return 0 if result.get("verified") else 1
+
+
 # --------------------------------------------------------------------------- parser
 
 
@@ -411,6 +527,46 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--copy", action="store_true", help="copy instead of symlink")
     p.add_argument("--force", action="store_true")
     p.set_defaults(func=cmd_install_skills)
+
+    p = sub.add_parser("plan", help="build a structured Figure Plan")
+    p.add_argument("question")
+    p.add_argument("--data-kind", default="tabular",
+                   choices=["tabular", "array", "raster", "vector", "volume", "dataset"])
+    p.add_argument("--rows", type=int)
+    p.add_argument("--spatial", action=argparse.BooleanOptionalAction, default=None)
+    p.add_argument("--time", action=argparse.BooleanOptionalAction, default=None)
+    p.add_argument("--crs", action=argparse.BooleanOptionalAction, default=None)
+    p.add_argument("--visual-system",
+                   choices=["cute", "academic", "nature-editorial", "modern-data"])
+    p.add_argument("--preset")
+    p.add_argument("--journal")
+    p.add_argument("--panels", type=int, default=1)
+    p.add_argument("--three-d", dest="three_d", action="store_true")
+    p.add_argument("--format", dest="formats", action="append",
+                   default=None, help="output format (repeatable)")
+    p.add_argument("--width", type=float)
+    p.add_argument("--dpi", type=int, default=300)
+    p.add_argument("--json", action="store_true")
+    p.add_argument("--json-out")
+    p.set_defaults(func=cmd_plan)
+
+    p = sub.add_parser("systems", help="list the four visual systems")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_systems)
+
+    p = sub.add_parser("sources", help="list or inspect the data-source registry")
+    p.add_argument("--id")
+    p.add_argument("--health", action="store_true",
+                   help="report local cache status (no network probe)")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_sources)
+
+    p = sub.add_parser("verify-engine", help="probe one engine with a real render")
+    p.add_argument("engine")
+    p.add_argument("--status", action="store_true",
+                   help="show the status chain without rendering")
+    p.add_argument("--deep", action="store_true")
+    p.set_defaults(func=cmd_verify_engine)
     return parser
 
 

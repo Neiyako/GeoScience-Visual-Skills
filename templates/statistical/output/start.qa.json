@@ -1,8 +1,8 @@
 {
-  "verdict": "PASS",
+  "verdict": "CONDITIONAL_PASS",
   "counts": {
-    "pass": 26,
-    "warn": 0,
+    "pass": 37,
+    "warn": 1,
     "fail": 0,
     "not_run": 0
   },
@@ -24,6 +24,7 @@
       "png",
       "pdf"
     ],
+    "journal": null,
     "data": {
       "generator": "experiment_groups",
       "synthetic": true
@@ -118,6 +119,95 @@
       "message": "no empty axes",
       "evidence": {
         "axes_indices": []
+      },
+      "required": true
+    },
+    {
+      "id": "visual.font_size_variety",
+      "category": "visual",
+      "status": "pass",
+      "message": "3 distinct font sizes: [7.0, 8.0, 9.0]",
+      "evidence": {
+        "sizes_pt": [
+          7.0,
+          8.0,
+          9.0
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.font_family_variety",
+      "category": "visual",
+      "status": "pass",
+      "message": "1 font families: ['Comic Sans MS']",
+      "evidence": {
+        "families": [
+          "Comic Sans MS"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.type_hierarchy",
+      "category": "visual",
+      "status": "pass",
+      "message": "largest/smallest text ratio is 1.29",
+      "evidence": {
+        "ratio": 1.286,
+        "sizes_pt": [
+          7.0,
+          8.0,
+          9.0
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.legend_occlusion",
+      "category": "visual",
+      "status": "pass",
+      "message": "legends do not dominate their axes",
+      "evidence": {
+        "occlusions": []
+      },
+      "required": true
+    },
+    {
+      "id": "visual.panel_spacing",
+      "category": "visual",
+      "status": "pass",
+      "message": "single panel; inter-panel spacing not applicable",
+      "evidence": {
+        "panels": 1
+      },
+      "required": true
+    },
+    {
+      "id": "visual.whitespace_balance",
+      "category": "visual",
+      "status": "pass",
+      "message": "margins are balanced",
+      "evidence": {
+        "margins": {
+          "left": 0.103,
+          "right": 0.006,
+          "top": 0.068,
+          "bottom": 0.147
+        },
+        "axes_area_fraction": 0.699
+      },
+      "required": true
+    },
+    {
+      "id": "visual.canvas_ratio",
+      "category": "visual",
+      "status": "pass",
+      "message": "canvas aspect ratio is 1.48:1",
+      "evidence": {
+        "ratio": 1.483,
+        "width_mm": 89.0,
+        "height_mm": 60.0
       },
       "required": true
     },
@@ -251,6 +341,150 @@
       "required": true
     },
     {
+      "id": "visual.grayscale_separation",
+      "category": "visual",
+      "status": "warn",
+      "message": "minimum pairwise lightness difference is 0.8 L*; add texture or direct labels",
+      "evidence": {
+        "min_delta_l": 0.79,
+        "colours": [
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.792156862745098,
+            0.8588235294117647,
+            0.8509803921568627
+          ],
+          [
+            0.33725490196078434,
+            0.7058823529411765,
+            0.9137254901960784
+          ],
+          [
+            0.9019607843137255,
+            0.6235294117647059,
+            0.0
+          ],
+          [
+            0.6627450980392157,
+            0.6627450980392157,
+            0.6627450980392157
+          ],
+          [
+            0.0,
+            0.6196078431372549,
+            0.45098039215686275
+          ],
+          [
+            0.3137254901960784,
+            0.39215686274509803,
+            0.3215686274509804
+          ]
+        ],
+        "weights": [
+          0.5267,
+          0.0115,
+          0.1353,
+          0.1074,
+          0.0117,
+          0.1673,
+          0.0211
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.cvd_separation",
+      "category": "visual",
+      "status": "pass",
+      "message": "deuteranopia separation is adequate (16.1 ΔE76 minimum)",
+      "evidence": {
+        "min_delta_e76_deuteranopia": 16.11,
+        "colours": [
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.792156862745098,
+            0.8588235294117647,
+            0.8509803921568627
+          ],
+          [
+            0.33725490196078434,
+            0.7058823529411765,
+            0.9137254901960784
+          ],
+          [
+            0.9019607843137255,
+            0.6235294117647059,
+            0.0
+          ],
+          [
+            0.6627450980392157,
+            0.6627450980392157,
+            0.6627450980392157
+          ],
+          [
+            0.0,
+            0.6196078431372549,
+            0.45098039215686275
+          ],
+          [
+            0.3137254901960784,
+            0.39215686274509803,
+            0.3215686274509804
+          ]
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.text_contrast",
+      "category": "visual",
+      "status": "pass",
+      "message": "best foreground/background contrast is 11.5:1",
+      "evidence": {
+        "contrast_ratio": 11.53,
+        "background": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.canvas_ratio",
+      "category": "visual",
+      "status": "pass",
+      "message": "image aspect ratio is 1.48:1",
+      "evidence": {
+        "ratio": 1.484,
+        "width_px": 1051,
+        "height_px": 708
+      },
+      "required": true
+    },
+    {
+      "id": "visual.ink_balance",
+      "category": "visual",
+      "status": "pass",
+      "message": "ink is centred (offset 0.00)",
+      "evidence": {
+        "offset": 0.003,
+        "centroid": [
+          0.498,
+          0.498
+        ]
+      },
+      "required": true
+    },
+    {
       "id": "output.pdf_pages",
       "category": "output",
       "status": "pass",
@@ -323,5 +557,5 @@
       "required": true
     }
   ],
-  "generated_at": "2026-12-05T09:45:25+00:00"
+  "generated_at": "2026-12-05T11:07:53+00:00"
 }

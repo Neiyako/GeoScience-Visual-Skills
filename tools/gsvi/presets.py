@@ -101,9 +101,22 @@ def load_preset(name_or_path: str | Path = "nature") -> Preset:
 
 
 def list_presets() -> list[Preset]:
+    """Return the shipped presets listed in ``design-presets/manifest.yaml``.
+
+    Directory scanning would let an untracked local YAML silently change the
+    public contract; the manifest keeps enumeration deterministic while local
+    research presets may still live in the same directory.
+    """
     from .paths import PRESETS_DIR
 
-    return [load_preset(p) for p in sorted(PRESETS_DIR.glob("*.yaml"))]
+    manifest = PRESETS_DIR / "manifest.yaml"
+    if manifest.exists():
+        data = _read_yaml(manifest)
+        names = data.get("presets")
+        if isinstance(names, list) and names:
+            return [load_preset(str(name)) for name in names]
+    return [load_preset(p) for p in sorted(PRESETS_DIR.glob("*.yaml"))
+            if p.name != "manifest.yaml"]
 
 
 def validate_preset(raw: Mapping[str, Any], path: Path | None = None) -> list[str]:
