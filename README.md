@@ -88,37 +88,12 @@ for f in examples/real/0*.py; do .venv/bin/python "$f"; done
 把下面整段提示词粘给 Claude Code、Codex 或其他能执行命令的 agent，即可完成安装、验证与 Skills 接入：
 
 ```text
-目标：在本机部署 GeoScience Visual Skills，并验证安装。
-
-1. 克隆仓库到 ~/GeoScience-Visual-Skills（若目录已存在，先询问是否复用）：
-   git clone https://github.com/Neiyako/GeoScience-Visual-Skills.git ~/GeoScience-Visual-Skills
-   cd ~/GeoScience-Visual-Skills
-
-2. 创建虚拟环境并安装：
-   python3 -m venv .venv
-   .venv/bin/pip install -e ".[dev,statistical,geographic,three-d]"
-
-3. 检查引擎：
-   .venv/bin/python -m gsvi.cli env
-   如实报告 missing 引擎；不要额外安装 R、GMT、QGIS、GRASS、SAGA、ParaView、Blender。
-
-4. 运行单元测试：
-   .venv/bin/python -m pytest -q
-   必须全部通过（当前基线 138 passed）。
-
-5. 安装 9 个 Skills 到 Claude Code：
-   .venv/bin/python -m gsvi.cli install-skills --target ~/.claude/skills
-   若提示同名 skill 已存在，先列出冲突并询问，不要直接覆盖。
-
-6. 运行全量门禁：
-   bash tests/run_all.sh
-   若仅因本机缺少 Comic Sans MS / Xiaolai 字体导致逐像素回归差异，报告差异；不要修改 baselines/。
-
-7. 输出报告：仓库路径、Python 与关键包版本、gsvi env 摘要、pytest 结果、
-   已安装 skills 列表、门禁结论（PASS / CONDITIONAL_PASS / FAIL / NOT_RUN）。
-
-约束：除克隆仓库与 pip 安装外，不要联网下载示例数据；不要修改全局配置；
-不要删除或覆盖用户文件；任何一步失败先报告，不要跳过测试，也不要把 NOT_RUN 当成 PASS。
+把 https://github.com/Neiyako/GeoScience-Visual-Skills 部署到 ~/GeoScience-Visual-Skills：
+克隆后运行 python3 -m venv .venv && .venv/bin/pip install -e ".[dev,statistical,geographic,three-d]"，
+再运行 .venv/bin/python -m gsvi.cli env、.venv/bin/python -m pytest -q（应 138 passed）、bash tests/run_all.sh，
+并用 .venv/bin/python -m gsvi.cli install-skills --target ~/.claude/skills 安装 9 个 Skills。
+同名 skill 先问我；不装 R/GMT/QGIS，不改全局配置，不把 NOT_RUN 当 PASS；
+最后报告安装路径、pytest 结果、skills 列表与门禁结论。
 ```
 
 ## 目录
