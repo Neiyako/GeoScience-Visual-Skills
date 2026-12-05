@@ -17,11 +17,10 @@ Vertical exaggeration: none - 2D plan view with equal aspect and no vertical
 Preset  : 3d (white studio; diverging palette vik).
 Frames  : 48 frames at 8 fps; GIF written at dpi 120; keyframe = frame 13.
 Output  : examples/multidimensional/output/05_animation.{png,pdf,gif}
-          plus .meta.json, .qa.json and 05_animation_anim.qa.json sidecars.
+          plus .meta.json, .qa.json and .anim.qa.json sidecars.
 Run     : .venv/bin/python examples/multidimensional/05_animation.py
 """
 from pathlib import Path
-import json
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -132,11 +131,6 @@ def main() -> None:
 
         anim_result = save_animation(
             anim, OUT / "05_animation.gif", fps=FPS, dpi=120, meta=meta
-        )
-        # save_animation and save_figure share the same .qa.json name for a
-        # shared stem, so keep the animation verdict under its own name.
-        (OUT / "05_animation_anim.qa.json").write_text(
-            json.dumps(anim_result["qa"], indent=2) + "\n", encoding="utf-8"
         )
 
         # Static fallback / keyframe at a representative phase.
