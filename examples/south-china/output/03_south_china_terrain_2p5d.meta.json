@@ -1,0 +1,105 @@
+{
+  "title": "华南地形 2.5D（真实 DEM）",
+  "preset": "nature",
+  "preset_file": "design-presets/nature.yaml",
+  "palettes": {
+    "categorical": "okabe-ito",
+    "sequential": "batlow",
+    "diverging": "vik",
+    "cyclic": "twilight",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 183.0,
+    "height": 140.0,
+    "preset_width": 89,
+    "preset_height": 60
+  },
+  "dpi": 300,
+  "files": [
+    "examples/south-china/output/03_south_china_terrain_2p5d.png",
+    "examples/south-china/output/03_south_china_terrain_2p5d.pdf"
+  ],
+  "files_mm": {
+    "03_south_china_terrain_2p5d.png": {
+      "width": 183.0,
+      "height": 140.0,
+      "dpi": 300.0
+    },
+    "03_south_china_terrain_2p5d.pdf": {
+      "width": 183.0,
+      "height": 140.0
+    }
+  },
+  "qa": "examples/south-china/output/03_south_china_terrain_2p5d.qa.json",
+  "scientific_qa": null,
+  "visual_qa": "examples/south-china/output/03_south_china_terrain_2p5d.visual-qa.json",
+  "meta": {
+    "title": "华南地形 2.5D（真实 DEM）",
+    "subject": "2.5D warm hypsometric terrain surface of the real South China DEM",
+    "keywords": "South China, DEM, Terrarium, Mapzen, 2.5D terrain, hypsometric, warm palette",
+    "script": "examples/south-china/03_south_china_terrain_2p5d.py",
+    "vertical_exaggeration": 30.0,
+    "vertical_units": "km (z surface, VE x30), m (colour bar)",
+    "camera": {
+      "elevation_deg": 24,
+      "azimuth_deg": -60,
+      "projection": "orthographic"
+    },
+    "sampling": {
+      "source_shape": [
+        867,
+        1456
+      ],
+      "display_shape": [
+        217,
+        364
+      ],
+      "step": 4,
+      "cell_km": [
+        4.53,
+        5.12
+      ]
+    },
+    "data": {
+      "synthetic": false,
+      "source": "Terrarium elevation tiles (Mapzen terrain, AWS Open Data)",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "resolution_m": 1100,
+      "vertical_units": "m (ellipsoidal-ish DEM, no vertical datum correction)",
+      "license": "Terrarium tiles: Mapzen/AWS Open Data; see registry page",
+      "retrieved": "2026-12-06",
+      "extent": [
+        104.5,
+        120.5,
+        17.5,
+        27.5
+      ],
+      "shape": [
+        867,
+        1456
+      ],
+      "land_min_m": 0.0,
+      "land_max_m": 2584.0,
+      "provenance": "DEM: Terrarium/Mapzen (AWS Open Data), ~1.1 km; 仅地形可视化，非测绘成果"
+    }
+  },
+  "environment": {
+    "python": "3.13.13",
+    "dependencies": {
+      "gsvi": "0.2.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "scipy": "1.18.1",
+      "Pillow": "13.0.0",
+      "scikit-image": "0.26.0",
+      "pyvista": "0.49.3",
+      "geopandas": "1.2.1",
+      "rasterio": "1.5.2",
+      "xarray": "2026.12.0"
+    }
+  },
+  "generated_at": "2026-12-06T07:10:59+00:00"
+}

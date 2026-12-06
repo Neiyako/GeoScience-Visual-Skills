@@ -5,6 +5,17 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Five original warm palette ramps now registered in `palettes/catalog.yaml`:
+  `gsvi-sunrise` (yellow-coral-crimson), `gsvi-amber` (ivory-gold-umber),
+  `gsvi-terracotta` (cream-clay-umber), `gsvi-ember` (gold-vermilion) and
+  `gsvi-warm-terrain` (sand-rust hypsometric). Catalog grows from 33 to 38.
+- South China real-data example series (`examples/south-china`, 7 figures) using
+  ERA5 2025 city climate, Natural Earth boundaries and a Terrarium DEM.
+
 ## [0.2.0] - 2026-12-05
 
 V2 broadens GSVI from a cute-style plotting toolkit into scientific

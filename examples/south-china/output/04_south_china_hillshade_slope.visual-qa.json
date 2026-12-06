@@ -1,0 +1,632 @@
+{
+  "verdict": "CONDITIONAL_PASS",
+  "counts": {
+    "pass": 36,
+    "warn": 2,
+    "fail": 0,
+    "not_run": 0
+  },
+  "context": {
+    "script": "examples/south-china/examples/south-china/04_south_china_hillshade_slope.py",
+    "figure": "examples/south-china/output/04_south_china_hillshade_slope",
+    "title": "华南地形：光照、坡度与坡向（真实 DEM）",
+    "preset": "cartography",
+    "palettes": {
+      "categorical": "gsvi-earth",
+      "sequential": "gsvi-monsoon",
+      "diverging": "gsvi-temperature",
+      "cyclic": "gsvi-windrose",
+      "terrain": "gsvi-hypsometric",
+      "density": "inferno"
+    },
+    "dpi": 300,
+    "formats": [
+      "png",
+      "pdf"
+    ],
+    "journal": null,
+    "data": {
+      "synthetic": false,
+      "source": "Terrarium elevation tiles (Mapzen terrain, AWS Open Data)",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "resolution_m": 1100,
+      "vertical_units": "m (ellipsoidal-ish DEM, no vertical datum correction)",
+      "license": "Terrarium tiles: Mapzen/AWS Open Data; see registry page",
+      "retrieved": "2026-12-06",
+      "extent": [
+        104.5,
+        120.5,
+        17.5,
+        27.5
+      ],
+      "shape": [
+        867,
+        1456
+      ],
+      "land_max_m": 2803.0,
+      "provenance": "DEM: Terrarium/Mapzen (AWS Open Data), ~1.1 km; 仅地形可视化，非测绘成果"
+    }
+  },
+  "checks": [
+    {
+      "id": "figure.size",
+      "category": "output",
+      "status": "pass",
+      "message": "figure is 183.0 x 140.0 mm",
+      "evidence": {
+        "width_mm": 183.0,
+        "height_mm": 140.0
+      },
+      "required": true
+    },
+    {
+      "id": "figure.text_inside_canvas",
+      "category": "visual",
+      "status": "pass",
+      "message": "all visible text lies inside the canvas",
+      "evidence": {
+        "examples": []
+      },
+      "required": true
+    },
+    {
+      "id": "visual.min_font_size",
+      "category": "visual",
+      "status": "pass",
+      "message": "no text below 4.5 pt",
+      "evidence": {
+        "below_hard_min": []
+      },
+      "required": true
+    },
+    {
+      "id": "visual.small_font_warning",
+      "category": "visual",
+      "status": "pass",
+      "message": "all text at or above 6.0 pt",
+      "evidence": {
+        "small": []
+      },
+      "required": true
+    },
+    {
+      "id": "visual.text_overlap",
+      "category": "visual",
+      "status": "pass",
+      "message": "no severe text-text overlap detected",
+      "evidence": {
+        "pairs": []
+      },
+      "required": true
+    },
+    {
+      "id": "scientific.axis_labels",
+      "category": "visual",
+      "status": "pass",
+      "message": "numeric axes have labels",
+      "evidence": {
+        "missing": []
+      },
+      "required": true
+    },
+    {
+      "id": "scientific.colorbar_label",
+      "category": "visual",
+      "status": "pass",
+      "message": "colorbar labels present",
+      "evidence": {
+        "unlabeled": []
+      },
+      "required": true
+    },
+    {
+      "id": "visual.legend_inside_canvas",
+      "category": "visual",
+      "status": "pass",
+      "message": "legends inside canvas",
+      "evidence": {
+        "axes": []
+      },
+      "required": true
+    },
+    {
+      "id": "visual.empty_axes",
+      "category": "visual",
+      "status": "pass",
+      "message": "no empty axes",
+      "evidence": {
+        "axes_indices": []
+      },
+      "required": true
+    },
+    {
+      "id": "visual.font_size_variety",
+      "category": "visual",
+      "status": "warn",
+      "message": "7 distinct font sizes indicate weak hierarchy: [6.2, 6.4, 7.0, 7.2, 8.0, 10.0, 12.0]",
+      "evidence": {
+        "sizes_pt": [
+          6.2,
+          6.4,
+          7.0,
+          7.2,
+          8.0,
+          10.0,
+          12.0
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.font_family_variety",
+      "category": "visual",
+      "status": "pass",
+      "message": "1 font families: ['Comic Sans MS']",
+      "evidence": {
+        "families": [
+          "Comic Sans MS"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.type_hierarchy",
+      "category": "visual",
+      "status": "pass",
+      "message": "largest/smallest text ratio is 1.94",
+      "evidence": {
+        "ratio": 1.935,
+        "sizes_pt": [
+          6.2,
+          6.4,
+          7.0,
+          7.2,
+          8.0,
+          10.0,
+          12.0
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.legend_occlusion",
+      "category": "visual",
+      "status": "pass",
+      "message": "legends do not dominate their axes",
+      "evidence": {
+        "occlusions": []
+      },
+      "required": true
+    },
+    {
+      "id": "visual.panel_spacing",
+      "category": "visual",
+      "status": "pass",
+      "message": "panel gaps are consistent (min 10.1 mm, CV=0.30)",
+      "evidence": {
+        "gaps_mm": [
+          10.09,
+          18.9
+        ],
+        "min_mm": 10.09,
+        "cv": 0.304
+      },
+      "required": true
+    },
+    {
+      "id": "visual.whitespace_balance",
+      "category": "visual",
+      "status": "warn",
+      "message": "horizontal margins 0.05/0.30",
+      "evidence": {
+        "margins": {
+          "left": 0.05,
+          "right": 0.295,
+          "top": 0.12,
+          "bottom": 0.215
+        },
+        "axes_area_fraction": 0.435
+      },
+      "required": true
+    },
+    {
+      "id": "visual.canvas_ratio",
+      "category": "visual",
+      "status": "pass",
+      "message": "canvas aspect ratio is 1.31:1",
+      "evidence": {
+        "ratio": 1.307,
+        "width_mm": 183.0,
+        "height_mm": 140.0
+      },
+      "required": true
+    },
+    {
+      "id": "output.file_size",
+      "category": "output",
+      "status": "pass",
+      "message": "file size is 2583.9 KiB",
+      "evidence": {
+        "bytes": 2645948
+      },
+      "required": true
+    },
+    {
+      "id": "output.format",
+      "category": "output",
+      "status": "pass",
+      "message": "format is PNG",
+      "evidence": {
+        "format": "PNG"
+      },
+      "required": true
+    },
+    {
+      "id": "output.dimensions",
+      "category": "output",
+      "status": "pass",
+      "message": "image is 2161 x 1653 px",
+      "evidence": {
+        "width_px": 2161,
+        "height_px": 1653,
+        "min_width_px": 600
+      },
+      "required": true
+    },
+    {
+      "id": "output.dpi_metadata",
+      "category": "output",
+      "status": "pass",
+      "message": "DPI metadata is 300",
+      "evidence": {
+        "dpi": 299.9994,
+        "source": "info"
+      },
+      "required": true
+    },
+    {
+      "id": "output.dpi_expected",
+      "category": "output",
+      "status": "pass",
+      "message": "DPI 300 vs requested 300",
+      "evidence": {
+        "actual": 299.9994,
+        "expected": 300
+      },
+      "required": true
+    },
+    {
+      "id": "output.dpi_minimum",
+      "category": "output",
+      "status": "pass",
+      "message": "DPI 300 vs minimum 300",
+      "evidence": {
+        "actual": 299.9994,
+        "minimum": 300
+      },
+      "required": true
+    },
+    {
+      "id": "output.color_mode",
+      "category": "output",
+      "status": "pass",
+      "message": "colour mode is RGBA",
+      "evidence": {
+        "mode": "RGBA"
+      },
+      "required": true
+    },
+    {
+      "id": "visual.ink_coverage",
+      "category": "visual",
+      "status": "pass",
+      "message": "ink covers 35.7% of the image",
+      "evidence": {
+        "ink_fraction": 0.3574
+      },
+      "required": true
+    },
+    {
+      "id": "visual.edge_clipping",
+      "category": "visual",
+      "status": "pass",
+      "message": "no non-uniform ink area touches the canvas edge",
+      "evidence": {
+        "top": 0.0,
+        "bottom": 0.07,
+        "left": 0.041,
+        "right": 0.0
+      },
+      "required": true
+    },
+    {
+      "id": "visual.blank_band",
+      "category": "visual",
+      "status": "pass",
+      "message": "largest blank band is 6% of the image",
+      "evidence": {
+        "row": 0.057,
+        "column": 0.048
+      },
+      "required": true
+    },
+    {
+      "id": "visual.tonal_contrast",
+      "category": "visual",
+      "status": "pass",
+      "message": "luminance standard deviation is 0.188",
+      "evidence": {
+        "std_luminance": 0.1881
+      },
+      "required": true
+    },
+    {
+      "id": "visual.colour_count",
+      "category": "visual",
+      "status": "pass",
+      "message": "57582 unique colours in the downsampled image",
+      "evidence": {
+        "unique_colours": 57582
+      },
+      "required": true
+    },
+    {
+      "id": "visual.grayscale_separation",
+      "category": "visual",
+      "status": "pass",
+      "message": "greyscale separation is adequate (4.0 L* minimum)",
+      "evidence": {
+        "min_delta_l": 4.01,
+        "colours": [
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.984313725490196,
+            0.9686274509803922,
+            0.9333333333333333
+          ],
+          [
+            0.9372549019607843,
+            0.8941176470588236,
+            0.8117647058823529
+          ],
+          [
+            0.9254901960784314,
+            0.8313725490196079,
+            0.6823529411764706
+          ],
+          [
+            0.807843137254902,
+            0.7254901960784313,
+            0.6
+          ],
+          [
+            0.8196078431372549,
+            0.6313725490196078,
+            0.4
+          ],
+          [
+            0.7137254901960784,
+            0.6313725490196078,
+            0.4980392156862745
+          ],
+          [
+            0.6235294117647059,
+            0.6235294117647059,
+            0.6196078431372549
+          ],
+          [
+            0.7294117647058823,
+            0.5333333333333333,
+            0.3843137254901961
+          ],
+          [
+            0.7215686274509804,
+            0.43137254901960786,
+            0.2823529411764706
+          ]
+        ],
+        "weights": [
+          0.5727,
+          0.0379,
+          0.0652,
+          0.0517,
+          0.0281,
+          0.0534,
+          0.0115,
+          0.0841,
+          0.0294,
+          0.0507
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.cvd_separation",
+      "category": "visual",
+      "status": "pass",
+      "message": "deuteranopia separation is adequate (8.9 ΔE76 minimum)",
+      "evidence": {
+        "min_delta_e76_deuteranopia": 8.86,
+        "colours": [
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.984313725490196,
+            0.9686274509803922,
+            0.9333333333333333
+          ],
+          [
+            0.9372549019607843,
+            0.8941176470588236,
+            0.8117647058823529
+          ],
+          [
+            0.9254901960784314,
+            0.8313725490196079,
+            0.6823529411764706
+          ],
+          [
+            0.807843137254902,
+            0.7254901960784313,
+            0.6
+          ],
+          [
+            0.8196078431372549,
+            0.6313725490196078,
+            0.4
+          ],
+          [
+            0.7137254901960784,
+            0.6313725490196078,
+            0.4980392156862745
+          ],
+          [
+            0.6235294117647059,
+            0.6235294117647059,
+            0.6196078431372549
+          ],
+          [
+            0.7294117647058823,
+            0.5333333333333333,
+            0.3843137254901961
+          ],
+          [
+            0.7215686274509804,
+            0.43137254901960786,
+            0.2823529411764706
+          ]
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.text_contrast",
+      "category": "visual",
+      "status": "pass",
+      "message": "best foreground/background contrast is 5.4:1",
+      "evidence": {
+        "contrast_ratio": 5.43,
+        "background": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "visual.canvas_ratio",
+      "category": "visual",
+      "status": "pass",
+      "message": "image aspect ratio is 1.31:1",
+      "evidence": {
+        "ratio": 1.307,
+        "width_px": 2161,
+        "height_px": 1653
+      },
+      "required": true
+    },
+    {
+      "id": "visual.ink_balance",
+      "category": "visual",
+      "status": "pass",
+      "message": "ink is centred (offset 0.03)",
+      "evidence": {
+        "offset": 0.025,
+        "centroid": [
+          0.475,
+          0.504
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "output.pdf_pages",
+      "category": "output",
+      "status": "pass",
+      "message": "1 page(s)",
+      "evidence": {
+        "pages": 1
+      },
+      "required": true
+    },
+    {
+      "id": "output.pdf_page_size",
+      "category": "output",
+      "status": "pass",
+      "message": "first page is 183.0 x 140.0 mm",
+      "evidence": {
+        "pages_mm": [
+          {
+            "width_mm": 183.0,
+            "height_mm": 140.0
+          }
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "output.pdf_fonts_present",
+      "category": "output",
+      "status": "pass",
+      "message": "3 font resource(s) found",
+      "evidence": {
+        "fonts": [
+          {
+            "base_font": "BHTVDA+Xiaolai",
+            "subtype": "Type0",
+            "embedded": true,
+            "font_files": [
+              "/FontFile2"
+            ]
+          },
+          {
+            "base_font": "DGSITB+ComicSansMS",
+            "subtype": "Type0",
+            "embedded": true,
+            "font_files": [
+              "/FontFile2"
+            ]
+          },
+          {
+            "base_font": "JRMNTZ+ComicSansMS-Bold",
+            "subtype": "Type0",
+            "embedded": true,
+            "font_files": [
+              "/FontFile2"
+            ]
+          }
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "output.pdf_fonts_embedded",
+      "category": "output",
+      "status": "pass",
+      "message": "all discovered fonts are embedded",
+      "evidence": {
+        "non_embedded": []
+      },
+      "required": true
+    },
+    {
+      "id": "output.pdf_size",
+      "category": "output",
+      "status": "pass",
+      "message": "file size is 1241.1 KiB",
+      "evidence": {
+        "bytes": 1270884
+      },
+      "required": true
+    }
+  ],
+  "generated_at": "2026-12-06T07:11:05+00:00"
+}

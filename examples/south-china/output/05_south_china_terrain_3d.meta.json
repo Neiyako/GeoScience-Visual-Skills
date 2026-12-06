@@ -1,0 +1,96 @@
+{
+  "title": "South China terrain - 3D surface (VE x60)",
+  "dpi": 300,
+  "figure_mm": {
+    "width": 203.2,
+    "height": 135.5
+  },
+  "files_mm": {
+    "05_south_china_terrain_3d.png": {
+      "width": 203.2,
+      "height": 135.5,
+      "dpi": 300.0
+    }
+  },
+  "file": "examples/south-china/output/05_south_china_terrain_3d.png",
+  "qa": "examples/south-china/output/05_south_china_terrain_3d.qa.json",
+  "scientific_qa": null,
+  "visual_qa": "examples/south-china/output/05_south_china_terrain_3d.visual-qa.json",
+  "meta": {
+    "title": "South China terrain - 3D surface (VE x60)",
+    "subject": "South China terrain from a real Terrarium DEM, 3D surface in local km, VE x60, warm palette",
+    "keywords": "DEM, South China, terrain, 3D surface, PyVista, vertical exaggeration, Terrarium, Mapzen, warm palette",
+    "script": "examples/south-china/05_south_china_terrain_3d.py",
+    "chart": "3D surface (StructuredGrid)",
+    "engine": "PyVista",
+    "palette": {
+      "terrain": "warm hypsometric (sand 0 m, amber 700 m, rust 2000 m, cream top) on #efe9dc sea plane"
+    },
+    "vertical_exaggeration": 60.0,
+    "vertical_units": "km (elevation_km x 60)",
+    "horizontal_units": "km (local, origin at cropped extent centre)",
+    "camera": "oblique orthographic, azimuth 135 deg, elevation 25 deg, zoom 1.62",
+    "camera_position_km": [
+      -3163.7,
+      3163.7,
+      2169.3
+    ],
+    "parallel_projection": true,
+    "data": {
+      "source": "Terrarium elevation tiles (Mapzen terrain, AWS Open Data)",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Terrarium tiles: Mapzen/AWS Open Data; see registry page",
+      "retrieved": "2026-12-06",
+      "original_shape": [
+        867,
+        1456
+      ],
+      "crop_requested": [
+        104.5,
+        120.5,
+        17.5,
+        27.5
+      ],
+      "extent": [
+        104.5,
+        120.5,
+        17.5,
+        27.5
+      ],
+      "downsample_stride": 2,
+      "shape": [
+        434,
+        728
+      ],
+      "approximate_resolution_m": 1100,
+      "units": "m",
+      "source_elevation_range_m": [
+        -3797.0,
+        2803.0
+      ],
+      "shown_range_m": [
+        0.0,
+        3000.0
+      ],
+      "sea_treatment": "negative elevations omitted from the land mesh; a flat, unlit #efe9dc sea plane sits at 0 m",
+      "provenance": "Cached Terrarium/Mapzen tiles; visualization only, coastlines are not authoritative."
+    }
+  },
+  "environment": {
+    "python": "3.13.13",
+    "dependencies": {
+      "gsvi": "0.2.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "scipy": "1.18.1",
+      "Pillow": "13.0.0",
+      "scikit-image": "0.26.0",
+      "pyvista": "0.49.3",
+      "geopandas": "1.2.1",
+      "rasterio": "1.5.2",
+      "xarray": "2026.12.0"
+    }
+  },
+  "generated_at": "2026-12-06T07:11:08+00:00"
+}

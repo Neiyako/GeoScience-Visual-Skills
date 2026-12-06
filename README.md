@@ -9,7 +9,7 @@
 
 ![可爱风真实数据示例](docs/images/hero.jpg)
 
-**9 个 Claude Code Skills · 12 套设计预设 · 4 套视觉系统 · 33 个语义色板 · 40 个引擎注册 · 37 个可执行示例 · 5 个模板 · 241 项测试**
+**9 个 Claude Code Skills · 12 套设计预设 · 4 套视觉系统 · 38 个语义色板 · 40 个引擎注册 · 44 个可执行示例 · 5 个模板 · 241 项测试**
 
 > V2 在不移除任何既有 preset、色板、示例或 skill 的前提下，新增独立的 **Scientific QA** 与 **Visual QA**、结构化 Figure Plan、地理/气候数据基础设施、引擎状态链与四套视觉系统路由。科学判定与视觉判定不再混为一谈；未运行的检查写 `NOT_RUN`，不写 `PASS`。
 
@@ -51,7 +51,7 @@
 
 - **12 套可执行 preset**：`nature`、`science`、`agu`、`minimal`、`gradient`、`cartography`、`terrain`、`3d`、`comic`（可爱风完整方案）、`chinese-academic`、`editorial`、`journal-reference`。支持 `extends` 深合并，可导出 Matplotlib rcParams、Plotly template、ggplot2 theme、CSS variables 与 JSON tokens。`design-presets/manifest.yaml` 固定公开契约，本地新增 YAML 不会改变 preset 数量。
 - **4 套视觉系统**：`cute`、`academic`、`nature-editorial`、`modern-data`，通过 `design-presets/systems.yaml` 路由到现有 preset；不复制字体与色板。
-- **33 个语义色板**：按 sequential / diverging / qualitative / cyclic / terrain / density 分类。发散色围绕有意义的 0 或阈值；定性色不插值成渐变；禁止 jet/rainbow。
+- **38 个语义色板**：按 sequential / diverging / qualitative / cyclic / terrain / density 分类。发散色围绕有意义的 0 或阈值；定性色不插值成渐变；禁止 jet/rainbow。
 - **40 个引擎注册表**：18 个 Python、8 个 R、8 个 JavaScript、6 个 CLI。状态链区分 registered / installed / executable / verified / applicable；`verify-engine` 会生成真实产物后才标 verified，其余如实 `NOT_RUN`。
 - **Scientific QA（42 个检查）**：数据维度、缺失、类型、单位、时间顺序；矢量 CRS、几何有效性、经纬度范围、边界来源；栅格配准、分辨率、方向、对齐；样本量、CI、因果措辞、多重比较、插值、对数坐标与色标范围。独立写入 `.scientific-qa.json`。
 - **Visual QA（18 个检查）**：字号与层级、图例遮挡、面板间距、灰度与 deuteranopia 分离、文字对比度、墨量、画布比例、期刊宽度/DPI/格式。独立写入 `.visual-qa.json`；合并 `.qa.json` 仅为向后兼容。
@@ -123,7 +123,7 @@ SKILLS_INSTALL.md         把 9 个 Skills 安装到 Claude Code
 ENGINEERING_REPORT.md     工程验收报告与已知问题记录
 skills/                   9 个 SKILL.md + 各自一层 references/
 design-presets/           12 套 YAML + manifest.yaml + systems.yaml
-palettes/                 33 个语义色板 + catalog.yaml + 预览
+palettes/                 38 个语义色板 + catalog.yaml + 预览
 tools/gsvi/               核心 Python 包与 CLI
 tools/*/                  6 个薄封装脚本
 examples/                 37 个示例：28 个合成数据 + 9 个真实数据

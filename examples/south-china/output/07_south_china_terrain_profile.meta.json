@@ -1,0 +1,113 @@
+{
+  "title": "华南地形剖面（真实 DEM）",
+  "preset": "cartography",
+  "preset_file": "design-presets/cartography.yaml",
+  "palettes": {
+    "categorical": "gsvi-earth",
+    "sequential": "gsvi-monsoon",
+    "diverging": "gsvi-temperature",
+    "cyclic": "gsvi-windrose",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 183.0,
+    "height": 150.0,
+    "preset_width": 183,
+    "preset_height": 120
+  },
+  "dpi": 300,
+  "files": [
+    "examples/south-china/output/07_south_china_terrain_profile.png",
+    "examples/south-china/output/07_south_china_terrain_profile.pdf"
+  ],
+  "files_mm": {
+    "07_south_china_terrain_profile.png": {
+      "width": 183.0,
+      "height": 149.9,
+      "dpi": 300.0
+    },
+    "07_south_china_terrain_profile.pdf": {
+      "width": 183.0,
+      "height": 150.0
+    }
+  },
+  "qa": "examples/south-china/output/07_south_china_terrain_profile.qa.json",
+  "scientific_qa": null,
+  "visual_qa": "examples/south-china/output/07_south_china_terrain_profile.visual-qa.json",
+  "meta": {
+    "title": "华南地形剖面（真实 DEM）",
+    "subject": "South China west-east and south-north terrain profiles from a real Terrarium DEM",
+    "keywords": "South China, DEM, terrain profile, transect, hillshade, warm palette, Terrarium, Mapzen",
+    "script": "examples/south-china/07_south_china_terrain_profile.py",
+    "canvas_mm": [
+      183.0,
+      150.0
+    ],
+    "profiles": {
+      "A-A'": {
+        "start": [
+          104.6,
+          24.8
+        ],
+        "end": [
+          120.2,
+          24.8
+        ],
+        "samples": 500,
+        "distance_km": 1574.7,
+        "max_elevation_m": 2130.9
+      },
+      "B-B'": {
+        "start": [
+          110.5,
+          17.7
+        ],
+        "end": [
+          110.5,
+          27.3
+        ],
+        "samples": 500,
+        "distance_km": 1067.5,
+        "max_elevation_m": 1713.3
+      }
+    },
+    "data": {
+      "synthetic": false,
+      "source": "Terrarium elevation tiles (Mapzen terrain, AWS Open Data)",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "resolution_m": 1100,
+      "vertical_units": "m (ellipsoidal-ish DEM, no vertical datum correction)",
+      "license": "Terrarium tiles: Mapzen/AWS Open Data; see registry page",
+      "retrieved": "2026-12-06",
+      "extent": [
+        104.5,
+        120.5,
+        17.5,
+        27.5
+      ],
+      "shape": [
+        867,
+        1456
+      ],
+      "provenance": "DEM: Terrarium/Mapzen (AWS Open Data), ~1.1 km; 仅地形可视化，非测绘成果"
+    }
+  },
+  "environment": {
+    "python": "3.13.13",
+    "dependencies": {
+      "gsvi": "0.2.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "scipy": "1.18.1",
+      "Pillow": "13.0.0",
+      "scikit-image": "0.26.0",
+      "pyvista": "0.49.3",
+      "geopandas": "1.2.1",
+      "rasterio": "1.5.2",
+      "xarray": "2026.12.0"
+    }
+  },
+  "generated_at": "2026-12-06T07:11:13+00:00"
+}

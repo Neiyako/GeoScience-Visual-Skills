@@ -1,0 +1,162 @@
+{
+  "title": "华南地区 2025 年平均气温",
+  "preset": "cartography",
+  "preset_file": "design-presets/cartography.yaml",
+  "palettes": {
+    "categorical": "gsvi-earth",
+    "sequential": "gsvi-monsoon",
+    "diverging": "gsvi-temperature",
+    "cyclic": "gsvi-windrose",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 183.0,
+    "height": 140.0,
+    "preset_width": 183,
+    "preset_height": 120
+  },
+  "dpi": 300,
+  "files": [
+    "examples/south-china/output/01_south_china_temperature_map.png",
+    "examples/south-china/output/01_south_china_temperature_map.pdf"
+  ],
+  "files_mm": {
+    "01_south_china_temperature_map.png": {
+      "width": 183.0,
+      "height": 140.0,
+      "dpi": 300.0
+    },
+    "01_south_china_temperature_map.pdf": {
+      "width": 183.0,
+      "height": 140.0
+    }
+  },
+  "qa": "examples/south-china/output/01_south_china_temperature_map.qa.json",
+  "scientific_qa": null,
+  "visual_qa": "examples/south-china/output/01_south_china_temperature_map.visual-qa.json",
+  "meta": {
+    "title": "华南地区 2025 年平均气温",
+    "subject": "South China 2025 annual mean temperature at city query points",
+    "keywords": "South China, Guangdong, Guangxi, Hainan, Fujian, ERA5, Open-Meteo, Natural Earth, Albers, annual mean temperature",
+    "script": "examples/south-china/01_south_china_temperature_map.py",
+    "data": {
+      "synthetic": false,
+      "region": "华南四省区（广东、广西、海南、福建）",
+      "period": "2025-01-01..2025-12-31",
+      "model": "ERA5 reanalysis via Open-Meteo (9 km grid)",
+      "cities": [
+        {
+          "slug": "guangzhou",
+          "name": "广州",
+          "lat": 23.1291,
+          "lon": 113.2644,
+          "tmean_annual": 23.61
+        },
+        {
+          "slug": "shenzhen",
+          "name": "深圳",
+          "lat": 22.5431,
+          "lon": 114.0579,
+          "tmean_annual": 23.76
+        },
+        {
+          "slug": "nanning",
+          "name": "南宁",
+          "lat": 22.817,
+          "lon": 108.3665,
+          "tmean_annual": 23.27
+        },
+        {
+          "slug": "haikou",
+          "name": "海口",
+          "lat": 20.044,
+          "lon": 110.1999,
+          "tmean_annual": 24.71
+        },
+        {
+          "slug": "fuzhou",
+          "name": "福州",
+          "lat": 26.0745,
+          "lon": 119.2965,
+          "tmean_annual": 22.34
+        },
+        {
+          "slug": "xiamen",
+          "name": "厦门",
+          "lat": 24.4798,
+          "lon": 118.0894,
+          "tmean_annual": 22.91
+        },
+        {
+          "slug": "guilin",
+          "name": "桂林",
+          "lat": 25.2736,
+          "lon": 110.29,
+          "tmean_annual": 21.42
+        },
+        {
+          "slug": "shantou",
+          "name": "汕头",
+          "lat": 23.354,
+          "lon": 116.6819,
+          "tmean_annual": 23.48
+        },
+        {
+          "slug": "zhanjiang",
+          "name": "湛江",
+          "lat": 21.2707,
+          "lon": 110.3594,
+          "tmean_annual": 24.16
+        },
+        {
+          "slug": "sanya",
+          "name": "三亚",
+          "lat": 18.2528,
+          "lon": 109.5119,
+          "tmean_annual": 25.12
+        }
+      ],
+      "provenance": {
+        "boundaries": {
+          "source": "Natural Earth 1:10m admin_1_states_provinces, admin_0_countries",
+          "url": "https://www.naturalearthdata.com/",
+          "license": "Public domain (Natural Earth terms of use)",
+          "note": "示意性省界，非中国官方标准地图；港澳按城市点处理，不画同级省界。"
+        },
+        "city_climate": {
+          "source": "Open-Meteo Historical Weather API, model=ERA5",
+          "url": "https://open-meteo.com/en/docs/historical-weather-api",
+          "license": "Copernicus Climate Change Service (C3S) / ERA5, CC BY 4.0",
+          "note": "约 9 km 网格再分析值，不是城市气象站观测；日值按城市查询坐标提取。",
+          "period": "2025-01-01..2025-12-31 (Asia/Shanghai)"
+        }
+      },
+      "projection": "AlbersEqualArea(112.5, 22.5, parallels=(18, 26))",
+      "extent": [
+        104.6,
+        120.2,
+        17.9,
+        27.2
+      ],
+      "palette": "warm cream-sand-rust"
+    }
+  },
+  "environment": {
+    "python": "3.13.13",
+    "dependencies": {
+      "gsvi": "0.2.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "scipy": "1.18.1",
+      "Pillow": "13.0.0",
+      "scikit-image": "0.26.0",
+      "pyvista": "0.49.3",
+      "geopandas": "1.2.1",
+      "rasterio": "1.5.2",
+      "xarray": "2026.12.0"
+    }
+  },
+  "generated_at": "2026-12-06T07:08:49+00:00"
+}

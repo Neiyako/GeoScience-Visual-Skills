@@ -36,6 +36,30 @@
       "url": "https://registry.opendata.aws/terrain-tiles/",
       "license": "Mapzen / AWS Open Data; see registry page",
       "note": "约 1 km 网格 DEM；负值为海底；无垂直基准改正，仅用于地形可视化。"
+    },
+    "south_china_boundaries": {
+      "source": "Natural Earth 1:10m admin_1_states_provinces, admin_0_countries",
+      "url": "https://www.naturalearthdata.com/",
+      "license": "Public domain (Natural Earth terms of use)",
+      "note": "示意性省界，非中国官方标准地图；港澳按城市点处理，不画同级省界。"
+    },
+    "south_china_city_climate": {
+      "source": "Open-Meteo Historical Weather API, model=ERA5",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "license": "Copernicus Climate Change Service (C3S) / ERA5, CC BY 4.0",
+      "note": "约 9 km 网格再分析值，不是城市气象站观测；日值按城市查询坐标提取。",
+      "period": "2025-01-01..2025-12-31 (Asia/Shanghai)"
+    },
+    "south_china_dem": {
+      "source": "Terrarium elevation tiles (Mapzen terrain, AWS Open Data)",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Mapzen / AWS Open Data; see registry page",
+      "note": "约 1.1 km 网格 DEM；负值为海底；无垂直基准改正，仅用于地形可视化。"
     }
+  },
+  "south_china": {
+    "region": "华南四省区（广东、广西、海南、福建）",
+    "retrieved": "2026-12-06",
+    "cache": "data/real/south-china"
   }
 }

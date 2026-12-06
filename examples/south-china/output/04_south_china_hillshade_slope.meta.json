@@ -1,0 +1,114 @@
+{
+  "title": "华南地形：光照、坡度与坡向（真实 DEM）",
+  "preset": "cartography",
+  "preset_file": "design-presets/cartography.yaml",
+  "palettes": {
+    "categorical": "gsvi-earth",
+    "sequential": "gsvi-monsoon",
+    "diverging": "gsvi-temperature",
+    "cyclic": "gsvi-windrose",
+    "terrain": "gsvi-hypsometric",
+    "density": "inferno"
+  },
+  "figure_mm": {
+    "width": 183.0,
+    "height": 140.0,
+    "preset_width": 183,
+    "preset_height": 120
+  },
+  "dpi": 300,
+  "files": [
+    "examples/south-china/output/04_south_china_hillshade_slope.png",
+    "examples/south-china/output/04_south_china_hillshade_slope.pdf"
+  ],
+  "files_mm": {
+    "04_south_china_hillshade_slope.png": {
+      "width": 183.0,
+      "height": 140.0,
+      "dpi": 300.0
+    },
+    "04_south_china_hillshade_slope.pdf": {
+      "width": 183.0,
+      "height": 140.0
+    }
+  },
+  "qa": "examples/south-china/output/04_south_china_hillshade_slope.qa.json",
+  "scientific_qa": null,
+  "visual_qa": "examples/south-china/output/04_south_china_hillshade_slope.visual-qa.json",
+  "meta": {
+    "title": "华南地形：光照、坡度与坡向（真实 DEM）",
+    "subject": "Hillshade, slope, aspect and warm hypsometric relief of the real South China DEM",
+    "keywords": "South China, DEM, hillshade, slope, aspect, hypsometric, warm palette, Terrarium, Mapzen",
+    "script": "examples/south-china/04_south_china_hillshade_slope.py",
+    "canvas_mm": [
+      183.0,
+      140.0
+    ],
+    "axes_geometry": {
+      "x": "longitude (°E), y = latitude (°N), shared extent",
+      "aspect": "1 / cos(22.50°) = 1.082"
+    },
+    "hillshade": {
+      "multidirectional": true,
+      "azimuths_deg": [
+        225,
+        270,
+        315,
+        360
+      ],
+      "altitude_deg": 45,
+      "z_factor": 2.0,
+      "contrast_stretch": "2-98 percentile on land"
+    },
+    "derivatives": {
+      "z_factor": 1.0,
+      "dx_m": 1131.0,
+      "dy_m": 1276.8,
+      "slope_max_deg": 34.26,
+      "slope_median_deg": 2.85,
+      "flat_land_cells": 2146
+    },
+    "mask": {
+      "rule": "elev < 0 masked to #e8e2d6",
+      "note": "sea floor is not bathymetry"
+    },
+    "data": {
+      "synthetic": false,
+      "source": "Terrarium elevation tiles (Mapzen terrain, AWS Open Data)",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "resolution_m": 1100,
+      "vertical_units": "m (ellipsoidal-ish DEM, no vertical datum correction)",
+      "license": "Terrarium tiles: Mapzen/AWS Open Data; see registry page",
+      "retrieved": "2026-12-06",
+      "extent": [
+        104.5,
+        120.5,
+        17.5,
+        27.5
+      ],
+      "shape": [
+        867,
+        1456
+      ],
+      "land_max_m": 2803.0,
+      "provenance": "DEM: Terrarium/Mapzen (AWS Open Data), ~1.1 km; 仅地形可视化，非测绘成果"
+    }
+  },
+  "environment": {
+    "python": "3.13.13",
+    "dependencies": {
+      "gsvi": "0.2.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "scipy": "1.18.1",
+      "Pillow": "13.0.0",
+      "scikit-image": "0.26.0",
+      "pyvista": "0.49.3",
+      "geopandas": "1.2.1",
+      "rasterio": "1.5.2",
+      "xarray": "2026.12.0"
+    }
+  },
+  "generated_at": "2026-12-06T07:11:05+00:00"
+}
