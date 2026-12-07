@@ -50,23 +50,34 @@ ordered ramp. Do not apply the sequential monotonicity gate to it.
 
 ## 3. Catalogue by kind
 
-Evidence column = analyser verdict on 2026-12-04 with the current catalogue.
+Evidence column = analyser verdict on 2026-12-07 with the current catalogue.
 Re-run `palette-analyze --json` before relying on it; the catalogue can
 change.
 
-### 3.1 Sequential (7)
+### 3.1 Sequential (18)
 
 | id | n | background | Choose for | Evidence / guardrail | Licence |
 |---|---|---|---|---|---|
 | `gsvi-monsoon` | 6 | light | Precipitation, wetness, accumulation | PASS; zero = dry, keep zero-based | CC0-1.0 |
 | `gsvi-glacier` | 7 | light | Ice, water, discharge, depth | PASS; cold semantics | CC0-1.0 |
 | `gsvi-arid` | 6 | light | Aridity, dust, sediment, drought | PASS; sand-to-umber | CC0-1.0 |
+| `gsvi-sunrise` | 6 | light | Warm high-contrast emphasis | PASS; vivid at small sizes | CC0-1.0 |
+| `gsvi-amber` | 6 | light | Precipitation, irradiance, energy | PASS; saturated warm ramp | CC0-1.0 |
+| `gsvi-terracotta` | 6 | light | Soil, sediment, land surface | PASS; lower-chroma warm | CC0-1.0 |
+| `gsvi-ember` | 6 | light | Heat, fire risk, anomaly magnitude | PASS; dark top holds contrast | CC0-1.0 |
+| `journal-nature` | 6 | light | High-attention warm emphasis | PASS; base #E64B35, tints re-derived in L\* | Rights unknown — verify |
+| `journal-science` | 6 | light | Deep-purple single-series magnitude | PASS; base #332288 | Rights unknown — verify |
+| `journal-lancet` | 6 | light | Clinical and survey magnitude | PASS; base #00468B | Rights unknown — verify |
+| `journal-nejm` | 6 | light | One-signed medical emphasis | PASS; not for signed anomalies | Rights unknown — verify |
+| `journal-cell` | 6 | light | General clean blue ramp | PASS; base #1F77B4 | Rights unknown — verify |
+| `journal-wong` | 6 | light | Amber magnitude with direct labels | **CONDITIONAL_PASS — compressed lightness, CVD/grayscale warns** | Rights unknown — verify |
+| `journal-medical` | 6 | light | Low-interference neutral ramp | **CONDITIONAL_PASS — CVD steps**; add contours or labels | Rights unknown — verify |
 | `viridis` | 33 | light | General default, strong greyscale | PASS; perceptually uniform | Matplotlib BSD-compatible |
 | `cividis` | 33 | light | Print, deuteranopia-oriented | PASS; dark low end suits light basemaps | Matplotlib BSD-compatible |
 | `batlow` | 33 | light | Journal default, general magnitude | PASS; cite Crameri et al. (2020) | CC-BY-4.0 |
 | `thermal` | 33 | light | Temperature, heat content, ocean fields | PASS; valid for absolute temperature | MIT (cmocean) |
 
-### 3.2 Diverging (5)
+### 3.2 Diverging (7)
 
 | id | n | background | Choose for | Evidence / guardrail | Licence |
 |---|---|---|---|---|---|
@@ -75,8 +86,10 @@ change.
 | `vik` | 33 | light | Strong anomaly default, CVD-safe | PASS; blue–neutral–red | CC-BY-4.0 |
 | `RdBu` | 11 | light | Conventional signed maps | PASS; use symmetric norm at zero | Apache-2.0 (ColorBrewer) |
 | `BrBG` | 11 | light | Wet–dry contrast, land–water | PASS; centre at the stated reference | Apache-2.0 (ColorBrewer) |
+| `journal-immunology` | 6 | light | Balanced green/purple two-sided comparison | **CONDITIONAL_PASS — arm asymmetry**; label both poles | Rights unknown — verify |
+| `journal-diverging` | 6 | light | Brighter journal-look red/white/blue | **CONDITIONAL_PASS — arm asymmetry**; RdBu is stricter | Rights unknown — verify |
 
-### 3.3 Qualitative (9)
+### 3.3 Qualitative (14)
 
 | id | n | background | Choose for | Evidence / guardrail | Licence |
 |---|---|---|---|---|---|
@@ -89,11 +102,19 @@ change.
 | `journal-muted` | 10 | light | Muted fills and grouped bars | **FAIL — CVD + grayscale**; subset 3,4,5,6,7 | Rights unknown — verify |
 | `journal-earth` | 12 | light | Earthy multi-group comparisons | **FAIL — grayscale + CVD/too-many warns**; subset 0,2,3,6,8 | Rights unknown — verify |
 | `journal-pastel` | 12 | light | Pastel plus dark anchor | **CONDITIONAL_PASS — CVD/grayscale/too-many warns**; subset 0,1,2,3,5,11; dark grey is ink, not a fill | Rights unknown — verify |
+| `journal-biomed-pastel` | 6 | light | Biomedical grouped bars | **FAIL — grayscale identical pair**; subset 1,0,3,2 | Rights unknown — verify |
+| `gradient-2026-dusk` | 5 | light | Categorical pastels, decorative fills | PASS; blue-rose set | Rights unknown — verify |
+| `gradient-2026-spring` | 5 | light | Categorical pastels, decorative fills | **CONDITIONAL_PASS — close teal pair/CVD**; subset 0,2,3,4 | Rights unknown — verify |
+| `gradient-2026-magenta` | 5 | light | Categorical pastels, decorative fills | **CONDITIONAL_PASS — greyscale pinks**; subset 0,2,3,4 | Rights unknown — verify |
+| `gradient-2026-pastel` | 5 | light | Categorical pastels, decorative fills | **CONDITIONAL_PASS — CVD/grayscale blues**; subset 0,1,2,3 | Rights unknown — verify |
 
-The `journal-*` sets are transcriptions of a user-supplied reference, not
-original published figures. Their rights status is unresolved: do not
-redistribute them outside this repository until the licence is verified. The
-recommended subsets are 0-based indices into the catalog order.
+The `journal-*` and `gradient-2026-*` sets are transcriptions of user-supplied
+references, not original published figures. Their rights status is unresolved:
+do not redistribute them outside this repository until the licence is verified.
+The recommended subsets are 0-based indices into the catalog order. The four
+`gradient-2026-*` sets are categorical aesthetics, not perceptually uniform
+ramps: interpolate them only for decorative fills (`to_cmap(..., listed=False)`),
+never for quantitative encoding.
 
 ### 3.4 Cyclic (3)
 
@@ -212,6 +233,11 @@ greyscale separation collapses as hues accumulate.
 | `journal-muted` | 10 | 5 subset (3,4,5,6,7) |
 | `journal-earth` | 12 | 5 subset (0,2,3,6,8) |
 | `journal-pastel` | 12 | 6 subset (0,1,2,3,5,11) |
+| `journal-biomed-pastel` | 6 | 4 subset (1,0,3,2) |
+| `gradient-2026-dusk` | 5 | 5 |
+| `gradient-2026-spring` | 5 | 4 subset (0,2,3,4) |
+| `gradient-2026-magenta` | 5 | 4 subset (0,2,3,4) |
+| `gradient-2026-pastel` | 5 | 4 subset (0,1,2,3) |
 
 Beyond eight, in order of preference: merge rare classes into a neutral
 "Other" category; facet into small multiples; place direct labels on the marks;

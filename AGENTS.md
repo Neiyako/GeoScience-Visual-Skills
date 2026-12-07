@@ -11,7 +11,7 @@ GSVI = Claude Code skills (`skills/`) + a Python package (`tools/gsvi/`) that re
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev,statistical,geographic,three-d]"
-.venv/bin/python -m pytest -q          # 240 passed, 1 skipped
+.venv/bin/python -m pytest -q          # 241 passed, 1 skipped
 .venv/bin/python -m gsvi.cli env
 bash tests/run_all.sh                   # full gate; pixel regression needs local fonts
 ```

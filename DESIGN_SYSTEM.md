@@ -79,6 +79,34 @@ Rules:
   the palette is worthless. Report the subset you actually used.
 - The `journal-reference` preset demonstrates a measured four-colour subset.
 
+### 2026 journal-style and gradient reference sets
+
+Fourteen further sets were transcribed from user-supplied screenshot
+references (2026-12-07): seven single-hue ramps, two diverging pairs, one
+biomedical pastel set and four multi-hue "gradient" sets. They are palette
+studies, not official journal palettes; the rights caveat above applies.
+
+| Palette | Kind / character | Measured verdict (full set) | Recommended use |
+|---|---|---|---|
+| `journal-nature` | sequential, warm red-orange | PASS | all 6 |
+| `journal-science` | sequential, deep purple | PASS | all 6 |
+| `journal-lancet` | sequential, clinical blue | PASS | all 6 |
+| `journal-nejm` | sequential, medical red | PASS | all 6, one-signed data only |
+| `journal-cell` | sequential, clean blue | PASS | all 6 |
+| `journal-wong` | sequential, amber | CONDITIONAL_PASS (compressed lightness, CVD) | add direct labels or dark outline |
+| `journal-medical` | sequential, neutral grey | CONDITIONAL_PASS (CVD steps) | contours or labels for fine steps |
+| `journal-immunology` | diverging, green/white/purple | CONDITIONAL_PASS (arm asymmetry) | label both poles |
+| `journal-diverging` | diverging, red/white/blue | CONDITIONAL_PASS (arm asymmetry) | label both poles; RdBu is stricter |
+| `journal-biomed-pastel` | qualitative, pastel | FAIL (greyscale collapse) | `[1,0,3,2]` → CONDITIONAL_PASS |
+| `gradient-2026-dusk` | qualitative, blue-rose | PASS | all 5 |
+| `gradient-2026-spring` | qualitative, teal-amber-green | CONDITIONAL_PASS | `[0,2,3,4]` |
+| `gradient-2026-magenta` | qualitative, magenta-teal | CONDITIONAL_PASS | `[0,2,3,4]` |
+| `gradient-2026-pastel` | qualitative, lilac-butter-sky | CONDITIONAL_PASS | `[0,1,2,3]` |
+
+The four `gradient-2026-*` sets are categorical aesthetics, not perceptually
+uniform ramps. Interpolate them only for decorative fills
+(`to_cmap(..., listed=False)`), never for quantitative encoding.
+
 ### Gradient taxonomy
 
 1. **Data-driven gradient** — colour position encodes a real variable

@@ -1,5 +1,5 @@
 schema: gsvi-palette-catalog/1
-updated: 2026-12-06
+updated: 2026-12-07
 notes: >
   Curated palette catalog. Original GSVI palettes are released CC0-1.0.
   External palettes are referenced by provider and are NOT vendored where a
@@ -79,6 +79,88 @@ palettes:
     tags: [terrain, elevation, hypsometric, warm]
     background: light
     notes: Warm hypsometric ramp from pale sand lowlands through gold and rust highlands to a cream peak; non-monotonic at the cap, as with other terrain palettes.
+
+  # ------------------------------------------------------------------ journal-inspired sequential ramps
+  - id: journal-nature
+    name: Journal Nature Warm
+    kind: sequential
+    colors: ["#FFE8E3", "#FFD2C7", "#FFBBAB", "#FEA591", "#F98E77", "#E64B35"]
+    source: {type: reference, url: "", license: "User-supplied TOP JOURNAL COLORS screenshot reference; rights status unknown—verify before redistribution"}
+    tags: [journal-style, sequential, warm, user-reference]
+    background: light
+    notes: >
+      Warm red-orange ramp from the user-supplied reference; base #E64B35 with
+      lighter steps re-derived in L*. High-attention sequential for emphasis and
+      single-series magnitude. Not an official journal palette.
+
+  - id: journal-science
+    name: Journal Science Purple
+    kind: sequential
+    colors: ["#F0ECF6", "#E1DAED", "#D2C7E3", "#C3B6DA", "#B4A4D1", "#332288"]
+    source: {type: reference, url: "", license: "User-supplied TOP JOURNAL COLORS screenshot reference; rights status unknown—verify before redistribution"}
+    tags: [journal-style, sequential, purple, user-reference]
+    background: light
+    notes: >
+      Deep-purple ramp; base #332288. Evokes the "scientific depth" reference
+      look. Sequential only—do not recycle the steps as categories.
+
+  - id: journal-lancet
+    name: Journal Lancet Blue
+    kind: sequential
+    colors: ["#ECEDF5", "#D9DCEB", "#C6CBE1", "#B4BBD7", "#A1AACD", "#00468B"]
+    source: {type: reference, url: "", license: "User-supplied TOP JOURNAL COLORS screenshot reference; rights status unknown—verify before redistribution"}
+    tags: [journal-style, sequential, blue, clinical, user-reference]
+    background: light
+    notes: >
+      Deep-blue clinical ramp; base #00468B. Calm, conventional magnitude
+      encoding for clinical and survey figures.
+
+  - id: journal-nejm
+    name: Journal NEJM Red
+    kind: sequential
+    colors: ["#FCEAE6", "#F8D5CD", "#F3C1B5", "#EDAC9D", "#E59886", "#BC3C29"]
+    source: {type: reference, url: "", license: "User-supplied TOP JOURNAL COLORS screenshot reference; rights status unknown—verify before redistribution"}
+    tags: [journal-style, sequential, red, clinical, user-reference]
+    background: light
+    notes: >
+      Medical-red ramp; base #BC3C29. Use for one-directional emphasis only;
+      it reads as a single sign, so do not use it for signed anomalies.
+
+  - id: journal-cell
+    name: Journal Cell Blue
+    kind: sequential
+    colors: ["#E9EEF6", "#D2DEEE", "#BCCEE5", "#A5BEDC", "#8EAED4", "#1F77B4"]
+    source: {type: reference, url: "", license: "User-supplied TOP JOURNAL COLORS screenshot reference; rights status unknown—verify before redistribution"}
+    tags: [journal-style, sequential, blue, general, user-reference]
+    background: light
+    notes: >
+      Clean blue ramp anchored on #1F77B4 (the familiar matplotlib blue).
+      Safe general-purpose sequential with a light, quiet low end.
+
+  - id: journal-wong
+    name: Journal Wong Amber
+    kind: sequential
+    colors: ["#FFE7C9", "#FED7A4", "#FAC780", "#F3B85A", "#ECA830", "#E69F00"]
+    source: {type: reference, url: "", license: "User-supplied TOP JOURNAL COLORS screenshot reference; rights status unknown—verify before redistribution"}
+    tags: [journal-style, sequential, warm, user-reference]
+    background: light
+    notes: >
+      Amber ramp anchored on the Wong orange #E69F00; this is a single-hue ramp,
+      not the categorical Okabe–Ito set. The reference is compressed in
+      lightness (L*≈23), so the analyser returns CONDITIONAL_PASS: pair it with
+      direct labels or a dark outline.
+
+  - id: journal-medical
+    name: Journal Medical Grey
+    kind: sequential
+    colors: ["#EEEEEE", "#DDDDDD", "#CCCCCC", "#BBBBBB", "#ABABAB", "#999999"]
+    source: {type: reference, url: "", license: "User-supplied TOP JOURNAL COLORS screenshot reference; rights status unknown—verify before redistribution"}
+    tags: [journal-style, sequential, grey, low-interference, user-reference]
+    background: light
+    notes: >
+      Neutral grey ramp from #999999 for low visual noise. The analyser flags
+      CVD steps, which is expected for a hue-free ramp; use a contour or label
+      when fine differences matter.
 
   - id: viridis
     name: viridis
@@ -161,6 +243,30 @@ palettes:
     tags: [colorbrewer, signed, land-water]
     background: light
     notes: Brown-green for wet-dry contrasts; centre at the reference value.
+
+  - id: journal-immunology
+    name: Journal Immunology Green–Purple
+    kind: diverging
+    colors: ["#7EA66C", "#B6CAA7", "#E9E9EA", "#D1CEDF", "#A89CC4", "#452976"]
+    source: {type: reference, url: "", license: "User-supplied TOP JOURNAL COLORS screenshot reference; rights status unknown—verify before redistribution"}
+    tags: [journal-style, diverging, green-purple, balanced, user-reference]
+    background: light
+    notes: >
+      Green-to-white-to-purple pair for balanced two-sided comparisons. The two
+      arms differ in lightness (the analyser warns on arm symmetry), so label
+      both poles and centre the normalisation on zero.
+
+  - id: journal-diverging
+    name: Journal Red–White–Blue
+    kind: diverging
+    colors: ["#6A121C", "#DBAEA9", "#FAFAFC", "#E3EAF4", "#A2BDDA", "#1D4988"]
+    source: {type: reference, url: "", license: "User-supplied TOP JOURNAL COLORS screenshot reference; rights status unknown—verify before redistribution"}
+    tags: [journal-style, diverging, red-blue, user-reference]
+    background: light
+    notes: >
+      Red-white-blue diverging set with a near-white centre and lighter arms
+      than RdBu. Arm monotonicity is uneven (warn); RdBu remains the stricter
+      default, use this when a brighter journal-look centre is wanted.
 
   # ------------------------------------------------------------------ qualitative
   - id: gsvi-earth
@@ -259,6 +365,70 @@ palettes:
       GSVI re-implementation; not the original figure. Pastel plus dark grey
       anchor; use the dark grey for outlines/text, not as a large fill.
       Recommended subset indices 0,1,2,3,5,11.
+
+  - id: journal-biomed-pastel
+    name: Journal Biomed Pastel
+    kind: qualitative
+    colors: ["#9EAAD1", "#F59790", "#DACFE5", "#F5DBB6", "#CDE2E8", "#C8D4E9"]
+    source: {type: reference, url: "", license: "User-supplied screenshot reference of a biomedical bar figure; rights status unknown—verify before redistribution"}
+    tags: [journal-style, categorical, pastel, biomedical, user-reference]
+    background: light
+    notes: >
+      Pastel set transcribed from the user-supplied stem-cell bar figure
+      (AAVS1 / CTR9 part / TET2 / ASXL1 panels). The full six FAILs: the lilac
+      #DACFE5 and pale blue #C8D4E9 are near-identical in greyscale. Use the
+      four-colour subset [1,0,3,2] plus direct labels, or add dark outlines.
+
+  # ------------------------------------------------------------------ 2026 gradient reference sets
+  - id: gradient-2026-dusk
+    name: Gradient 2026 Dusk
+    kind: qualitative
+    colors: ["#33539E", "#7FACD6", "#BFB8DA", "#E9B7D4", "#A5678E"]
+    source: {type: reference, url: "", license: "User-supplied Xiaohongshu Color 2026 screenshot reference; rights status unknown—verify before redistribution"}
+    tags: [journal-style, categorical, gradient, pastel, user-reference]
+    background: light
+    notes: >
+      Blue-to-rose multi-hue set from the user-supplied Color 2026 collection.
+      A categorical aesthetic set, not a perceptually uniform ramp; it passes
+      the categorical checks. For decorative smooth fills only, build a linear
+      colormap with to_cmap(..., listed=False); never use it for quantitative
+      encoding.
+
+  - id: gradient-2026-spring
+    name: Gradient 2026 Spring
+    kind: qualitative
+    colors: ["#86CBD0", "#A8E0E1", "#F9E2AE", "#FDC68D", "#A7D676"]
+    source: {type: reference, url: "", license: "User-supplied Xiaohongshu Color 2026 screenshot reference; rights status unknown—verify before redistribution"}
+    tags: [journal-style, categorical, gradient, pastel, user-reference]
+    background: light
+    notes: >
+      Teal-to-amber-to-green set. #86CBD0 and #A8E0E1 are close under CVD;
+      the full set is CONDITIONAL_PASS. Recommended four-colour subset
+      [0,2,3,4]. Decorative fills only, never quantitative encoding.
+
+  - id: gradient-2026-magenta
+    name: Gradient 2026 Magenta
+    kind: qualitative
+    colors: ["#DC3972", "#EE709F", "#F3B3CD", "#ABE5E8", "#32AEAE"]
+    source: {type: reference, url: "", license: "User-supplied Xiaohongshu Color 2026 screenshot reference; rights status unknown—verify before redistribution"}
+    tags: [journal-style, categorical, gradient, pastel, user-reference]
+    background: light
+    notes: >
+      Magenta-to-teal set. The two pink members are nearly equal in greyscale
+      (warn); the full set is CONDITIONAL_PASS and [0,2,3,4] passes. Decorative
+      fills only, never quantitative encoding.
+
+  - id: gradient-2026-pastel
+    name: Gradient 2026 Pastel
+    kind: qualitative
+    colors: ["#D5A4DC", "#F7DA72", "#EBBDBF", "#75CCE8", "#A5DEE7"]
+    source: {type: reference, url: "", license: "User-supplied Xiaohongshu Color 2026 screenshot reference; rights status unknown—verify before redistribution"}
+    tags: [journal-style, categorical, gradient, pastel, user-reference]
+    background: light
+    notes: >
+      Lilac-butter-pink-sky set. The two light blues are close under CVD; the
+      full set is CONDITIONAL_PASS, [0,1,2,3] is the safer four-colour subset.
+      Decorative fills only, never quantitative encoding.
 
   # ------------------------------------------------------------------ cyclic
   - id: gsvi-windrose

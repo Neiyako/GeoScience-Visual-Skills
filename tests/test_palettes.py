@@ -26,6 +26,27 @@ def test_catalog_has_all_kinds_and_reference_palettes():
         assert pid in catalog
 
 
+def test_journal_style_2026_transcriptions():
+    catalog = load_catalog()
+    assert len(catalog) >= 52
+    ids = (
+        "journal-nature", "journal-science", "journal-lancet", "journal-nejm",
+        "journal-cell", "journal-wong", "journal-medical", "journal-immunology",
+        "journal-diverging", "journal-biomed-pastel", "gradient-2026-dusk",
+        "gradient-2026-spring", "gradient-2026-magenta", "gradient-2026-pastel",
+    )
+    for pid in ids:
+        assert pid in catalog, pid
+        assert "rights status unknown" in catalog[pid].source["license"]
+    assert get_palette("journal-nature").kind == "sequential"
+    assert get_palette("journal-immunology").kind == "diverging"
+    biomed = get_palette("journal-biomed-pastel")
+    assert len(biomed.colors) == 6
+    assert analyze(biomed)["verdict"] == "FAIL"
+    subset = subset_palette("journal-biomed-pastel", [1, 0, 3, 2])
+    assert analyze(subset)["verdict"] == "CONDITIONAL_PASS"
+
+
 def test_journal_reference_transcription_is_complete():
     soft = get_palette("journal-soft")
     assert soft.kind == "qualitative"
