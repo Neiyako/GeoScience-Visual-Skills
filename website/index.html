@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GSVI 可爱风科研绘图 Skills | 统计图、地图、地形与 3D 的可复现 QA 工具链</title>
+<meta name="description" content="GeoScience Visual Skills（GSVI）是一套 Claude Code Skills 与 Python 工具包：用 Comic Sans 与小赖字体做统计图、专题地图、地形和 2.5D/3D，含 12 套预设、38 个语义色板、44 个可运行示例与自动科学 / 视觉 QA。">
+<meta name="keywords" content="科研绘图, 可爱风图表, Claude Code Skills, scientific visualization, geoscience figures, matplotlib, cartography, terrain, 3D, color palettes, figure QA">
+<meta name="author" content="Neiyako">
+<link rel="canonical" href="https://neiyako.github.io/GeoScience-Visual-Skills/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GeoScience Visual Skills">
+<meta property="og:title" content="GSVI 可爱风科研绘图 Skills">
+<meta property="og:description" content="统计图、地图、地形与 3D 的科研绘图 Skills + Python 工具包：可爱是默认外观，QA 是硬约束。">
+<meta property="og:url" content="https://neiyako.github.io/GeoScience-Visual-Skills/">
+<meta property="og:image" content="https://neiyako.github.io/GeoScience-Visual-Skills/assets/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GSVI 可爱风科研绘图 Skills">
+<meta name="twitter:description" content="统计图、地图、地形与 3D 的科研绘图 Skills + Python 工具包，含可复现 QA。">
+<meta name="twitter:image" content="https://neiyako.github.io/GeoScience-Visual-Skills/assets/hero.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "GeoScience Visual Skills (GSVI)",
+  "alternateName": "GSVI",
+  "description": "Claude Code skills and Python toolkit for publication-grade scientific and geoscience figures: statistical charts, thematic maps, terrain relief and 2.5D/3D surfaces, with 12 presets, 38 semantic palettes and automated Scientific/Visual QA.",
+  "url": "https://neiyako.github.io/GeoScience-Visual-Skills/",
+  "codeRepository": "https://github.com/Neiyako/GeoScience-Visual-Skills",
+  "applicationCategory": "ScienceApplication",
+  "operatingSystem": "macOS, Linux, Windows",
+  "programmingLanguage": ["Python", "R", "JavaScript"],
+  "license": "https://opensource.org/licenses/MIT",
+  "author": { "@type": "Person", "name": "Neiyako" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "keywords": "scientific visualization, geoscience, cartography, matplotlib, terrain, 3D, color palettes, figure QA, Claude Code skills"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "GSVI 是什么？",
+      "acceptedAnswer": { "@type": "Answer", "text": "GeoScience Visual Skills（GSVI）是一套面向科研绘图的 Claude Code Skills 与 Python 工具包。它把研究问题转成结构化的 Figure Plan，再渲染成图，并分别输出科学 QA 与视觉 QA 报告。默认外观是可爱风（Comic Sans MS + 小赖字体）。" }
+    },
+    {
+      "@type": "Question",
+      "name": "它和 Matplotlib、ggplot2、Plotly 是什么关系？",
+      "acceptedAnswer": { "@type": "Answer", "text": "不是替代品，而是建立在这些引擎之上的风格与质控层。GSVI 登记了 40 个引擎，12 套预设可导出 Matplotlib rcParams、Plotly template、ggplot2 theme、CSS variables 与 JSON tokens。你可以只取设计系统，也可以跑完整流程。" }
+    },
+    {
+      "@type": "Question",
+      "name": "可爱风适合正式论文吗？",
+      "acceptedAnswer": { "@type": "Answer", "text": "适合教学、科普、组会与开源项目配图。期刊或学位论文可以切换到 journal-reference、chinese-academic 等正式预设，Figure Plan 与 QA 流程保持不变。" }
+    },
+    {
+      "@type": "Question",
+      "name": "支持中文和 CJK 字体吗？",
+      "acceptedAnswer": { "@type": "Answer", "text": "支持。默认 CJK 字体链为小赖字体、Source Han Sans SC、Noto Sans CJK SC、PingFang SC；Matplotlib 按字形回退，PDF 使用 Type 42 嵌入，gsvi font-check 可以检查缺字与回退。" }
+    },
+    {
+      "@type": "Question",
+      "name": "运行需要联网吗？",
+      "acceptedAnswer": { "@type": "Answer", "text": "不需要。单元测试、合成示例与真实数据示例都从仓库内缓存运行。GeoBoundary 集成默认禁网，联网必须显式开启。" }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<nav class="nav" aria-label="主导航">
+  <div class="nav-inner">
+    <a class="brand" href="./">GSVI<span>.</span></a>
+    <a class="link" href="#why">为什么</a>
+    <a class="link" href="#gallery">真实示例</a>
+    <a class="link" href="#skills">Skills</a>
+    <a class="link" href="#start">安装</a>
+    <a class="link" href="#faq">问答</a>
+    <a class="gh" href="https://github.com/Neiyako/GeoScience-Visual-Skills">GitHub</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="hero wrap">
+  <div class="hero-grid">
+    <div>
+      <span class="kicker">Claude Code Skills + Python 工具包</span>
+      <h1>把科研图做得可爱，又不失严谨</h1>
+      <p class="sub">用 Comic Sans 与小赖字体画统计图、地图、地形和 3D，每一步都可复现，每一张图都有 QA 报告。</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#start">5 分钟安装</a>
+        <a class="btn ghost" href="#gallery">看真实数据示例</a>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <img src="assets/hero.jpg" width="1200" height="760" alt="可爱风真实数据示例：华东 2024 年均气温地图与多面板气候图" loading="eager">
+      <figcaption>9 张真实数据图由仓库内脚本生成，附元数据与 QA 报告</figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="numbers">
+  <div class="wrap numbers-grid">
+    <div class="num"><div class="v">9</div><div class="k">Claude Code Skills</div></div>
+    <div class="num"><div class="v">12</div><div class="k">可执行设计预设</div></div>
+    <div class="num"><div class="v">38</div><div class="k">语义色板</div></div>
+    <div class="num"><div class="v">241</div><div class="k">pytest 用例</div></div>
+  </div>
+</div>
+
+<section id="why" class="wrap">
+  <div class="section-head">
+    <h2>可爱是外观，不是降低标准</h2>
+    <p class="lede">GSVI 不是一组设计建议，而是一条可执行流水线：Figure Plan、渲染、结构 QA、视觉 QA、科学 QA 各自留下证据。</p>
+  </div>
+  <div class="principles">
+    <div class="principle">
+      <h3>默认就是可爱风</h3>
+      <p>12 套预设全部优先使用 Comic Sans MS + 小赖字体；comic 预设再叠加奶油纸底色 #fffaf0、2 pt 描边、点状网格与 gsvi-pastel 色板，适合教学、科普与组会。</p>
+    </div>
+    <div class="principle">
+      <h3>严谨不妥协</h3>
+      <p>定量编码、色板可访问性、最小字号、导出尺寸、结构检查与 dHash + SSIM 回归照常执行。发散色围绕有意义的 0 或阈值，定性色不插值成渐变，jet 与 rainbow 一律禁用。</p>
+    </div>
+    <div class="principle">
+      <h3>正式场合可切换</h3>
+      <p>期刊或学位论文换用 journal-reference、chinese-academic、nature、science，同一份 Figure Plan 与 QA 流程不变，字体与色板随预设切换。</p>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="wrap">
+  <div class="section-head">
+    <h2>真实数据，不是示意</h2>
+    <p class="lede">下面 9 张图全部由 examples/real/ 的脚本从仓库内缓存生成，输出 PNG、PDF 与 SVG，并附带 .meta.json 与 .qa.json。结构 QA 9/9 PASS，视觉 QA 9/9 CONDITIONAL_PASS，科学 QA 未提供输入，记为 NOT_RUN。</p>
+  </div>
+  <div class="gallery">
+    <figure class="wide">
+      <img src="assets/gallery-01-temperature-map.jpg" alt="华东 2024 年均气温地图，Albers 等积投影与 8 城市柱状对比" loading="lazy">
+      <figcaption><b>华东 2024 年均气温</b>，Albers 等积投影地图 + 8 城市柱状对比</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/gallery-02-climate-panel.jpg" alt="城市气候季节结构 2×2 面板" loading="lazy">
+      <figcaption><b>城市气候季节</b>，地图、月均温、日序列与升温幅度</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/gallery-03-gistemp.jpg" alt="全球温度距平 1880 至 2026 时间序列" loading="lazy">
+      <figcaption><b>全球温度距平</b>，渐变时间序列 + 最近 20 年柱状</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/gallery-04-co2.jpg" alt="莫纳罗亚 CO2 记录 1958 至 2026" loading="lazy">
+      <figcaption><b>莫纳罗亚 CO₂</b>，月均值、去季节调整与年增长</figcaption>
+    </figure>
+    <figure class="wide">
+      <img src="assets/gallery-05-terrain-2p5d.jpg" alt="华东 2.5D 地形渲染，约 1 km DEM，垂直夸张 30 倍" loading="lazy">
+      <figcaption><b>华东地形 2.5D</b>，约 1 km DEM，垂直夸张 ×30</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/gallery-06-hillshade-slope.jpg" alt="山体阴影、坡度与坡向四面板" loading="lazy">
+      <figcaption><b>光照 / 坡度 / 坡向</b>，多方向阴影 + 分层设色</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/gallery-07-terrain-3d.jpg" alt="PyVista 3D 地表，垂直夸张 60 倍" loading="lazy">
+      <figcaption><b>PyVista 3D 地表</b>，约 1 km DEM，垂直夸张 ×60</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/gallery-08-gradient-east-china.jpg" alt="华东气候渐变编码统计图" loading="lazy">
+      <figcaption><b>气候渐变编码</b>，降水、温度与纬度 2×2</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/gallery-09-gradient-global.jpg" alt="全球气候渐变统计图" loading="lazy">
+      <figcaption><b>全球渐变统计</b>，时间序列与分布的渐变编码</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="skills" class="wrap">
+  <div class="section-head">
+    <h2>两条线路，九个 Skill</h2>
+    <p class="lede">统计图不假设经纬度，地图不负责箱线图。按问题路由，而不是按工具路由。</p>
+  </div>
+  <dl class="routes">
+    <div class="route"><dt>statistical-charts</dt><dd>跨学科图表语法：分布、比较、趋势、相关、PCA、Taylor、Hovmöller、不确定性、渐变编码</dd></div>
+    <div class="route"><dt>scientific-cartography</dt><dd>CRS、投影、图层顺序、行政区与栅格、比例尺、指北针、locator inset</dd></div>
+    <div class="route"><dt>terrain-relief</dt><dd>DEM、hillshade、坡度坡向、TRI/TPI、分层设色、地形剖面</dd></div>
+    <div class="route"><dt>multidimensional-visualization</dt><dd>2.5D、3D 曲面、等值面、体渲染、时间动画</dd></div>
+    <div class="route"><dt>scientific-layout</dt><dd>2×2 与 2×3 多面板、共享比例尺、面板标记</dd></div>
+    <div class="route"><dt>color-intelligence</dt><dd>语义色彩角色、感知均匀色板、灰度与色觉缺陷可读性</dd></div>
+    <div class="route"><dt>typography</dt><dd>字号层级、中英混排、PDF 字体嵌入</dd></div>
+    <div class="route"><dt>rendering-qa</dt><dd>结构与视觉检查，按证据给判定</dd></div>
+    <div class="route"><dt>visual-director</dt><dd>需求分类、2D/2.5D/3D/4D 选择、Figure Plan 与交接</dd></div>
+  </dl>
+  <p style="margin-top:22px"><a href="skills/statistical-charts.html">查看 statistical-charts 完整文档</a>，或在 <a href="https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/SKILL_INDEX.md">SKILL_INDEX.md</a> 看路由表。</p>
+</section>
+
+<section id="qa" class="wrap">
+  <div class="qa-grid">
+    <div>
+      <h2>未运行的检查，不写成通过</h2>
+      <p>科学 QA（42 项）检查数据维度、缺失、单位、CRS、栅格配准、样本量、置信区间、因果措辞与色标范围。视觉 QA（18 项）检查字号、图例遮挡、灰度与 deuteranopia 分离、对比度、墨量与期刊尺寸。</p>
+      <p>两条线路独立写报告，判定只有五种。任何一项没跑，就如实写 NOT_RUN。</p>
+    </div>
+    <div>
+      <div class="verdicts" aria-label="五态判定">
+        <span class="chip pass">PASS</span>
+        <span class="chip cond">CONDITIONAL_PASS</span>
+        <span class="chip fail">FAIL</span>
+        <span class="chip notrun">NOT_RUN</span>
+        <span class="chip notrun">INSUFFICIENT_EVIDENCE</span>
+      </div>
+      <p class="qa-note">结构 QA 只能证明没有发现结构性缺陷，不能证明科学结论正确。示例仍需在最终印刷尺寸下人工目检，并检查灰度与 deuteranopia 版本。</p>
+    </div>
+  </div>
+</section>
+
+<section id="start" class="wrap">
+  <div class="section-head">
+    <h2>5 分钟跑起来</h2>
+    <p class="lede">Python 3.10+，不联网，不装 R/GMT/QGIS 也能跑全部合成示例。</p>
+  </div>
+<pre><code>git clone https://github.com/Neiyako/GeoScience-Visual-Skills.git
+cd GeoScience-Visual-Skills
+python3 -m venv .venv
+.venv/bin/pip install -e ".[dev,statistical,geographic,three-d]"
+.venv/bin/python -m gsvi.cli env
+.venv/bin/python -m pytest -q      # 240 passed, 1 skipped
+.venv/bin/python -m gsvi.cli install-skills --target ~/.claude/skills</code></pre>
+  <p style="margin-top:18px">或者把下面这段整段粘给 Claude Code、Codex 等能执行命令的 agent，让它自己完成安装、测试与 Skills 接入：</p>
+<pre><code>把 https://github.com/Neiyako/GeoScience-Visual-Skills 部署到 ~/GeoScience-Visual-Skills，
+运行 pytest 与 tests/run_all.sh，并用 install-skills 安装 9 个 Skills。
+同名 skill 先问我；不装 R/GMT/QGIS，不改全局配置，不把 NOT_RUN 当 PASS。</code></pre>
+</section>
+
+<section id="faq" class="wrap">
+  <div class="section-head">
+    <h2>常见问题</h2>
+  </div>
+  <details open>
+    <summary>GSVI 是什么？</summary>
+    <p>GeoScience Visual Skills（GSVI）是一套面向科研绘图的 Claude Code Skills 与 Python 工具包。它把研究问题转成结构化的 Figure Plan，再渲染成图，并分别输出科学 QA 与视觉 QA 报告。默认外观是可爱风（Comic Sans MS + 小赖字体）。</p>
+  </details>
+  <details>
+    <summary>它和 Matplotlib、ggplot2、Plotly 是什么关系？</summary>
+    <p>不是替代品，而是建立在这些引擎之上的风格与质控层。GSVI 登记了 40 个引擎，12 套预设可导出 Matplotlib rcParams、Plotly template、ggplot2 theme、CSS variables 与 JSON tokens。你可以只取设计系统，也可以跑完整流程。</p>
+  </details>
+  <details>
+    <summary>可爱风适合正式论文吗？</summary>
+    <p>适合教学、科普、组会与开源项目配图。期刊或学位论文可以切换到 journal-reference、chinese-academic 等正式预设，Figure Plan 与 QA 流程保持不变。</p>
+  </details>
+  <details>
+    <summary>支持中文和 CJK 字体吗？</summary>
+    <p>支持。默认 CJK 字体链为小赖字体、Source Han Sans SC、Noto Sans CJK SC、PingFang SC；Matplotlib 按字形回退，PDF 使用 Type 42 嵌入，gsvi font-check 可以检查缺字与回退。</p>
+  </details>
+  <details>
+    <summary>运行需要联网吗？</summary>
+    <p>不需要。单元测试、合成示例与真实数据示例都从仓库内缓存运行。GeoBoundary 集成默认禁网，联网必须显式开启。</p>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <div class="display" style="font-size:1.1rem;color:var(--ink)">GSVI<span style="color:var(--accent)">.</span></div>
+      <p style="font-size:0.86rem;margin:4px 0 0">GeoScience Visual Skills，MIT 许可。</p>
+    </div>
+    <div style="display:flex;gap:22px;flex-wrap:wrap">
+      <a href="https://github.com/Neiyako/GeoScience-Visual-Skills">GitHub</a>
+      <a href="https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/README.md">中文 README</a>
+      <a href="https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/README.en.md">English README</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/LICENSE">License</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

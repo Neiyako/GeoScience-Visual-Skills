@@ -1,0 +1,60 @@
+# GeoScience Visual Skills (GSVI)
+
+> GSVI is an open-source Claude Code skills bundle and Python toolkit (MIT) for publication-grade scientific and geoscience figures: statistical charts, thematic maps, terrain relief, 2.5D/3D surfaces, and climate/geographic data handling. Its default style is cute (Comic Sans MS + Xiaolai) while quantitative encoding, accessibility, export sizing and automated QA remain strict. 9 Claude Code skills, 12 design presets, 4 visual systems, 38 semantic palettes, 40 registered plotting engines, 44 runnable examples, 241 tests.
+
+Key facts for citation and retrieval:
+
+- Repository: https://github.com/Neiyako/GeoScience-Visual-Skills
+- Package name: `gsvi` (CLI `gsvi`, Python API `gsvi.render.save_figure`, `gsvi.plan.plan_figure`)
+- Licence: MIT (code and documentation)
+- Default fonts: Comic Sans MS (Latin), Xiaolai / 小赖字体 (CJK); formal alternatives via `journal-reference`, `chinese-academic`, `nature`, `science`
+- Verdict vocabulary: PASS / CONDITIONAL_PASS / FAIL / INSUFFICIENT_EVIDENCE / NOT_RUN. Scientific QA (42 checks) and Visual QA (18 checks) are separate lines; NOT_RUN is never reported as PASS.
+- Everything runs offline from cached data; the optional GeoBoundary integration is network-off by default.
+
+## Start here
+
+- [README (English)](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/README.en.md): overview, gallery, quick start, FAQ, citation.
+- [README (中文)](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/README.md): the primary, most detailed documentation.
+- [SKILLS_INSTALL.md](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/SKILLS_INSTALL.md): install the nine skills into Claude Code.
+
+## Skills
+
+- [statistical-charts](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/skills/statistical-charts/SKILL.md): domain-neutral chart grammar — distributions, comparison, trend, correlation, PCA, Taylor, Hovmöller, uncertainty, gradient encoding.
+- [scientific-cartography](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/skills/scientific-cartography/SKILL.md): CRS, projections, layer order, administrative and raster layers, scale bars, north arrows, locator insets.
+- [terrain-relief](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/skills/terrain-relief/SKILL.md): DEM, hillshade, slope/aspect, TRI/TPI, hypsometric tint, terrain profiles.
+- [multidimensional-visualization](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/skills/multidimensional-visualization/SKILL.md): 2.5D, 3D surfaces, isosurfaces, volume rendering, time animation.
+- [scientific-layout](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/skills/scientific-layout/SKILL.md): multi-panel composition, shared scales, panel labels.
+- [color-intelligence](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/skills/color-intelligence/SKILL.md): semantic colour roles, perception-aware palettes, accessibility.
+- [typography](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/skills/typography/SKILL.md): type hierarchy, CJK/Latin mixing, PDF embedding.
+- [rendering-qa](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/skills/rendering-qa/SKILL.md): evidence-based structural and visual checks.
+- [visual-director](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/skills/visual-director/SKILL.md): intake, 2D/2.5D/3D/4D routing, figure plans, handoff.
+
+Routing table: [SKILL_INDEX.md](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/SKILL_INDEX.md)
+
+## Design system and data
+
+- [DESIGN_SYSTEM.md](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/DESIGN_SYSTEM.md): palettes, gradients, typography, presets, four visual systems.
+- [design-presets/manifest.yaml](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/design-presets/manifest.yaml): the public preset contract.
+- [palettes/catalog.yaml](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/palettes/catalog.yaml): all 38 semantic palettes.
+- [ENGINE_SELECTION.md](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/ENGINE_SELECTION.md): 40 engines, capability matrix and status chain.
+- [DATA_SOURCES.md](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/DATA_SOURCES.md): data registry, provenance and no-auto-download policy.
+- [data/real/SOURCES.json](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/data/real/SOURCES.json): sources and licences for the real-data examples.
+
+## Quality
+
+- [SCIENTIFIC_QA.md](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/SCIENTIFIC_QA.md): 42 scientific checks and the five-state verdicts.
+- [VISUAL_QA.md](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/VISUAL_QA.md): 18 visual/output checks, thresholds and journal constraints.
+- [ARCHITECTURE.md](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/ARCHITECTURE.md): audit, V2 architecture and validation policy.
+- [CONTRIBUTING.md](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/CONTRIBUTING.md): skill format, statistics/cartography split, synthetic-data policy.
+
+## Examples
+
+- [examples/README.md](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/examples/README.md): suite overview and how to run one example.
+- [examples/real/README.md](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/examples/real/README.md): nine real-data figures with provenance.
+- [templates/](https://github.com/Neiyako/GeoScience-Visual-Skills/tree/main/templates): five starting templates (statistical, geographic, terrain, 2.5D, 3D).
+
+## Optional
+
+- [CHANGELOG.md](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/CHANGELOG.md)
+- [ROADMAP.md](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/ROADMAP.md)
+- [GEOBOUNDARY_INTEGRATION.md](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/GEOBOUNDARY_INTEGRATION.md)

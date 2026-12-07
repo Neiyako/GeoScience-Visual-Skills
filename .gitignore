@@ -7,6 +7,8 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+site/
+.claude/
 data/dem/*.hgt
 data/dem/*.gz
 data/cache/

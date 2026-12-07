@@ -1,13 +1,17 @@
 # 可爱风科研绘图 Skills（GSVI）
 
-> 一套主打「可爱风」的科研绘图 Skills 体系：用 Comic Sans MS + 小赖字体、奶油纸底色、柔和色板与圆润线条，把统计图、地图、地形和 3D 图做得既专业又可爱。流程不是只给设计建议，而是可执行、可复现、可 QA。
+[English](README.en.md) · **简体中文**
+
+> **GeoScience Visual Skills (GSVI)** 是一套「可爱风」科研绘图 Skills + Python 工具包：用 Comic Sans MS + 小赖字体、奶油纸底色、柔和色板与圆润线条，把统计图、地图、地形和 3D 图做得既专业又可爱。流程不是只给设计建议，而是可执行、可复现、可 QA。
+
+**GSVI (GeoScience Visual Skills)** is a Claude Code skills bundle and Python toolkit for publication-grade scientific and geoscience figures — statistical charts, thematic maps, terrain relief and 2.5D/3D surfaces — with a cute default style (Comic Sans MS + Xiaolai), 12 design presets, 38 semantic colour palettes, and automated Scientific QA / Visual QA. Every figure is generated from runnable scripts, so results are reproducible and machine-checked rather than suggested.
 
 [![CI](https://github.com/Neiyako/GeoScience-Visual-Skills/actions/workflows/ci.yml/badge.svg)](https://github.com/Neiyako/GeoScience-Visual-Skills/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Neiyako/GeoScience-Visual-Skills)](https://github.com/Neiyako/GeoScience-Visual-Skills/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 
-![可爱风真实数据示例](docs/images/hero.jpg)
+![可爱风真实数据示例：华东气温地图，cute-style real-data example gallery](docs/images/hero.jpg)
 
 **9 个 Claude Code Skills · 12 套设计预设 · 4 套视觉系统 · 38 个语义色板 · 40 个引擎注册 · 44 个可执行示例 · 5 个模板 · 241 项测试**
 
@@ -26,11 +30,11 @@
 
 | | | |
 |---|---|---|
-| ![华东气温地图](docs/images/gallery-01-temperature-map.jpg) | ![气候季节结构](docs/images/gallery-02-climate-panel.jpg) | ![GISTEMP](docs/images/gallery-03-gistemp.jpg) |
+| ![华东 2024 年均气温地图，East China 2024 annual mean temperature map](docs/images/gallery-01-temperature-map.jpg) | ![城市气候季节结构图，urban climate seasonal structure panel](docs/images/gallery-02-climate-panel.jpg) | ![全球温度距平 1880–2026，global temperature anomaly time series](docs/images/gallery-03-gistemp.jpg) |
 | **华东 2024 年均气温**<br>Albers 等积投影地图 + 8 城市柱状对比 | **城市气候季节结构**<br>地图、月均温、日序列与升温幅度 2×2 | **全球温度距平 1880–2026**<br>渐变时间序列 + 最近 20 年柱状 |
-| ![Mauna Loa CO2](docs/images/gallery-04-co2.jpg) | ![2.5D 地形](docs/images/gallery-05-terrain-2p5d.jpg) | ![光照坡度坡向](docs/images/gallery-06-hillshade-slope.jpg) |
+| ![莫纳罗亚 CO2 曲线，Mauna Loa CO2 record](docs/images/gallery-04-co2.jpg) | ![华东地形 2.5D 渲染，East China 2.5D terrain relief](docs/images/gallery-05-terrain-2p5d.jpg) | ![山体阴影 坡度 坡向四面板，hillshade slope aspect panels](docs/images/gallery-06-hillshade-slope.jpg) |
 | **莫纳罗亚 CO₂ 1958–2026**<br>月均值、去季节调整与年增长 | **华东地形 2.5D**<br>约 1 km DEM，垂直夸张 ×30 | **光照 / 坡度 / 坡向**<br>多方向山体阴影 + 分层设色四面板 |
-| ![3D 地形](docs/images/gallery-07-terrain-3d.jpg) | ![华东渐变统计](docs/images/gallery-08-gradient-east-china.jpg) | ![全球渐变统计](docs/images/gallery-09-gradient-global.jpg) |
+| ![PyVista 3D 地表模型，PyVista 3D terrain surface](docs/images/gallery-07-terrain-3d.jpg) | ![华东气候渐变统计图，gradient-encoded climate statistics](docs/images/gallery-08-gradient-east-china.jpg) | ![全球气候渐变统计图，global gradient climate chart](docs/images/gallery-09-gradient-global.jpg) |
 | **PyVista 3D 地表**<br>约 1 km DEM，垂直夸张 ×60 | **气候渐变编码**<br>降水、温度与纬度关系的 2×2 面板 | **全球气候渐变统计**<br>时间序列与分布的渐变编码 |
 
 数据来源：Natural Earth（公有领域）、ERA5 / Open-Meteo（CC BY 4.0）、NASA GISTEMP v4、NOAA GML、Terrarium / Mapzen DEM（AWS Open Data）。省界为示意性数据，非中国官方标准地图，不得作为行政边界依据。来源、许可与提取方式见 [data/real/SOURCES.json](data/real/SOURCES.json) 和 [examples/real/README.md](examples/real/README.md)。
@@ -138,7 +142,7 @@ requirements/             core / statistical / geographic / 3d / dev
 
 ## 设计系统
 
-![色板预览](docs/images/palettes.jpg)
+![38 个语义色板预览，38 semantic colour palettes preview](docs/images/palettes.jpg)
 
 - **字体**：默认走可爱风，preset 优先使用 **Comic Sans MS + Xiaolai（小赖字体）**；Arial / Times / Source Han / Songti 作为缺字回退。Matplotlib 使用具体字体列表实现逐字形回退，PDF 使用 Type 42 嵌入。`comic` 进一步提供奶油纸底色、粗描边、点状网格与 `gsvi-pastel` 色板；若期刊明确禁止非正式字体，可切换到 `journal-reference` 等正式主题。
 - **渐变**：`gsvi.gradients` 实现 bar、barh、hist、line、fill_between、polygon、violin、scatter 的渐变编码。渐变必须编码数据或标记自身数值；纯装饰渐变只用于背景与标题。
@@ -228,6 +232,46 @@ Python API 的入口是 `gsvi.render.save_figure`：一次调用完成 PNG/PDF �
 ```
 
 `--copy` 生成冻结副本，`--force` 覆盖同名 skill。细节见 [SKILLS_INSTALL.md](SKILLS_INSTALL.md)。
+
+## 常见问题（FAQ）
+
+**GSVI 是什么？**
+GeoScience Visual Skills（GSVI）是一套面向科研绘图的 Claude Code Skills 与 Python 工具包（`gsvi` CLI + `gsvi.render` API）。它把「研究问题 → Figure Plan → 渲染 → 结构 / 视觉 / 科学 QA」串成可执行流程，默认输出可爱风（Comic Sans MS + 小赖字体）。
+
+**它和 Matplotlib、R ggplot2、Plotly 是什么关系？**
+不是替代品，而是建立在这些引擎之上的**风格与质控层**。仓库登记了 40 个引擎（18 Python、8 R、8 JavaScript、6 CLI），12 套 preset 可导出 Matplotlib rcParams、Plotly template、ggplot2 theme、CSS variables 与 JSON tokens。可以只取设计系统，也可以跑完整流程。
+
+**可爱风适合正式论文吗？**
+适合教学、科普、组会与开源项目配图。期刊或学位论文可切换到 `journal-reference`、`chinese-academic` 等正式 preset，Figure Plan 与 QA 流程保持不变。
+
+**支持中文和 CJK 字体吗？**
+支持。默认 CJK 字体链为小赖字体 → Source Han Sans SC → Noto Sans CJK SC → PingFang SC；Matplotlib 按字形回退，PDF 使用 Type 42 嵌入，`gsvi font-check` 可检查缺字与回退。
+
+**运行需要联网吗？**
+不需要。单元测试、合成示例与真实数据示例都从仓库内缓存运行。GeoBoundary 集成默认禁网，联网必须显式开启。
+
+**数据从哪来，可以商用吗？**
+28 个合成示例使用确定性合成数据，不能用于真实科学推断；`examples/real/` 的 9 幅图使用 Natural Earth、ERA5 / Open-Meteo、NASA GISTEMP v4、NOAA GML 与 Terrarium DEM，来源与许可见 [data/real/SOURCES.json](data/real/SOURCES.json)。代码与文档以 MIT 发布。
+
+**为什么不只生成图，还要做 QA？**
+Scientific QA（42 项）与 Visual QA（18 项）是两条独立线路，分别检查数据 / 统计 / 空间假设与可读性 / 输出约束。未运行的检查记为 `NOT_RUN`，不冒充 `PASS`。
+
+**AI 助手如何直接使用这个仓库？**
+README 的「Agent 一键部署」段落可整段粘贴给 Claude Code、Codex 等能执行命令的 agent；机器可读索引见 [llms.txt](llms.txt)。
+
+## 引用
+
+如果 GSVI 对你的论文、课程或项目有帮助，可按 [CITATION.cff](CITATION.cff) 引用：
+
+```bibtex
+@software{gsvi2026,
+  title  = {GeoScience Visual Skills (GSVI)},
+  author = {Neiyako},
+  year   = {2026},
+  url    = {https://github.com/Neiyako/GeoScience-Visual-Skills},
+  note   = {Claude Code skills for publication-grade scientific and geoscience figures}
+}
+```
 
 ## License
 

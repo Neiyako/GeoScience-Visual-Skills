@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Discovery and citation assets: bilingual repository description and topics,
+  full `README.en.md`, `llms.txt` for AI agents, `AGENTS.md` for coding agents,
+  `CITATION.cff`, and a FAQ section in both READMEs.
+- Static documentation site under `website/`, built by `scripts/build_site.py`
+  into `site/` and deployed by `.github/workflows/pages.yml`: landing page,
+  nine skill pages generated from `skills/*/SKILL.md`, `sitemap.xml`,
+  `robots.txt`, Open Graph tags and JSON-LD (SoftwareApplication, FAQPage,
+  TechArticle).
 - Five original warm palette ramps now registered in `palettes/catalog.yaml`:
   `gsvi-sunrise` (yellow-coral-crimson), `gsvi-amber` (ivory-gold-umber),
   `gsvi-terracotta` (cream-clay-umber), `gsvi-ember` (gold-vermilion) and

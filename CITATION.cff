@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If GSVI helps your research, teaching or open-source project, please cite it as below."
+title: "GeoScience Visual Skills (GSVI)"
+abstract: >-
+  An open-source Claude Code skills bundle and Python toolkit for
+  publication-grade scientific and geoscience figures. It covers statistical
+  charts, thematic maps, terrain relief and 2.5D/3D surfaces, ships 12 design
+  presets, 4 visual systems and 38 semantic colour palettes, and runs separate
+  Scientific QA and Visual QA checks with five-state verdicts.
+authors:
+  - name: "Neiyako"
+type: software
+license: MIT
+repository-code: "https://github.com/Neiyako/GeoScience-Visual-Skills"
+url: "https://github.com/Neiyako/GeoScience-Visual-Skills"
+version: 0.2.0
+date-released: 2026-12-07
+keywords:
+  - scientific visualization
+  - geoscience
+  - data visualization
+  - cartography
+  - matplotlib
+  - pyvista
+  - claude code skills
+  - figures
+  - reproducible research
