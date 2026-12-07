@@ -1,6 +1,6 @@
 # 可爱风科研绘图 Skills（GSVI）
 
-[English](README.en.md) · **简体中文**
+[English](README.en.md) · **简体中文** · [在线文档站](https://neiyako.github.io/GeoScience-Visual-Skills/)
 
 > **GeoScience Visual Skills (GSVI)** 是一套「可爱风」科研绘图 Skills + Python 工具包：用 Comic Sans MS + 小赖字体、奶油纸底色、柔和色板与圆润线条，把统计图、地图、地形和 3D 图做得既专业又可爱。流程不是只给设计建议，而是可执行、可复现、可 QA。
 

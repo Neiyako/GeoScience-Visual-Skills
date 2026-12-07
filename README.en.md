@@ -1,6 +1,6 @@
 # GeoScience Visual Skills (GSVI)
 
-**English** · [简体中文](README.md)
+**English** · [简体中文](README.md) · [Documentation site](https://neiyako.github.io/GeoScience-Visual-Skills/)
 
 [![CI](https://github.com/Neiyako/GeoScience-Visual-Skills/actions/workflows/ci.yml/badge.svg)](https://github.com/Neiyako/GeoScience-Visual-Skills/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Neiyako/GeoScience-Visual-Skills)](https://github.com/Neiyako/GeoScience-Visual-Skills/releases)

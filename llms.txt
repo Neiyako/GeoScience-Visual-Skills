@@ -13,6 +13,7 @@ Key facts for citation and retrieval:
 
 ## Start here
 
+- [Documentation site](https://neiyako.github.io/GeoScience-Visual-Skills/): landing page, nine skill pages, FAQ, install.
 - [README (English)](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/README.en.md): overview, gallery, quick start, FAQ, citation.
 - [README (中文)](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/README.md): the primary, most detailed documentation.
 - [SKILLS_INSTALL.md](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/SKILLS_INSTALL.md): install the nine skills into Claude Code.
