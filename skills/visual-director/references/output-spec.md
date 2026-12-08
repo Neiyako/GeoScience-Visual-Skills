@@ -180,9 +180,10 @@ and colorbar labels 8–9 pt; ticks and legends 7–8 pt. Journal presets are vi
 references, not official submission rules; verify the current author guidelines.
 Vector formats carry text; do not convert labels to outlines. Font-theme letters
 select fallback/venue profiles, not preferred faces: every preset requests Comic
-Sans MS + Xiaolai (小赖字体) first (user preference, 2026-12-05), and B is the
-informal profile rather than a face reserved for teaching work. A venue that
-explicitly forbids informal faces is the only reason to switch back.
+Sans MS + Xiaolai (小赖字体) first (user decision, 2026-12-08), and B is the
+informal profile rather than a face reserved for teaching work. A venue that explicitly forbids informal faces requires an explicit user
+request for another primary face, recorded as a STANDARD exception or CUSTOM
+tokens; a preset switch alone does not change the fixed faces.
 
 ## 4. File naming and sidecars
 

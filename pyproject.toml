@@ -47,7 +47,7 @@ Changelog = "https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/CHANG
 
 [tool.setuptools]
 package-dir = {"" = "tools"}
-packages = ["gsvi", "gsvi.qa"]
+packages = ["gsvi", "gsvi.qa", "gsvi.design"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -35,6 +35,7 @@
   "qa": "examples/multidimensional/output/05_animation.qa.json",
   "scientific_qa": null,
   "visual_qa": "examples/multidimensional/output/05_animation.visual-qa.json",
+  "design_qa": null,
   "meta": {
     "title": "Propagating wave field (4D animation)",
     "subject": "Time-varying synthetic wave: 48 frames at 8 fps, fixed diverging scale, centred on zero",
@@ -90,5 +91,5 @@
       "xarray": "2026.12.0"
     }
   },
-  "generated_at": "2026-12-05T11:07:11+00:00"
+  "generated_at": "2026-12-08T06:35:08+00:00"
 }

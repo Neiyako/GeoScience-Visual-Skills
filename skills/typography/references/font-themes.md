@@ -79,11 +79,12 @@ Font stacks by preset group:
 | `chinese-academic` | Comic Sans MS → Comic Sans → Times New Roman → STIX Two Text → DejaVu Serif | Xiaolai → Source Han Serif SC → Noto Serif CJK SC → Songti SC → STSong → STHeiti | STIX |
 | `editorial` | Comic Sans MS → Comic Sans → Helvetica Neue → Helvetica → Arial → DejaVu Sans | Xiaolai → Source Han Sans SC → Noto Sans CJK SC → PingFang SC → STHeiti → Songti SC | STIX |
 
-Every row starts with **Comic Sans MS** and **Xiaolai**: those are the preferred
-faces, and the later entries are glyph/platform fallbacks, not alternatives. A
-venue that explicitly forbids informal faces is the only reason to restore the
-pre-2026-12-05 stacks; do that by changing the preset, and record the deviation
-in the `.meta.json` sidecar.
+Every row starts with **Comic Sans MS** and **Xiaolai**: those are the fixed
+primary faces, and the later entries are glyph/platform fallbacks, not
+alternatives. A venue that explicitly forbids informal faces requires an
+explicit user request for another primary face, recorded as a STANDARD
+`DesignException` or CUSTOM tokens; changing the preset alone does not change
+the fixed primary faces.
 
 ## 4. Selection examples
 

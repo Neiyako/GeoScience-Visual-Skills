@@ -35,6 +35,7 @@
   "qa": "examples/south-china/output/04_south_china_hillshade_slope.qa.json",
   "scientific_qa": null,
   "visual_qa": "examples/south-china/output/04_south_china_hillshade_slope.visual-qa.json",
+  "design_qa": null,
   "meta": {
     "title": "华南地形：光照、坡度与坡向（真实 DEM）",
     "subject": "Hillshade, slope, aspect and warm hypsometric relief of the real South China DEM",
@@ -110,5 +111,5 @@
       "xarray": "2026.12.0"
     }
   },
-  "generated_at": "2026-12-06T07:11:05+00:00"
+  "generated_at": "2026-12-08T06:35:50+00:00"
 }

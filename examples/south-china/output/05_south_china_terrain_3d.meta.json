@@ -16,6 +16,7 @@
   "qa": "examples/south-china/output/05_south_china_terrain_3d.qa.json",
   "scientific_qa": null,
   "visual_qa": "examples/south-china/output/05_south_china_terrain_3d.visual-qa.json",
+  "design_qa": null,
   "meta": {
     "title": "South China terrain - 3D surface (VE x60)",
     "subject": "South China terrain from a real Terrarium DEM, 3D surface in local km, VE x60, warm palette",
@@ -92,5 +93,5 @@
       "xarray": "2026.12.0"
     }
   },
-  "generated_at": "2026-12-06T07:11:08+00:00"
+  "generated_at": "2026-12-08T06:35:54+00:00"
 }

@@ -35,6 +35,7 @@
   "qa": "examples/south-china/output/07_south_china_terrain_profile.qa.json",
   "scientific_qa": null,
   "visual_qa": "examples/south-china/output/07_south_china_terrain_profile.visual-qa.json",
+  "design_qa": null,
   "meta": {
     "title": "华南地形剖面（真实 DEM）",
     "subject": "South China west-east and south-north terrain profiles from a real Terrarium DEM",
@@ -109,5 +110,5 @@
       "xarray": "2026.12.0"
     }
   },
-  "generated_at": "2026-12-06T07:11:13+00:00"
+  "generated_at": "2026-12-08T06:36:14+00:00"
 }

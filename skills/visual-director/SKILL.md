@@ -10,6 +10,17 @@ belongs to, keeps one visual system across panels, and hands a machine-readable
 plan to the rendering skill. All worked examples use deterministic synthetic data
 from `gsvi.data`; there is no network access and no real-data download.
 
+**Design enforcement is part of routing.** The handoff names one shipped preset
+and one of the three enforcement levels: `strict` (default; no exceptions),
+`standard` (written `DesignException` with approver), or `custom` (user-supplied
+tokens that still pass internal consistency). The renderer must use
+`DesignSession`, not a bare `save_figure` call. The seven mandatory steps are:
+read `DESIGN_CONSTITUTION.md` → load `DesignTokens` → initialize the adapter →
+generate with the approved system → run the design auditor → correct and
+re-render → deliver only the verified artifact set. Replacing the fixed faces,
+inventing a palette, ignoring a required gradient or skipping the auditor is a
+handoff defect, not a style choice.
+
 ## When to use
 
 Use when:
@@ -39,12 +50,12 @@ Synthetic data is the default for every plan; never download real data for a dem
 | 3 | Classify the figure | Apply the classification table; keep 1–3 labels. | `classification` filled |
 | 4 | Choose expression | Apply the 2D/2.5D/3D/4D table; write the justification sentence. | `expression` filled |
 | 5 | Choose the engine | Apply the engine shortlist; probe the live environment with `.venv/bin/python -m gsvi engines --json`. | `engine.primary` present in the registry |
-| 6 | Choose colour roles | Map each encoded variable to one palette id from `palettes/catalog.yaml`; analyse the id. | `registry.variables` complete |
-| 7 | Choose typography and size | One font theme A–E, venue width, sizes at final print size with a 6 pt floor. | `registry.font_theme`, `output` |
+| 6 | Choose colour roles | Start from the preset's token roles (`palette.categorical/sequential/...`); a substitution is a documented STANDARD exception or CUSTOM tokens, not an agent preference. | `registry.variables` complete |
+| 7 | Choose typography and size | Fixed primary faces: Comic Sans MS + Xiaolai. One preset, venue width, token sizes at final print size with a 6 pt floor. | `registry.font_theme`, `output` |
 | 8 | Design hierarchy | Layer order, panel order, labels, annotations, shared limits. | `registry.scale_convention` |
 | 9 | Fix output | Preset id, dpi, formats, file stem, sidecars. | `output` complete |
-| 10 | Render | Use `gsvi.render.save_figure` with provenance in `meta`. | files plus `.meta.json` and `.qa.json` |
-| 11 | Run QA | Open the PNG/PDF at final size; run `.venv/bin/python -m gsvi qa figure.png --json-out out/qa.json`; read failing check ids. | verdict and evidence recorded |
+| 10 | Render | Use `with DesignSession(preset, level="strict") as session:` and `session.save(...)` with provenance in `meta`. The session loads tokens, applies the adapter, audits live and artifact output, and refuses a failed STRICT delivery. | files plus `.meta.json`, `.qa.json`, `.design-qa.json` |
+| 11 | Run QA | Open the PNG/PDF at final size; run `gsvi qa` and `gsvi design audit`; read failing check ids. | scientific, visual and design verdicts recorded |
 | 12 | Iterate | At most three iterations; stop and report residual defects. | `qa.iterations` ≤ 3, `residual` written |
 
 ### Handoff contract
@@ -223,7 +234,9 @@ theme now requests Comic Sans MS + Xiaolai (小赖字体) first; the letter sele
 the fallback/venue profile (A/D serif, C/E sans, B DejaVu). Default C for
 multi-panel journal figures, A for cartography, D for Chinese academic output;
 B is the informal profile, no longer reserved for teaching. A venue that
-explicitly forbids informal faces is the only reason to switch back. Scale is
+forbids informal faces requires an explicit user request for another primary
+face, recorded as a STANDARD exception or CUSTOM tokens; selecting a preset
+alone does not change the fixed primary face. Scale is
 linear by default; log only across two or more orders of magnitude with the base
 stated; bars include zero; comparable panels share limits.
 Units use a thin space except `°` and `%`; coordinates use `100°E–110°E`, `35°N`.
@@ -283,6 +296,8 @@ inside a figure requires `engine.switch_reason` in the handoff.
 .venv/bin/python -m gsvi preset --name nature --format rc
 .venv/bin/python -m gsvi palette-analyze --id vik --json
 .venv/bin/python -m gsvi font-check --preset chinese-academic --preview out/fonts.png
+.venv/bin/python -m gsvi design verify-presets
+.venv/bin/python -m gsvi design audit out/fig.png out/fig.pdf out/fig.svg --preset nature
 .venv/bin/python -m gsvi qa examples/statistical/output/01_gradient_bar.png --json-out out/01_gradient_bar.qa.json
 ```
 

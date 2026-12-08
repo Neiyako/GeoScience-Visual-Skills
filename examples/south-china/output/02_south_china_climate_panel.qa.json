@@ -7,7 +7,7 @@
     "not_run": 0
   },
   "context": {
-    "script": "examples/south-china/examples/south-china/02_south_china_climate_panel.py",
+    "script": "examples/south-china/02_south_china_climate_panel.py",
     "figure": "examples/south-china/output/02_south_china_climate_panel",
     "title": "华南城市气候：2025 年季节结构",
     "preset": "nature",
@@ -718,5 +718,5 @@
       "required": true
     }
   ],
-  "generated_at": "2026-12-06T07:09:03+00:00"
+  "generated_at": "2026-12-08T06:35:31+00:00"
 }

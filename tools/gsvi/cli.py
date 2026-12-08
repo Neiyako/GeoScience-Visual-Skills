@@ -440,6 +440,125 @@ def cmd_verify_engine(args) -> int:
     return 0 if result.get("verified") else 1
 
 
+def cmd_design(args) -> int:
+    """Design Constitution, tokens, adapters and compliance audits."""
+    from .design import (
+        ADAPTERS,
+        DesignPolicy,
+        audit_artifacts,
+        audit_batch,
+        design_report,
+        enforce_design,
+        get_adapter,
+        load_constitution,
+        load_tokens,
+        verify_all_presets,
+    )
+    from .qa.report import to_markdown, write_report
+
+    command = args.design_command
+    if command == "constitution":
+        data = load_constitution().as_dict()
+        if args.json:
+            print(json.dumps(data, indent=2, ensure_ascii=False))
+        else:
+            print(f"Design Constitution v{data['version']} ({data['status']})")
+            print(f"  path: {data['path']}")
+            print(f"  default enforcement: {data['default_enforcement']}")
+            print(f"  fixed fonts: {data['fixed_fonts']['latin']} + {data['fixed_fonts']['cjk']}")
+            print(f"  prohibited palettes: {', '.join(data['prohibited_palettes'])}")
+        return 0
+
+    if command == "verify-presets":
+        report = verify_all_presets()
+        if args.json:
+            print(json.dumps(report, indent=2, ensure_ascii=False))
+        else:
+            print(f"Constitution: {report['verdict']}")
+            for row in report["presets"]:
+                print(f"  {row['preset']:18} {row['status']}")
+                for issue in row["issues"]:
+                    print(f"    {issue['severity']}: {issue['code']}: {issue['message']}")
+        return 0 if report["verdict"] == "PASS" else 1
+
+    if command == "tokens":
+        tokens = load_tokens(args.preset, level=args.level)
+        data = tokens.as_dict()
+        if args.out:
+            out = Path(args.out)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n",
+                           encoding="utf-8")
+            print(str(out))
+        else:
+            print(json.dumps(data, indent=2, ensure_ascii=False))
+        return 0
+
+    if command == "adapters":
+        names = sorted(set(ADAPTERS))
+        if args.json:
+            print(json.dumps(names, indent=2))
+        else:
+            print("\n".join(names))
+        return 0
+
+    if command == "theme":
+        tokens = load_tokens(args.preset, level=args.level)
+        adapter = get_adapter(args.adapter, tokens)
+        if args.adapter in ("matplotlib", "seaborn"):
+            data = adapter.rc()
+        elif args.adapter == "plotly":
+            data = adapter.template()
+        elif args.adapter == "altair":
+            data = adapter.config()
+        elif args.adapter == "svg":
+            data = adapter.css()
+        elif args.adapter in ("threejs", "three.js"):
+            data = adapter.javascript()
+        else:
+            data = adapter.theme()
+        text = data if isinstance(data, str) else json.dumps(
+            data, indent=2, ensure_ascii=False, default=str)
+        if args.out:
+            out = Path(args.out)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(text if text.endswith("\n") else text + "\n",
+                           encoding="utf-8")
+            print(str(out))
+        else:
+            print(text)
+        return 0
+
+    if command in ("audit", "batch"):
+        policy = DesignPolicy(level=args.level)
+        tokens = load_tokens(args.preset, level=args.level)
+        if command == "batch":
+            checks = audit_batch(args.paths, policy=policy)
+            context = {"batch": list(args.paths), "preset": tokens.id,
+                       "level": policy.level.value}
+        else:
+            checks = audit_artifacts(args.paths, tokens, policy=policy,
+                                     live_font_audited=False)
+            context = {"artifacts": list(args.paths), "preset": tokens.id,
+                       "level": policy.level.value}
+        report = design_report(checks, context)
+        result = enforce_design(checks, policy)
+        report["enforcement"] = result.as_dict()
+        if args.json_out:
+            print(str(write_report(report, args.json_out)))
+        if args.markdown_out:
+            Path(args.markdown_out).write_text(
+                to_markdown(report, "Design Compliance"), encoding="utf-8")
+            print(str(args.markdown_out))
+        if args.json:
+            print(json.dumps(report, indent=2, ensure_ascii=False))
+        elif not args.json_out and not args.markdown_out:
+            print(to_markdown(report, "Design Compliance"))
+        return 0 if result.accepted else 1
+
+    raise SystemExit(f"unknown design command: {command}")
+
+
 # --------------------------------------------------------------------------- parser
 
 
@@ -567,6 +686,52 @@ def build_parser() -> argparse.ArgumentParser:
                    help="show the status chain without rendering")
     p.add_argument("--deep", action="store_true")
     p.set_defaults(func=cmd_verify_engine)
+
+    p = sub.add_parser(
+        "design",
+        help="Design Constitution, tokens, rendering adapters and compliance audit")
+    dsub = p.add_subparsers(dest="design_command", required=True)
+
+    q = dsub.add_parser("constitution", help="show the mandatory Design Constitution")
+    q.add_argument("--json", action="store_true")
+    q.set_defaults(func=cmd_design)
+
+    q = dsub.add_parser("verify-presets", help="validate every shipped preset")
+    q.add_argument("--json", action="store_true")
+    q.set_defaults(func=cmd_design)
+
+    q = dsub.add_parser("tokens", help="print the resolved DesignTokens")
+    q.add_argument("--preset", default="nature")
+    q.add_argument("--level", choices=["strict", "standard", "custom"], default="strict")
+    q.add_argument("--out")
+    q.set_defaults(func=cmd_design)
+
+    q = dsub.add_parser("adapters", help="list rendering adapters")
+    q.add_argument("--json", action="store_true")
+    q.set_defaults(func=cmd_design)
+
+    q = dsub.add_parser("theme", help="export an adapter theme")
+    q.add_argument("--preset", default="nature")
+    q.add_argument("--level", choices=["strict", "standard", "custom"], default="strict")
+    q.add_argument("--adapter", required=True,
+                   choices=["matplotlib", "seaborn", "plotly", "altair", "svg",
+                            "threejs", "three.js"])
+    q.add_argument("--out")
+    q.set_defaults(func=cmd_design)
+
+    for name, help_text in (
+        ("audit", "audit rendered artifacts for design compliance"),
+        ("batch", "audit cross-figure design consistency from sidecars"),
+    ):
+        q = dsub.add_parser(name, help=help_text)
+        q.add_argument("paths", nargs="+")
+        q.add_argument("--preset", default="nature")
+        q.add_argument("--level", choices=["strict", "standard", "custom"],
+                       default="strict")
+        q.add_argument("--json", action="store_true")
+        q.add_argument("--json-out")
+        q.add_argument("--markdown-out")
+        q.set_defaults(func=cmd_design)
     return parser
 
 

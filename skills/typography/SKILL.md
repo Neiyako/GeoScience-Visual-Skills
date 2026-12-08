@@ -16,6 +16,15 @@ The executable source of truth is `design-presets/*.yaml`. This skill explains
 how to choose a preset, how to verify it on the machine that renders the figure,
 and what to check before a figure is declared ready.
 
+**Fixed faces are mandatory.** `DESIGN_CONSTITUTION.md` fixes the primary Latin
+face to **Comic Sans MS** and the primary CJK face to **Xiaolai (小赖字体)** for
+every preset. An agent may not replace them with Arial, Times, DejaVu or a
+system default; another face requires an explicit user request, recorded as a
+`DesignException` at STANDARD or a custom token set at CUSTOM. At STRICT a
+missing fixed face is a hard error before drawing, never a silent fallback.
+The auditor checks the actual resolved font file (`font_manager.findfont`),
+not only the declared family string.
+
 ## When to use
 
 Use this skill when you need to:
@@ -41,8 +50,9 @@ or multi-panel composition (`scientific-layout`).
    and required formats. Width drives every size decision.
 2. **Choose a theme and preset** from the decision table below. One theme per
    figure.
-3. **Resolve fonts before drawing.** Run the font check, open the preview and
-   record which faces resolved:
+3. **Resolve fonts before drawing.** Open a `DesignSession`; `load_tokens`
+   hard-errors when a fixed face is unavailable. For a manual diagnostic, run
+   the font check, open the preview and record which faces resolved:
 
    ```bash
    .venv/bin/python -m gsvi font-check --preset chinese-academic --preview out/fonts.png
@@ -52,13 +62,17 @@ or multi-panel composition (`scientific-layout`).
    hierarchy below. Never design at a larger size and shrink later.
 5. **Typeset the strings.** Apply the notation rules: units, coordinates,
    true minus, en-dash ranges, superscripts and math.
-6. **Render with the preset.** Use `matplotlib_rc` and `save_figure` for PNG
-   and PDF so the preset, DPI and sidecars stay attached; save SVG directly
-   with `fig.savefig` so text stays live (see `references/export.md`).
-7. **Run rendering QA.** Read the verdict and the individual checks:
+6. **Render inside a DesignSession.** `session.subplots()` enters the token rc,
+   and `session.save()` writes PNG/PDF/SVG, audits the live figure and the
+   artifacts, and refuses a failed STRICT delivery. For SVG, the session uses
+   `svg.fonttype="none"` so text stays live. Do not combine a manual
+   `matplotlib_rc` context with `save_figure` and call that design-compliant.
+7. **Run rendering QA and the design audit.** Read both verdicts and the
+   individual checks:
 
    ```bash
    .venv/bin/python -m gsvi qa out/figure1.pdf
+   .venv/bin/python -m gsvi design audit out/figure1.png out/figure1.pdf out/figure1.svg --preset nature
    ```
 
 8. **Inspect at 100% of final size.** Check tofu, weight, baseline alignment,
@@ -77,13 +91,13 @@ or multi-panel composition (`scientific-layout`).
 | D Chinese Academic | `chinese-academic` | Comic Sans MS → Times New Roman; Xiaolai → Source Han Serif / Songti | Chinese theses, journal figures, funding proposals, bilingual reports | English-only submission where CJK fallback inflates the file |
 | E Editorial | `editorial` | Comic Sans MS → Helvetica Neue / Arial; Xiaolai → Source Han Sans | features, annual reports, museum and web narratives | dense journal multi-panels reproduced at small size |
 
-- **Comic Sans MS + Xiaolai are the default in every preset** (user preference,
-  2026-12-05); the theme letter selects the fallback/venue profile. Neither face
-  is reserved for informal or teaching work.
-- **A venue that explicitly forbids informal faces is the only reason to switch
-  back.** Pick the preset whose fallback profile matches the venue (A/D for
-  Times, C/E for Arial/Helvetica) and record the deviation; do not argue the
-  preference inside a figure.
+- **Comic Sans MS + Xiaolai are fixed primary faces in every preset** (user
+  decision, 2026-12-08); the theme letter selects the fallback/venue profile.
+  Neither face is reserved for informal or teaching work.
+- **A venue that forbids informal faces requires an explicit user request for
+  another primary face**, recorded as a STANDARD `DesignException` or CUSTOM
+  tokens. Selecting a preset with a Times/Arial fallback does not change the
+  primary face and is not a substitution licence.
 - A composite map-plus-statistics figure keeps **one theme** across all panels;
   `cartography` typography with a statistical inset is acceptable, a second
   theme is not.
@@ -157,18 +171,19 @@ rendering machine to see what was dropped. Full pairing and spacing rules are in
 ## Engine and tooling
 
 Matplotlib is the reference engine. The preset drives every typographic
-rcParam:
+rcParam through the design adapter:
 
 ```python
-import matplotlib.pyplot as plt
-from gsvi.presets import matplotlib_rc
+from gsvi.design import DesignSession
 
-with plt.rc_context(matplotlib_rc("nature")):
-    fig, ax = plt.subplots()
+with DesignSession("nature", level="strict") as session:
+    fig, ax = session.subplots()
+    ax.set_title("Temperature anomaly")
     ...
 ```
 
-`matplotlib_rc` sets `font.family`, `font.serif`, `font.sans-serif`,
+`DesignSession` enters the token rc from `expected_rc()`, which sets
+`font.family`, `font.serif`, `font.sans-serif`,
 `font.size`, all element sizes, `mathtext.fontset`, `axes.unicode_minus`,
 `pdf.fonttype: 42` and `svg.fonttype: "none"`. Do not re-specify those keys by
 hand.
@@ -179,7 +194,8 @@ hand.
 | Render a specimen page | `gsvi.fonts.render_font_preview(path, preset)` |
 | Check glyphs in one file | `gsvi.fonts.glyph_coverage(font_path, text)` |
 | Check a list of faces | `gsvi.fonts.check_fonts(names)` |
-| Save with sidecars and QA | `gsvi.render.save_figure(fig, path, preset=..., formats=...)` |
+| Mandatory agent render path | `gsvi.design.DesignSession(preset, level="strict")` |
+| Audit delivered fonts | `gsvi design audit <artifacts>` (`.design-qa.json`) |
 | PDF font embedding | `gsvi.qa.inspect_pdf(path)` |
 
 The CLI mirrors these checks: `font-check` → `theme_font_report` plus

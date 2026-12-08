@@ -7,7 +7,7 @@
     "not_run": 0
   },
   "context": {
-    "script": "examples/south-china/examples/south-china/01_south_china_temperature_map.py",
+    "script": "examples/south-china/01_south_china_temperature_map.py",
     "figure": "examples/south-china/output/01_south_china_temperature_map",
     "title": "华南地区 2025 年平均气温",
     "preset": "cartography",
@@ -711,5 +711,5 @@
       "required": true
     }
   ],
-  "generated_at": "2026-12-06T07:08:49+00:00"
+  "generated_at": "2026-12-08T06:35:15+00:00"
 }

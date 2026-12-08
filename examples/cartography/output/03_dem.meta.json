@@ -35,6 +35,7 @@
   "qa": "examples/cartography/output/03_dem.qa.json",
   "scientific_qa": null,
   "visual_qa": "examples/cartography/output/03_dem.visual-qa.json",
+  "design_qa": null,
   "meta": {
     "title": "Synthetic terrain - elevation and relief",
     "subject": "Hypsometric tint and multidirectional hillshade of a synthetic DEM",
@@ -96,5 +97,5 @@
       "xarray": "2026.12.0"
     }
   },
-  "generated_at": "2026-12-05T11:06:20+00:00"
+  "generated_at": "2026-12-08T06:34:05+00:00"
 }

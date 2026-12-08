@@ -395,12 +395,12 @@ def to_plotly_template(preset: Preset | str = "nature") -> dict[str, Any]:
             "bgcolor": "rgba(0,0,0,0)",
             "borderwidth": 0,
         },
-        "colorbar": {
-            "tickfont": {"size": font["tick_size"]},
-            "title": {"font": {"size": font["label_size"]}},
-            "outlinewidth": 1 if raw.get("colorbar", {}).get("outline", False) else 0,
-        },
         "margin": {"l": 60, "r": 20, "t": 45, "b": 50},
+    }
+    colorbar_cfg = {
+        "tickfont": {"size": font["tick_size"]},
+        "title": {"font": {"size": font["label_size"]}},
+        "outlinewidth": 1 if raw.get("colorbar", {}).get("outline", False) else 0,
     }
     scales = {}
     for role, pid in raw["palette"].items():
@@ -408,7 +408,8 @@ def to_plotly_template(preset: Preset | str = "nature") -> dict[str, Any]:
             continue
         colors = _categorical_colors(raw["palette"]) if role == "categorical" else _hex_scale(pid, 11)
         scales[role] = [[i / (len(colors) - 1), c] for i, c in enumerate(colors)]
-    return {"template": {"layout": layout}, "colorscales": scales, "preset": p.id}
+    return {"template": {"layout": layout}, "colorbar": colorbar_cfg,
+            "colorscales": scales, "preset": p.id}
 
 
 def to_ggplot_theme(preset: Preset | str = "nature") -> str:

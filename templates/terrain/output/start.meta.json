@@ -35,6 +35,7 @@
   "qa": "templates/terrain/output/start.qa.json",
   "scientific_qa": null,
   "visual_qa": "templates/terrain/output/start.visual-qa.json",
+  "design_qa": null,
   "meta": {
     "title": "Starter terrain map",
     "synthetic": true,
@@ -68,5 +69,5 @@
       "xarray": "2026.12.0"
     }
   },
-  "generated_at": "2026-12-05T11:07:55+00:00"
+  "generated_at": "2026-12-08T06:37:03+00:00"
 }

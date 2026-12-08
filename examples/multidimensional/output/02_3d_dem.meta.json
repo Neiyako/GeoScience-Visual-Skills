@@ -16,6 +16,7 @@
   "qa": "examples/multidimensional/output/02_3d_dem.qa.json",
   "scientific_qa": null,
   "visual_qa": "examples/multidimensional/output/02_3d_dem.visual-qa.json",
+  "design_qa": null,
   "meta": {
     "title": "Synthetic DEM - 3D surface",
     "subject": "Synthetic DEM surface in local kilometres, VE x10",
@@ -77,5 +78,5 @@
       "xarray": "2026.12.0"
     }
   },
-  "generated_at": "2026-12-05T11:06:57+00:00"
+  "generated_at": "2026-12-08T06:34:52+00:00"
 }

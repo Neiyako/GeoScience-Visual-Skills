@@ -11,6 +11,16 @@ evidence for every colour used by the statistical and geographic lines. It does
 not own projections, map furniture, typography, layout or chart form; route
 those to the dedicated skills.
 
+**The preset's palette roles are mandatory.** `DesignTokens` maps
+`categorical`, `sequential`, `diverging`, `cyclic`, `terrain` and `density` to
+catalog ids; a renderer consumes those roles rather than defining its own
+default hex list. `jet`, `rainbow`, `gist_rainbow`, `hsv` and `turbo` are
+prohibited. A qualitative palette may not be interpolated into a continuous
+gradient. A palette substitution outside the preset requires STANDARD with a
+written `override_reason` or CUSTOM with user-supplied tokens; STRICT refuses
+it. The auditor compares the artist and artifact colours against the token set,
+not against a source-code declaration.
+
 ## When to use
 
 Use this skill when the request involves any of the following:
@@ -49,10 +59,11 @@ encodes no variable.
 2. **Assign the colour role.** Use the decision table below. If a request asks
    for two roles at once (for example a map with a categorical overlay), assign
    one role per layer and keep them visually separable.
-3. **Choose a catalog id.** Use only ids present in `palettes/catalog.yaml`.
-   Prefer the preset default for the figure's branch (see
-   `references/palette-catalog.md`). Check the palette's `background` field and
-   licence before adopting it. Never invent a palette or a hex value.
+3. **Choose the preset role, then a catalog id.** Use the preset's palette role
+   for the figure's branch. Use only ids present in `palettes/catalog.yaml`;
+   never invent a palette or a hex value. A substitution from the preset's role
+   is a documented STANDARD exception or a CUSTOM token set, not an agent
+   preference.
 4. **Fix the norm and the class breaks.** For signed fields set the midpoint to
    zero or to a stated reference and make the limits symmetric. For nominal
    classes use a listed colormap with explicit boundaries and a defined order.
@@ -60,12 +71,17 @@ encodes no variable.
 5. **Choose the background.** Match light/dark palettes to the actual facecolor
    and verify text, ticks and thin lines against it. A dark density palette on a
    white page is a defect, not a style.
-6. **Render with the catalog.** Obtain the colormap through `gsvi.palettes`
-   rather than pasting hex lists. Use `gsvi.gradients` helpers only when the
-   gradient is classified correctly (see `references/gradient-recipes.md`).
-7. **Collect accessibility evidence.** Run the analyser for the palette id,
-   inspect the rendered PNG in greyscale, and check CVD and contrast. Record the
-   verdict; do not report PASS without a run.
+6. **Render inside a DesignSession.** Obtain the colormap through
+   `session.tokens` / `gsvi.palettes` and draw within
+   `DesignSession(preset, level="strict")`; it applies the token cycle and
+   `image.cmap`, then audits the live artists. Use `gsvi.gradients` helpers only
+   when the gradient is classified correctly (see
+   `references/gradient-recipes.md`).
+7. **Collect accessibility and design evidence.** Run the analyser for the
+   palette id, inspect the rendered PNG in greyscale, and check CVD and
+   contrast. Run `gsvi design audit` on the delivered artifacts to verify the
+   actual colours and gradients. Record the verdict; do not report PASS without
+   a run.
 8. **Record and reconcile.** Store palette ids, normalization and class breaks
    in the sidecar or caption. Compare all panels in the figure set before
    calling the colour system consistent.
@@ -124,24 +140,19 @@ non-negative field invents a midpoint and is prohibited.
 resolve ids through it.
 
 ```python
-import matplotlib.pyplot as plt
 from matplotlib.colors import Normalize
 from gsvi import data
-from gsvi.palettes import to_cmap, register_colormaps
-from gsvi.presets import matplotlib_rc
-from gsvi.style import add_colorbar
-
-register_colormaps()                # registers every catalog palette as gsvi_<id>
-cmap = to_cmap("gsvi-temperature")  # ID-based; qualitative ids return ListedColormap
+from gsvi.design import DesignSession
 
 lon, lat, anomaly, meta = data.synth_temperature_anomaly()
 lim = float(abs(anomaly).max())
-with plt.rc_context(matplotlib_rc("cartography")):
-    fig, ax = plt.subplots()
-    mesh = ax.pcolormesh(lon, lat, anomaly, cmap=cmap,
-                         norm=Normalize(vmin=-lim, vmax=lim), shading="auto")
-    add_colorbar(fig, mesh, ax, preset="cartography",
-                 label="Temperature anomaly (°C)")
+with DesignSession("cartography", level="strict") as session:
+    fig, ax = session.subplots()
+    mesh = ax.pcolormesh(
+        lon, lat, anomaly,
+        cmap=session.tokens.role_cmap("diverging"),
+        norm=Normalize(vmin=-lim, vmax=lim), shading="auto")
+    session.colorbar(fig, mesh, ax, label="Temperature anomaly (°C)")
 ```
 
 `to_cmap` behaviour to rely on:
@@ -171,6 +182,7 @@ Executable commands:
 .venv/bin/python -m gsvi palette-analyze --json
 .venv/bin/python -m gsvi palette-preview --kind sequential --out palettes/preview
 .venv/bin/python -m gsvi preset --name nature --format rc
+.venv/bin/python -m gsvi design audit out/fig.png out/fig.pdf out/fig.svg --preset nature
 .venv/bin/python -m gsvi env
 ```
 

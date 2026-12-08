@@ -35,6 +35,7 @@
   "qa": "examples/statistical/output/02_gradient_line.qa.json",
   "scientific_qa": null,
   "visual_qa": "examples/statistical/output/02_gradient_line.visual-qa.json",
+  "design_qa": null,
   "meta": {
     "title": "Sensor series with 95% interval and rolling anomaly",
     "script": "examples/statistical/02_gradient_line.py",
@@ -65,5 +66,5 @@
       "xarray": "2026.12.0"
     }
   },
-  "generated_at": "2026-12-05T11:07:15+00:00"
+  "generated_at": "2026-12-08T06:36:19+00:00"
 }

@@ -16,10 +16,20 @@ metadata, an unembedded PDF font); it cannot prove scientific correctness or
 visual quality. Treat an automated pass as "no structural defect found", never
 as "publication-ready".
 
+**Mandatory design gate.** Agent-generated figures must go through
+`gsvi.design.DesignSession` and the rules in `DESIGN_CONSTITUTION.md`. The
+session loads the Constitution and DesignTokens, initializes the rendering
+adapter, audits the live figure, auto-corrects only safe deviations, saves,
+audits the actual PNG/PDF/SVG artifacts, and quarantines a failed STRICT
+delivery. `save_figure` alone is a legacy structural writer: it does not by
+itself prove design compliance. A design verdict is a third, independent QA
+line (`.design-qa.json`), never merged into scientific or visual QA.
+
 Every report names exactly one of five verdicts — `PASS`, `CONDITIONAL_PASS`,
 `FAIL`, `INSUFFICIENT_EVIDENCE`, `NOT_RUN` — and cites the evidence. There is
 no numeric score and no averaging away a failure. A palette-level or
-font-level pass is not a figure-level pass.
+font-level pass is not a figure-level pass. A check-level `not_run` is never a
+pass.
 
 ## When to use
 
@@ -50,10 +60,12 @@ boundary gates.
 2. **Record provenance at save time.** Put the synthetic generator and seed, or
    the real source, version, licence and CRS, into the `meta` argument so it
    reaches `.meta.json` and the QA context.
-3. **Save with QA enabled.** Use `save_figure(...)`; it writes the figure, a
-   `.qa.json` report and a `.meta.json` sidecar. Use `run_qa=True` (the
-   default), and `strict=True` only when a `FAIL` or `INSUFFICIENT_EVIDENCE`
-   must abort a batch.
+3. **Render inside a DesignSession.** Use
+   `with DesignSession(preset, level="strict") as session:` for the figure.
+   The session applies the token rc, audits the live figure, auto-corrects safe
+   style deviations, writes the artifacts, audits them, and refuses to deliver
+   if STRICT design compliance fails. Use `save_figure` only for legacy code
+   that cannot adopt a session; it is not evidence of design compliance.
 4. **Run the CLI on the final artifacts.** This covers outputs from engines
    without a live Matplotlib figure and files touched after saving.
 5. **Read the automated report.** Resolve every `fail`; account for every
@@ -74,25 +86,24 @@ boundary gates.
     and issue one verdict with residual defects listed.
 
 ```python
-import matplotlib.pyplot as plt
 from gsvi.data import sensor_series
-from gsvi.presets import matplotlib_rc
-from gsvi.render import save_figure
+from gsvi.design import DesignSession
 
 df = sensor_series()
 sub = df[df["sensor"] == "Sensor 1"]
 
-with plt.rc_context(matplotlib_rc("nature")):
-    fig, ax = plt.subplots()
-    ax.plot(sub["time"], sub["value"], linewidth=0.9)
+with DesignSession("nature", level="strict") as session:
+    fig, ax = session.subplots()
+    ax.plot(sub["time"], sub["value"], linewidth=0.9,
+            color=session.tokens.categorical_colors[0])
     ax.set_xlabel("Date")
     ax.set_ylabel("Value (a.u.)")
-    result = save_figure(
-        fig, "out/series", preset="nature", formats=("png", "pdf"),
+    result = session.save(
+        fig, "out/series", formats=("png", "pdf"),
         meta={"title": "Synthetic sensor series",
               "data": {"synthetic": True, "generator": "sensor_series", "seed": 103}},
     )
-print(result["qa"]["verdict"], result["qa"]["counts"])
+print(result["design_qa"]["verdict"], result["qa"]["verdict"])
 ```
 
 ## Decision rules
@@ -146,6 +157,44 @@ save_figure(fig, "out/fig1", formats=("png", "pdf"),
 If no scientific checks are supplied, the scientific verdict is `null` /
 `NOT_RUN`; do not report it as `PASS`. See [SCIENTIFIC_QA.md](../../SCIENTIFIC_QA.md)
 and [VISUAL_QA.md](../../VISUAL_QA.md).
+
+### Design QA (third, independent line)
+
+Design compliance is its own report, `<stem>.design-qa.json`, and its own
+`design` block in `.meta.json`. It is never merged into the scientific or
+visual verdict. The auditor reads the actual artifact, not source text:
+
+- live figure: resolved font files via `font_manager`, artist colours against
+  token membership, cmap identity, background, spines/ticks/grid, legend,
+  colorbar, panel-letter style, figure size and axes area;
+- SVG: `font-family`, `fill`/`stroke`/`stop-color`, gradient stops, type sizes,
+  background;
+- PDF: embedded BaseFont resources and usage, painted content-stream colours,
+  shading/image XObjects, page size;
+- PNG/TIFF: opaque background corners, dominant colour clusters, exact
+  Matplotlib default-palette detection;
+- batch: preset, resolved fonts, palette roles, typography, background and
+  token fingerprint across delivered figures.
+
+The enforcement levels are:
+
+| Level | Behaviour |
+|---|---|
+| `strict` (default) | No exceptions. A failed live or artifact audit raises; failed outputs are moved to `.gsvi-rejected/<stem>/` and the delivery path is left empty. |
+| `standard` | A documented `DesignException(check_id, reason, approved_by)` may cover a named check; the exception is written into the report and sidecar. |
+| `custom` | User-supplied tokens or a custom preset are allowed, but internal consistency and every structural rule still apply. |
+
+Commands:
+
+```bash
+.venv/bin/python -m gsvi design verify-presets
+.venv/bin/python -m gsvi design audit out/fig.png out/fig.pdf out/fig.svg --preset nature
+.venv/bin/python -m gsvi design batch out/a.png out/b.png
+```
+
+A missing inspector, an unsupported artifact format or a `not_run` design
+check is `INSUFFICIENT_EVIDENCE`, not `PASS`. A design PASS says the artifact
+follows the Constitution; it says nothing about scientific validity.
 
 ### Severity rules
 
@@ -299,6 +348,9 @@ honest verdict `INSUFFICIENT_EVIDENCE`, not `PASS`.
 
 ## References
 
+- `DESIGN_CONSTITUTION.md` — the mandatory design rules and the seven-step
+  agent workflow; `design-presets/constitution.yaml` is the machine-readable
+  mirror.
 - `references/qa-checks.md` — complete inventory of implemented check ids,
   thresholds, evidence fields, sidecar behaviour, regression semantics, CLI
   exit codes, and the manual scientific/visual/output protocols.

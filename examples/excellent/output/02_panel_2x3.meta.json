@@ -35,6 +35,7 @@
   "qa": "examples/excellent/output/02_panel_2x3.qa.json",
   "scientific_qa": null,
   "visual_qa": "examples/excellent/output/02_panel_2x3.visual-qa.json",
+  "design_qa": null,
   "meta": {
     "title": "Synthetic environmental system: a six-panel overview",
     "subject": "Six-panel journal plate: study area, DEM, precipitation, temperature anomaly, Hovmoller diagram, Taylor diagram",
@@ -143,5 +144,5 @@
       "xarray": "2026.12.0"
     }
   },
-  "generated_at": "2026-12-05T11:06:52+00:00"
+  "generated_at": "2026-12-08T06:34:46+00:00"
 }

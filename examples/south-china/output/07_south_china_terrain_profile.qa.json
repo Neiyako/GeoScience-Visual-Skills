@@ -7,7 +7,7 @@
     "not_run": 0
   },
   "context": {
-    "script": "examples/south-china/examples/south-china/07_south_china_terrain_profile.py",
+    "script": "examples/south-china/07_south_china_terrain_profile.py",
     "figure": "examples/south-china/output/07_south_china_terrain_profile",
     "title": "华南地形剖面（真实 DEM）",
     "preset": "cartography",
@@ -602,5 +602,5 @@
       "required": true
     }
   ],
-  "generated_at": "2026-12-06T07:11:13+00:00"
+  "generated_at": "2026-12-08T06:36:14+00:00"
 }

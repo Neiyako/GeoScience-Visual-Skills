@@ -9,6 +9,12 @@ This skill owns the relief-specific layer: how a DEM becomes hillshade, hypsomet
 
 All worked examples use `gsvi.data.synth_dem()` — a deterministic synthetic surface. The island is fictional; never attach a real place name to a synthetic DEM.
 
+**Design gate.** Render inside `DesignSession("terrain", level="strict")`. The
+hypsometric ramp is the preset's `terrain` role, not a local `gsvi-hypsometric`
+string; ink, background, furniture and type come from the tokens. The session
+audits the live figure and the saved PNG/PDF/SVG and quarantines a failed STRICT
+delivery. `save_figure` alone is not design evidence.
+
 ## When to use
 
 Use this skill when the figure involves:
@@ -39,19 +45,19 @@ Do not use it when:
 5. **Build analytic layers if needed.** Slope, aspect, contours, TRI/TPI, curvature/ridge-valley or a profile. Aspect is circular; TPI and curvature are zero-centred. See `references/terrain-metrics.md`.
 6. **Blend and set alpha.** Use multiply for tinted relief; record alpha; keep one light direction; state any vertical exaggeration. See `references/blending.md`.
 7. **Add only necessary furniture.** Elevation colorbar with units (m), scale bar and north arrow per `scientific-cartography`; a profile panel needs A–A′ endpoints. Do not add a hillshade colorbar.
-8. **Render, inspect and QA.** Use preset `terrain`, save via `save_figure` (it writes `.meta.json` and `.qa.json`), run `gsvi qa`, then open the PNG at final print size.
+8. **Render, inspect and QA.** Use preset `terrain` inside a `DesignSession`;
+   `session.save(...)` writes `.meta.json`, `.qa.json` and `.design-qa.json`,
+   then run `gsvi qa` and `gsvi design audit`, and open the PNG at final print
+   size.
 
 ### Minimal synthetic relief render
 
 ```python
 import numpy as np
-import matplotlib.pyplot as plt
 from matplotlib.colors import LightSource, Normalize
 
 from gsvi.data import synth_dem
-from gsvi.palettes import to_cmap
-from gsvi.presets import matplotlib_rc
-from gsvi.render import save_figure
+from gsvi.design import DesignSession
 
 elev, extent, meta = synth_dem(shape=(600, 600), seed=7)
 # Raster convention for this figure: row 0 = northern edge (LightSource's
@@ -63,18 +69,19 @@ dx_m = 111320 * np.cos(np.deg2rad(lat_mid)) * (extent[1] - extent[0]) / elev.sha
 
 ls = LightSource(azdeg=315, altdeg=45)
 hs = ls.hillshade(elev, vert_exag=2.0, dx=dx_m, dy=dy_m)
-tint = to_cmap("gsvi-hypsometric")(Normalize(elev.min(), elev.max())(elev))[..., :3]
 alpha = 0.45
-rgb = tint * (1.0 - alpha + alpha * hs[..., None])
 
-with plt.rc_context(matplotlib_rc("terrain")):
-    fig, ax = plt.subplots()
+with DesignSession("terrain", level="strict") as session:
+    tint = session.tokens.role_cmap("terrain")(
+        Normalize(elev.min(), elev.max())(elev))[..., :3]
+    rgb = tint * (1.0 - alpha + alpha * hs[..., None])
+    fig, ax = session.subplots()
     ax.imshow(rgb, extent=extent, origin="upper")
     ax.set_xlabel("Longitude (°E)")
     ax.set_ylabel("Latitude (°N)")
     ax.set_title("Synthetic relief (fictional island)")
-    save_figure(fig, "out/relief_demo.png", preset="terrain",
-                meta={"title": "Synthetic relief (fictional island)", "data": meta})
+    session.save(fig, "out/relief_demo", formats=("png", "pdf"),
+                 meta={"title": "Synthetic relief (fictional island)", "data": meta})
 ```
 
 `LightSource` assumes row 0 is the northern edge; flip a south-up array before computing. The z-factor 2.0 is a stated visual exaggeration, not a physical value.

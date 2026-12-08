@@ -13,6 +13,15 @@ longitude, a CRS or map layers; maps and map furniture belong to
 (`gsvi.data` fixtures or fixed-seed arrays); nothing downloads or calls a
 network.
 
+**Design gate.** Every agent-rendered chart goes through
+`gsvi.design.DesignSession` with a shipped preset at `strict` unless the user
+approves a documented exception. Colours come from `session.tokens` palette
+roles, never from a local hex list or a helper's default; the fixed faces are
+Comic Sans MS + Xiaolai. A data-driven gradient must use the preset's
+sequential/diverging role. After saving, the session audits the live figure and
+the PNG/PDF/SVG artifacts and refuses a failed STRICT delivery. `save_figure`
+alone is not design evidence.
+
 ## When to use
 
 Use this skill when the request is about:
@@ -41,44 +50,49 @@ without disclosure, or decorate unordered categories with gradients.
    colour, then gradient. A gradient is never the primary statistical encoding.
 5. Choose the uncertainty display (SD, SE, CI, IQR, ensemble band) and write
    its definition into the caption.
-6. Choose a preset and semantic palette roles: categorical, sequential,
-   diverging, cyclic or density.
+6. Choose a preset at `strict` and consume its semantic palette roles:
+   categorical, sequential, diverging, cyclic or density. A role substitution
+   is a STANDARD exception or CUSTOM tokens, not an agent preference.
 7. Fix axes: bar and area baselines, truncation notes, log labels, tick counts,
    units, true minus, no accidental dual axis.
 8. Render a synthetic fixture first; only then substitute project data.
-9. Save with `save_figure`, which writes `.meta.json` and `.qa.json` sidecars.
+9. Save inside the `DesignSession`. `session.save` writes `.meta.json`,
+   `.qa.json`, `.design-qa.json` and the artifact set, and blocks a failed
+   STRICT design delivery.
 10. Inspect the PNG at final print size, in greyscale and under deuteranopia;
-    iterate at most three rounds and report what remains.
+    run `gsvi design audit`; iterate at most three rounds and report what remains.
 
 ```python
 import numpy as np
-import matplotlib.pyplot as plt
 from gsvi.data import experiment_groups
-from gsvi.presets import load_preset, matplotlib_rc
+from gsvi.design import DesignSession
 from gsvi.gradients import gradient_bar
-from gsvi.render import save_figure
 
 df = experiment_groups(n_per=60)
 summary = df.groupby("group")["response"].agg(["mean", "std", "count"])
 sem = summary["std"] / np.sqrt(summary["count"])
 x = np.arange(len(summary))
-lighten = load_preset("nature").get("gradient.lighten")  # 0.30
 
-with plt.rc_context(matplotlib_rc("nature")):
-    fig, ax = plt.subplots()
-    gradient_bar(ax, x, summary["mean"].to_numpy(), width=0.6,
-                 cmap="gsvi-monsoon", lighten=lighten)
+with DesignSession("nature", level="strict") as session:
+    tokens = session.tokens
+    fig, ax = session.subplots()
+    gradient_bar(
+        ax, x, summary["mean"].to_numpy(), width=0.6,
+        cmap=tokens.role_cmap("sequential"),
+        lighten=float(tokens.gradient.get("lighten", 0.30)))
     ax.errorbar(x, summary["mean"], yerr=1.96 * sem, fmt="none",
-                ecolor="#1a1a1a", capsize=2, linewidth=0.8)
+                ecolor=tokens.ink.get("primary", tokens.axes_edgecolor),
+                capsize=2, linewidth=0.8)
     # Required: gradient helpers restore pre-call limits; set the view afterwards.
     ax.set_xlim(-0.6, len(x) - 0.4)
     ax.set_ylim(0, float((summary["mean"] + 1.96 * sem).max()) * 1.18)
     ax.set_xticks(x, summary.index)
     ax.set_xlabel("Group")
     ax.set_ylabel("Response (a.u.)")
-    save_figure(fig, "out/groups.png", preset="nature",
-                formats=("png", "pdf"),
-                meta={"title": "Group means with 95% CI"})
+    result = session.save(
+        fig, "out/groups", formats=("png", "pdf"),
+        meta={"title": "Group means with 95% CI"})
+print(result["design_qa"]["verdict"])
 ```
 
 ## Decision rules
@@ -239,12 +253,13 @@ interactive exploration, not for unverified print export. See
 
 | Module | Use |
 |---|---|
-| `gsvi.presets` | `matplotlib_rc("nature")`, `rc_context`, Plotly/ggplot/CSS/token adapters |
+| `gsvi.design` | `DesignSession`, `DesignTokens`, adapters, auditor, STRICT delivery gate |
+| `gsvi.presets` | Token source; `matplotlib_rc` and Plotly/ggplot/CSS exports for legacy code |
 | `gsvi.style` | `figure`, `subplots`, `panel_labels`, `add_colorbar`, `significance_bracket`, `despine` |
 | `gsvi.gradients` | `gradient_bar`, `gradient_barh`, `gradient_histogram`, `gradient_line`, `gradient_fill_between`, `gradient_violin`, `gradient_scatter`, `gradient_polygon` |
 | `gsvi.palettes` | `get_palette`, `to_cmap`, `analyze`, `register_colormaps` |
 | `gsvi.data` | Deterministic synthetic fixtures; no network |
-| `gsvi.render` | `save_figure`, `save_animation`; writes `.meta.json` and `.qa.json` |
+| `gsvi.render` | Legacy `save_figure`, `save_animation`; the design gate is `DesignSession.save` |
 | `gsvi.qa` | `check`, `aggregate`, `write_report`, `to_markdown`; verdict vocabulary |
 
 ### Synthetic fixtures
@@ -276,14 +291,17 @@ interactive exploration, not for unverified print export. See
 .venv/bin/python -m gsvi preset --name nature --format rc
 .venv/bin/python -m gsvi palette-analyze --id vik --json
 .venv/bin/python -m gsvi font-check --preset nature --preview out/fonts.png
+.venv/bin/python -m gsvi design audit out/groups.png out/groups.pdf out/groups.svg --preset nature
 .venv/bin/python -m gsvi qa out/groups.png --json-out out/groups.qa.json
 ```
 
 ## Quality gates
 
-`save_figure(..., run_qa=True)` writes a `.qa.json` sidecar. The verdict is
-`PASS`, `CONDITIONAL_PASS`, `FAIL` or `INSUFFICIENT_EVIDENCE`; `NOT_RUN` is not
-a pass. A `CONDITIONAL_PASS` needs a written reason; a `FAIL` blocks release.
+`DesignSession.save(..., run_qa=True)` writes `.qa.json`,
+`.visual-qa.json`, `.scientific-qa.json` (when supplied) and
+`.design-qa.json`. Each verdict is `PASS`, `CONDITIONAL_PASS`, `FAIL`,
+`INSUFFICIENT_EVIDENCE` or `NOT_RUN`; a check-level `not_run` is not a pass.
+A `CONDITIONAL_PASS` needs a written reason; a `FAIL` blocks release.
 
 | Gate | Pass condition | Evidence |
 |---|---|---|

@@ -7,7 +7,7 @@
     "not_run": 0
   },
   "context": {
-    "script": "examples/south-china/examples/south-china/06_south_china_gradient_stats.py",
+    "script": "examples/south-china/06_south_china_gradient_stats.py",
     "figure": "examples/south-china/output/06_south_china_gradient_stats",
     "title": "华南城市气候的暖色渐变编码（2025）",
     "preset": "nature",
@@ -712,5 +712,5 @@
       "required": true
     }
   ],
-  "generated_at": "2026-12-06T07:09:28+00:00"
+  "generated_at": "2026-12-08T06:36:07+00:00"
 }

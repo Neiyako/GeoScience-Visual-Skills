@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Mandatory design enforcement**: `DESIGN_CONSTITUTION.md` and its
+  machine-readable mirror `design-presets/constitution.yaml`; central
+  `DesignTokens`; Matplotlib, Seaborn, Plotly, Altair, SVG and Three.js
+  adapters; a Design Compliance Auditor for live figures and PNG/PDF/SVG
+  artifacts; STRICT/STANDARD/CUSTOM enforcement with `.gsvi-rejected/`
+  quarantine; and `DesignSession`, the seven-step agent workflow. Fixed primary
+  faces are Comic Sans MS (Latin) and Xiaolai (CJK) unless the user explicitly
+  requests another face. Design QA writes a separate `.design-qa.json`.
 - Discovery and citation assets: bilingual repository description and topics,
   full `README.en.md`, `llms.txt` for AI agents, `AGENTS.md` for coding agents,
   `CITATION.cff`, and a FAQ section in both READMEs.

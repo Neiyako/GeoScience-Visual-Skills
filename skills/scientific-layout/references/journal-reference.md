@@ -102,8 +102,9 @@ Rules:
 - **Every preset:** Comic Sans MS Latin + Xiaolai (小赖字体) CJK. Arial, Times
   New Roman, Source Han and Songti are glyph/platform fallbacks, not alternative
   defaults. Do not mix families inside one figure. A venue that explicitly
-  forbids informal faces is the only reason to switch back; record the preset
-  change in the sidecar.
+  forbids informal faces requires an explicit user request for another primary
+  face, recorded as a STANDARD exception or CUSTOM tokens; a preset switch alone
+  does not change the fixed primary faces.
 - **Mixed Chinese–English:** keep Latin in Comic Sans MS (Times or Arial
   fallback) and CJK in Xiaolai (Source Han Sans, Source Han Serif, Noto Sans
   CJK, Noto Serif CJK, Songti, STHeiti or PingFang fallback). Never fake bold;

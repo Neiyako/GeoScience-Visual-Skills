@@ -1,6 +1,12 @@
 # Skill Index
 
-## Two visualization lines, one design system
+## Two visualization lines, one mandatory design system
+
+Every render passes through `DESIGN_CONSTITUTION.md` and `DesignSession`, which
+load the DesignTokens, initialize the adapter, audit the live figure and the
+PNG/PDF/SVG artifacts, auto-correct safe deviations and enforce the
+STRICT/STANDARD/CUSTOM delivery gate. The chart/map split below is about
+grammar; design compliance is cross-cutting.
 
 ```
                      ┌──────────────────────┐
@@ -53,10 +59,11 @@ Cross-cutting: color-intelligence · typography
 | "Check this figure / why does it look wrong?" | `rendering-qa` | evidence-based QA |
 | "Is the data, CRS, statistics or uncertainty defensible?" | `rendering-qa` + Scientific QA | data/statistics/space checks before visual checks |
 | "Is the font/contrast/panel spacing/journal width acceptable?" | `rendering-qa` + Visual QA | separate visual verdict |
+| "Does the figure follow the Constitution, tokens, fonts, palette and gradients?" | `rendering-qa` + Design QA | separate design verdict; `gsvi design audit` |
 | "Which data source / boundary / licence should I use?" | `scientific-cartography` + `DATA_SOURCES.md` | provenance before plotting |
 | "Plan a whole figure from a research question" | `visual-director` | intake, routing, consistency, `gsvi.plan.FigurePlan` |
 
-## Two QA lines since 0.2.0
+## Three QA lines since 0.2.0
 
 `rendering-qa` no longer treats structural QA as one undifferentiated verdict:
 
@@ -67,11 +74,16 @@ Cross-cutting: color-intelligence · typography
 - **Visual QA** (`gsvi.qa.visual`): font hierarchy, legend occlusion, panel
   spacing, whitespace, greyscale/CVD separation, text contrast, ink balance and
   journal width/DPI/format. Writes `.visual-qa.json` on every render.
+- **Design QA** (`gsvi.design`): actual resolved font files, token palette
+  membership, cmap/gradient identity, typography hierarchy, background, layout,
+  cross-figure fingerprint. Writes `.design-qa.json` and enforces
+  STRICT/STANDARD/CUSTOM; a failed STRICT delivery is quarantined.
 - The historical combined `.qa.json` remains for compatibility; its verdict is
-  the worst of the input checks, not a substitute for the two independent
+  the worst of the input checks, not a substitute for the three independent
   verdicts.
 
-A figure can be `PASS` visually and `NOT_RUN` scientifically. Report both.
+A figure can be `PASS` visually and `NOT_RUN` scientifically or in design.
+Report each line separately; `NOT_RUN` is never `PASS`.
 
 ## Skill files
 
@@ -99,8 +111,8 @@ A figure can be `PASS` visually and `NOT_RUN` scientifically. Report both.
 7. Choose typography and physical size.
 8. Design layers, hierarchy and annotations.
 9. Fix output format, dpi and naming.
-10. Render.
-11. Run rendering QA and inspect the PNG/PDF yourself.
+10. Render inside a `DesignSession`; deliver only a verified artifact set.
+11. Run rendering QA and `gsvi design audit`, and inspect the PNG/PDF yourself.
 12. Iterate; stop after three rounds and report what remains.
 
 ## Commands
@@ -111,6 +123,8 @@ A figure can be `PASS` visually and `NOT_RUN` scientifically. Report both.
 .venv/bin/python -m gsvi palette-analyze --json
 .venv/bin/python -m gsvi palette-preview --out palettes/preview
 .venv/bin/python -m gsvi font-check --preset chinese-academic --preview out/fonts.png
+.venv/bin/python -m gsvi design verify-presets
+.venv/bin/python -m gsvi design audit out/fig.png out/fig.pdf out/fig.svg --preset nature
 .venv/bin/python -m gsvi engines --capability 3d
 .venv/bin/python -m gsvi qa examples/statistical/output/01_gradient_bar.png --json-out out/01_gradient_bar.qa.json
 .venv/bin/python -m gsvi regression capture --source examples/statistical/output --baseline out/baseline

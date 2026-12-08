@@ -7,6 +7,14 @@ description: "Professional cartography for scientific figures: chooses map proje
 
 Maps are arguments about space. This skill owns every spatial assumption a figure makes: source CRS, analysis CRS, display projection, layer order, registration, boundaries, scale and furniture. It does not own chart grammar. Bars, violins, Taylor diagrams and Hovmöller plots belong to `statistical-charts`, which is domain-neutral and must never carry latitude, longitude or projection assumptions. When a plate combines a map with charts, this skill governs the map panel and `scientific-layout` composes the plate.
 
+**Design gate.** A map is rendered inside `DesignSession("cartography", ...)` so
+land, water, boundary, graticule, thematic cmap and annotation ink all come from
+the preset tokens. Do not paste map hex values from an example: read
+`session.tokens.map` and `session.tokens.ink`. The thematic layer uses the
+preset's sequential/diverging/terrain role, never `jet` or an arbitrary local
+cmap. The session audits the live map (including the GeoAxes background) and
+the PNG/PDF/SVG artifacts; a failed STRICT delivery is quarantined.
+
 ## When to use
 
 Use this skill when any of the following is true:
@@ -48,26 +56,35 @@ Route elsewhere:
 
 4. **Fix extent and class breaks before drawing.** Extent covers the data plus context, not the arbitrary file bounds. Choose class breaks (quantile, equal interval, Fisher–Jenks, or manual thresholds), class count 4–7 and palette role. Do not let the renderer re-bin on every run.
 5. **Prepare geometry at the target scale.** Clip to the extent, repair invalid geometry, and simplify in the analysis CRS with a Douglas–Peucker tolerance of at most 0.15 mm at final print size (0.15 mm × scale denominator: about 300 m at 1:2,000,000). Keep the unsimplified source for measurement.
-6. **Draw base layers with the preset.** Use `rc_context("cartography")` and the preset's land, water, boundary and graticule colours. Ocean/water fill first, land above it, coast and hydrography next, administrative boundaries before the thematic layer. Keep boundaries subordinate to data.
-7. **Draw the thematic layer with a semantic palette.** Sequential for magnitude, diverging centred on 0 or a stated reference, qualitative for land cover, terrain only for elevation. Mask nodata; use alpha 0.65–0.80 over a basemap only when boundaries must remain visible. Label the colourbar or legend with variable and units.
+6. **Draw base layers with the preset tokens.** Inside the `DesignSession`, use
+   `session.tokens.map` for land, water, boundary and graticule, and
+   `session.tokens.ink` for annotation. Ocean/water fill first, land above it,
+   coast and hydrography next, administrative boundaries before the thematic
+   layer. Keep boundaries subordinate to data.
+7. **Draw the thematic layer with the preset role.** Use
+   `session.tokens.role_cmap("sequential" | "diverging" | "terrain")`.
+   Sequential for magnitude, diverging centred on 0 or a stated reference,
+   qualitative for land cover, terrain only for elevation. Mask nodata; use
+   alpha 0.65–0.80 over a basemap only when boundaries must remain visible.
+   Label the colourbar or legend with variable and units.
 8. **Add furniture.** A scale bar only on true ground width, a north arrow only on a north-up map, a graticule with intervals matched to scale, a locator inset of 20–30% of the parent axes (never more than 30%), and one shared legend per plate when classes are identical. See `references/map-furniture.md`.
 9. **Compose multi-region plates.** Use identical extent, projection parameters, class breaks and palette across panels; one shared legend; panel letters per `scientific-layout`. If panels deliberately use different scales, state "scale varies" and put a scale bar on each panel.
-10. **Render, inspect, record.** Save with `gsvi.render.save_figure(...)` so the `.meta.json` and `.qa.json` sidecars are written. Open the PNG at final print size, check greyscale and deuteranopia, then run the QA command. A code inspection alone is not acceptance.
+10. **Render, inspect, record.** Save with `session.save(...)` so the
+    `.meta.json`, `.qa.json` and `.design-qa.json` sidecars are written. Open
+    the PNG at final print size, check greyscale and deuteranopia, then run
+    `gsvi qa` and `gsvi design audit`. A code inspection alone is not
+    acceptance.
 
 A complete synthetic map (no network access):
 
 ```python
-import matplotlib.pyplot as plt
 import cartopy.crs as ccrs
 from gsvi import cartography as gc
 from gsvi.data import synth_precip_field, synthetic_geography
-from gsvi.palettes import get_palette, to_cmap
-from gsvi.presets import rc_context
-from gsvi.render import save_figure
+from gsvi.design import DesignSession
 
 geo = synthetic_geography()                 # fictional island, provinces, rivers, lakes
 lon, lat, precip, field_meta = synth_precip_field()   # synthetic field, mm yr-1
-river = get_palette("gsvi-glacier").colors[4]
 # Every synthetic map carries a visible note, not only a sidecar field.
 NOTE = "Synthetic geography for method demonstration; not a real place."
 
@@ -76,37 +93,37 @@ projection = ccrs.AlbersEqualArea(
     standard_parallels=(41.7, 48.3),        # one-sixth inset from 40°N and 50°N
 )
 
-with rc_context("cartography"):
-    fig = plt.figure(figsize=(183 / 25.4, 120 / 25.4))
+with DesignSession("cartography", level="strict") as session:
+    tokens = session.tokens
+    fig = session.figure()
     ax = fig.add_subplot(1, 1, 1, projection=projection)
     ax.set_extent([0, 10, 40, 50], crs=ccrs.PlateCarree())
-    ax.set_facecolor("#dce8ee")             # preset water
+    ax.set_facecolor(tokens.map["water"])
     ax.add_geometries([geo["land"]], ccrs.PlateCarree(),
-                      facecolor="#f2efe9", edgecolor="#8c8c8c",
+                      facecolor=tokens.map["land"],
+                      edgecolor=tokens.map["boundary"],
                       linewidth=0.6, zorder=1)
     ax.add_geometries([p["geometry"] for p in geo["provinces"]],
                       ccrs.PlateCarree(), facecolor="none",
-                      edgecolor="#8c8c8c", linewidth=0.4, zorder=2)
+                      edgecolor=tokens.map["boundary"], linewidth=0.4, zorder=2)
     ax.add_geometries(geo["rivers"], ccrs.PlateCarree(), facecolor="none",
-                      edgecolor=river, linewidth=0.5, zorder=2.5)
+                      edgecolor=tokens.map["highlight"], linewidth=0.5, zorder=2.5)
     mesh = ax.pcolormesh(lon, lat, precip, transform=ccrs.PlateCarree(),
-                         cmap=to_cmap("gsvi-monsoon"), shading="auto",
+                         cmap=tokens.role_cmap("sequential"), shading="auto",
                          alpha=0.75, zorder=3)
-    fig.colorbar(mesh, ax=ax, shrink=0.72, pad=0.02,
-                 label=r"Annual precipitation (mm yr$^{-1}$)")
+    session.colorbar(fig, mesh, ax, label=r"Annual precipitation (mm yr$^{-1}$)")
     gl = ax.gridlines(draw_labels=True, xlocs=range(0, 11, 2),
                       ylocs=range(40, 51, 2), linewidth=0.3,
-                      color="#bdbdbd", linestyle="--")
+                      color=tokens.map["graticule"], linestyle="--")
     gl.top_labels = False
     gl.right_labels = False
     gc.scale_bar(ax, length_km=200, location=(0.06, 0.05))  # approximate; conic scale varies
     # No north arrow: Albers convergence is ~7° across this 10° sheet;
     # the graticule carries orientation. See references/map-furniture.md.
     ax.text(0.06, 0.13, NOTE, transform=ax.transAxes, ha="left", va="bottom",
-            fontsize=6.5, color="#4d4d4d")   # lower-left ocean, above the bar
-    save_figure(
-        fig, "out/island_precip.png", preset="cartography",
-        formats=("png", "pdf"),
+            fontsize=6.5, color=tokens.ink["secondary"])
+    session.save(
+        fig, "out/island_precip", formats=("png", "pdf"),
         meta={"title": "Synthetic island annual precipitation",
               "scale": "bar approximate; conic scale varies across the sheet",
               "data": {"synthetic": True, "generator": "synth_precip_field",

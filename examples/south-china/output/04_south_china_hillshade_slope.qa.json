@@ -7,7 +7,7 @@
     "not_run": 0
   },
   "context": {
-    "script": "examples/south-china/examples/south-china/04_south_china_hillshade_slope.py",
+    "script": "examples/south-china/04_south_china_hillshade_slope.py",
     "figure": "examples/south-china/output/04_south_china_hillshade_slope",
     "title": "华南地形：光照、坡度与坡向（真实 DEM）",
     "preset": "cartography",
@@ -628,5 +628,5 @@
       "required": true
     }
   ],
-  "generated_at": "2026-12-06T07:11:05+00:00"
+  "generated_at": "2026-12-08T06:35:50+00:00"
 }

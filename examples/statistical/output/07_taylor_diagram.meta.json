@@ -35,6 +35,7 @@
   "qa": "examples/statistical/output/07_taylor_diagram.qa.json",
   "scientific_qa": null,
   "visual_qa": "examples/statistical/output/07_taylor_diagram.visual-qa.json",
+  "design_qa": null,
   "meta": {
     "title": "Model-observation agreement",
     "subject": "Taylor diagram comparing four models with observations",
@@ -63,5 +64,5 @@
       "xarray": "2026.12.0"
     }
   },
-  "generated_at": "2026-12-05T11:07:25+00:00"
+  "generated_at": "2026-12-08T06:36:30+00:00"
 }

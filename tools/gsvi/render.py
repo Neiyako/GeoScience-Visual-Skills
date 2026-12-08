@@ -5,7 +5,7 @@ import json
 import platform
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any, Callable, Mapping, Sequence
 
 from .paths import ROOT
 from .presets import Preset, load_preset
@@ -56,27 +56,39 @@ def _qa_bundle(
     *,
     scientific_checks: Sequence[Check] | None = None,
     scientific_context: Mapping[str, Any] | None = None,
-) -> tuple[dict[str, Any], dict[str, Any] | None, dict[str, Any], dict[str, str | None]]:
-    """Write scientific-qa, visual-qa and the backward-compatible combined qa."""
+    design_checks: Sequence[Check] | None = None,
+    design_context: Mapping[str, Any] | None = None,
+) -> tuple[dict[str, Any], dict[str, Any] | None, dict[str, Any],
+           dict[str, Any] | None, dict[str, str | None]]:
+    """Write scientific-qa, visual-qa, design-qa and the combined qa report."""
     scientific = list(scientific_checks or [])
     visual = [c for c in checks if c.category in ("visual", "output")]
-    combined_checks = list(checks) + scientific
+    design = list(design_checks or [])
+    combined_checks = list(checks) + scientific + design
     scientific_report = (
         aggregate(scientific, dict(scientific_context or context))
         if scientific else None
     )
     visual_report = aggregate(visual, context)
+    design_report = (
+        aggregate(design, dict(design_context or context))
+        if design else None
+    )
     combined_report = aggregate(combined_checks, context)
     paths: dict[str, str | None] = {
         "qa": _relative(write_report(combined_report, stem.with_suffix(".qa.json"))),
         "visual": _relative(write_report(visual_report,
                                          stem.with_suffix(".visual-qa.json"))),
         "scientific": None,
+        "design": None,
     }
     if scientific_report is not None:
         paths["scientific"] = _relative(write_report(
             scientific_report, stem.with_suffix(".scientific-qa.json")))
-    return combined_report, scientific_report, visual_report, paths
+    if design_report is not None:
+        paths["design"] = _relative(write_report(
+            design_report, stem.with_suffix(".design-qa.json")))
+    return combined_report, scientific_report, visual_report, design_report, paths
 
 
 def _metadata(preset: Preset, meta: Mapping[str, Any], dpi: int) -> dict[str, str]:
@@ -106,6 +118,9 @@ def save_figure(
     scientific_checks: Sequence[Check] | None = None,
     scientific_context: Mapping[str, Any] | None = None,
     journal: str | None = None,
+    design_checks: Sequence[Check] | None = None,
+    design_auditor: Callable[[Sequence[Path]], Sequence[Check]] | None = None,
+    design_context: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Save one figure in one or more formats, then inspect the output.
 
@@ -148,6 +163,7 @@ def save_figure(
     qa_report = None
     scientific_report = None
     visual_report = None
+    design_report = None
     qa_paths: dict[str, str | None] = {}
     if run_qa:
         journal = journal or (str(meta.get("journal")) if meta.get("journal") else None)
@@ -171,6 +187,16 @@ def save_figure(
         width_mm = float(fig.get_size_inches()[0]) * 25.4
         checks += inspect_journal_conformance(
             journal=journal, width_mm=width_mm, dpi=dpi, formats=formats)
+        design = list(design_checks or [])
+        if design_auditor is not None:
+            try:
+                design += list(design_auditor(files))
+            except Exception as exc:
+                design.append(check(
+                    "design.auditor_error", "design", None,
+                    f"design auditor failed: {type(exc).__name__}: {exc}",
+                    evidence={"error": f"{type(exc).__name__}: {exc}"},
+                ))
         context = {
             "script": _relative(Path(meta.get("script", ""))) if meta.get("script") else "",
             "figure": _relative(stem),
@@ -189,10 +215,12 @@ def save_figure(
             "data": meta.get("data", {}),
             **dict(scientific_context or {}),
         }
-        qa_report, scientific_report, visual_report, qa_paths = _qa_bundle(
+        qa_report, scientific_report, visual_report, design_report, qa_paths = _qa_bundle(
             checks, stem, context,
             scientific_checks=scientific_checks,
             scientific_context=scientific_ctx,
+            design_checks=design,
+            design_context=design_context,
         )
 
     files_mm: dict[str, dict[str, float]] = {}
@@ -242,6 +270,7 @@ def save_figure(
         "qa": qa_paths.get("qa"),
         "scientific_qa": qa_paths.get("scientific"),
         "visual_qa": qa_paths.get("visual"),
+        "design_qa": qa_paths.get("design"),
         "meta": meta,
         "environment": {
             "python": platform.python_version(),
@@ -249,6 +278,13 @@ def save_figure(
         },
         "generated_at": _stamp(),
     }
+    if design_report is not None:
+        sidecar["design"] = {
+            **dict(design_context or {}),
+            "verdict": design_report.get("verdict", "NOT_RUN"),
+            "counts": design_report.get("counts", {}),
+            "check_ids": [row["id"] for row in design_report.get("checks", [])],
+        }
     (stem.with_suffix(".meta.json")).write_text(
         json.dumps(sidecar, indent=2, ensure_ascii=False, default=str) + "\n",
         encoding="utf-8",
@@ -262,6 +298,7 @@ def save_figure(
         "qa": qa_report,
         "scientific_qa": scientific_report,
         "visual_qa": visual_report,
+        "design_qa": design_report,
         "meta": sidecar,
     }
 
@@ -344,6 +381,7 @@ def save_image(
     report = None
     scientific_report = None
     visual_report = None
+    design_report = None
     qa_paths: dict[str, str | None] = {}
     if run_qa:
         journal = journal or (str(meta.get("journal")) if meta.get("journal") else None)
@@ -360,7 +398,7 @@ def save_image(
             "figure": _relative(path), "dpi": dpi,
             "meta": meta, **dict(scientific_context or {}),
         }
-        report, scientific_report, visual_report, qa_paths = _qa_bundle(
+        report, scientific_report, visual_report, design_report, qa_paths = _qa_bundle(
             checks, stem, context,
             scientific_checks=scientific_checks,
             scientific_context=scientific_ctx,
@@ -373,6 +411,7 @@ def save_image(
                "qa": qa_paths.get("qa"),
                "scientific_qa": qa_paths.get("scientific"),
                "visual_qa": qa_paths.get("visual"),
+               "design_qa": qa_paths.get("design"),
                "meta": meta,
                "environment": {
                    "python": platform.python_version(),
@@ -384,7 +423,8 @@ def save_image(
         encoding="utf-8",
     )
     return {"file": str(path), "qa": report,
-            "scientific_qa": scientific_report, "visual_qa": visual_report}
+            "scientific_qa": scientific_report, "visual_qa": visual_report,
+            "design_qa": design_report}
 
 
 def save_pyvista(

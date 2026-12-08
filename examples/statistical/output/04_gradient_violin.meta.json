@@ -41,6 +41,7 @@
   "qa": "examples/statistical/output/04_gradient_violin.qa.json",
   "scientific_qa": null,
   "visual_qa": "examples/statistical/output/04_gradient_violin.visual-qa.json",
+  "design_qa": null,
   "meta": {
     "title": "Distribution shift across treatment groups",
     "subject": "raincloud comparison: gradient violins, 1.5-IQR box, median marker and deterministic jittered observations",
@@ -79,5 +80,5 @@
       "xarray": "2026.12.0"
     }
   },
-  "generated_at": "2026-12-05T11:07:19+00:00"
+  "generated_at": "2026-12-08T06:36:23+00:00"
 }

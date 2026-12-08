@@ -58,8 +58,9 @@ Additional rules:
   reads as an accident, not a hierarchy.
 - The preferred pair is Comic Sans MS + Xiaolai in every preset; do not demote
   either face to a fallback because a figure looks informal. A venue that
-  explicitly forbids informal faces is the only reason to switch back, and the
-  switch is a preset/theme change recorded in the sidecar.
+  explicitly forbids informal faces requires an explicit user request for another
+  primary face, recorded as a STANDARD exception or CUSTOM tokens; a preset/theme
+  change alone does not change the fixed primary face.
 - Use the preset's pairing; do not mix a serif Latin face with a sans CJK face
   to "make the Chinese clearer".
 - If a journal mandates one face, change the preset through the contribution

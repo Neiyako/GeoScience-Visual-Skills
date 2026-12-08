@@ -13,6 +13,15 @@ lettering and captions. One plate uses one preset, one font theme, one
 panel-letter convention and one colour registry. All examples use deterministic
 synthetic data from `gsvi.data`; the island is fictional and nothing is downloaded.
 
+**One plate is one design session.** A multi-panel plate must be rendered inside
+one `DesignSession`, so every panel inherits the same token fingerprint,
+palette roles, fonts, background and panel-letter style. Mixing presets,
+switching rc mid-plate, or saving each panel with a separate legacy
+`save_figure` call breaks cross-figure consistency and is a design failure even
+when each panel looks acceptable alone. `DesignSession.panel_labels()` writes
+the token letter size/weight/position; the auditor checks the actual text
+objects, not only the helper call.
+
 ## When to use
 
 Use this skill when the job is:
@@ -46,24 +55,24 @@ Do not use it for chart selection (`statistical-charts`), CRS/map furniture
 5. **Add labels.** Use `gsvi.style.panel_labels`; reading order left to right, top
    to bottom; caption order matches.
 6. **Write the caption.** Seven-field order; include the synthetic-data note.
-7. **Render.** Use `gsvi.render.save_figure` with `formats=("png", "pdf")`.
-8. **Run QA.** Open the PNG at final width, run `gsvi qa`, check greyscale and
-   deuteranopia; iterate at most three rounds.
+7. **Render inside one DesignSession.** Create the plate with
+   `session.subplots(...)` and save with `session.save(..., formats=("png", "pdf"))`.
+   The session applies the token rc to every panel and audits the plate as one
+   artifact set.
+8. **Run QA and the design audit.** Open the PNG at final width, run `gsvi qa`
+   and `gsvi design audit`, check greyscale and deuteranopia; iterate at most
+   three rounds.
 
 ```python
-import matplotlib.pyplot as plt
 from gsvi.data import experiment_groups
-from gsvi.palettes import get_palette
-from gsvi.presets import matplotlib_rc
-from gsvi.style import subplots, panel_labels
-from gsvi.render import save_figure
+from gsvi.design import DesignSession
 
 df = experiment_groups(n_per=60, seed=101)
 groups = ["Control", "Treatment A", "Treatment B"]
-colors = get_palette("okabe-ito").colors
 
-with plt.rc_context(matplotlib_rc("nature")):
-    fig, axes = subplots("nature", 2, 2, width_mm=183, height_mm=160)
+with DesignSession("nature", level="strict", width_mm=183, height_mm=160) as session:
+    colors = session.tokens.categorical_colors
+    fig, axes = session.subplots(2, 2)
     for ax, group, color in zip(axes.ravel(), groups, colors):
         values = df.loc[df["group"] == group, "response"]
         ax.hist(values, bins=14, color=color, edgecolor="white", linewidth=0.4)
@@ -77,12 +86,13 @@ with plt.rc_context(matplotlib_rc("nature")):
     ax.set_xlabel("Covariate (years)")
     ax.set_ylabel("Response (score points)")
     ax.legend(frameon=False)
-    panel_labels(fig, axes.ravel(), "nature", labels=list("abcd"))
-    save_figure(fig, "out/fig2_2x2.png", preset="nature",
-                formats=("png", "pdf"),
-                meta={"title": "Two-by-two comparison",
-                      "data": {"synthetic": True, "generator": "experiment_groups",
-                               "seed": 101}})
+    session.panel_labels(fig, axes.ravel(), labels=list("abcd"))
+    result = session.save(
+        fig, "out/fig2_2x2", formats=("png", "pdf"),
+        meta={"title": "Two-by-two comparison",
+              "data": {"synthetic": True, "generator": "experiment_groups",
+                       "seed": 101}})
+print(result["design_qa"]["verdict"])
 ```
 
 ## Decision rules
@@ -166,12 +176,14 @@ unless the content is a compact sparkline row. Full arithmetic is in
   Sans MS Latin and Xiaolai (小赖字体) CJK; Arial, Times New Roman, Source Han
   Sans/Serif, Noto CJK, Songti, STHeiti and PingFang are glyph/platform
   fallbacks. Math uses STIX (DejaVu Sans for `comic`). A venue that explicitly
-  forbids informal faces is the only reason to switch the stack back, and the
-  switch is recorded as a preset deviation.
-- Set type through `matplotlib_rc`; never assign a different `fontfamily` inside
-  one panel.
-- Final print sizes: panel letter 10–12 pt bold; title 9–12 pt bold; axis title
-  and colorbar label 8–9 pt; ticks and legend 7–8 pt; 6 pt absolute floor.
+  forbids informal faces requires an explicit user request for another primary
+  face, recorded as a STANDARD exception or CUSTOM tokens; switching the preset
+  alone does not change the fixed primary faces.
+- Set type through the `DesignSession` token rc (`expected_rc`); never assign a
+  different `fontfamily` inside one panel.
+- Final print sizes come from the preset; panel letters must stay in the
+  Constitution's 9–14 pt range and use the token weight/position. The absolute
+  floor is 6 pt, and below 4.5 pt is a failure.
 - Design at final width. Shrinking a 183 mm plate to 89 mm breaks the size floor
   and the line weights.
 
@@ -233,16 +245,17 @@ decisions apply.
 
 | Job | API |
 |---|---|
-| Plate with the preset's physical size | `gsvi.style.figure`, `gsvi.style.subplots` |
-| Preset rcParams | `gsvi.presets.matplotlib_rc`, `gsvi.presets.rc_context` |
-| Panel letters | `gsvi.style.panel_labels` |
-| Preset-styled colorbar | `gsvi.style.add_colorbar` |
+| Plate with the preset's physical size | `gsvi.design.DesignSession(width_mm=..., height_mm=...)` |
+| Preset rcParams | `gsvi.design.DesignTokens.expected_rc`, `DesignSession.subplots` |
+| Panel letters | `gsvi.design.DesignSession.panel_labels` |
+| Preset-styled colorbar | `gsvi.design.DesignSession.colorbar` |
 | Partial frame | `gsvi.style.despine` |
 | Cartopy map panel | `gsvi.style.style_geoaxes` |
 | Study-area box | `gsvi.cartography.study_area_box` |
 | Real-data locator inset (cached only) | `gsvi.cartography.add_locator_inset` |
 | Spanning cells and row ratios | `matplotlib.gridspec.GridSpec` |
-| Save with sidecars | `gsvi.render.save_figure` |
+| Save with sidecars | `gsvi.design.DesignSession.save` |
+| Design compliance report | `gsvi.design.audit_artifacts`, `gsvi design audit` |
 | QA checks and verdicts | `gsvi.qa`, `gsvi.qa.report` |
 | Palettes by role | `gsvi.palettes.get_palette`, `to_cmap`, `subset_palette` |
 
@@ -255,10 +268,12 @@ decisions apply.
 
 ## Quality gates
 
-`save_figure` writes a `.qa.json` sidecar with the project verdicts: `PASS`,
-`CONDITIONAL_PASS`, `FAIL`, `INSUFFICIENT_EVIDENCE`, `NOT_RUN`. `NOT_RUN` is not
-a pass; `FAIL` blocks release; `CONDITIONAL_PASS` ships only with the written
-reason.
+`DesignSession.save` writes the `.qa.json`, `.visual-qa.json`,
+`.scientific-qa.json` (when supplied) and `.design-qa.json` sidecars. The
+verdict vocabulary is `PASS`, `CONDITIONAL_PASS`, `FAIL`,
+`INSUFFICIENT_EVIDENCE`, `NOT_RUN`; the design verdict is separate and a
+check-level `not_run` is never a pass. `FAIL` blocks release;
+`CONDITIONAL_PASS` ships only with the written reason.
 
 | Gate | Pass condition | Evidence |
 |---|---|---|
@@ -266,8 +281,8 @@ reason.
 | Shared scales | Same variable/unit/range share; different ones do not | Limits, colorbar labels, caption |
 | Colorbar | One per variable per group; units on every bar | `scientific.colorbar_label` |
 | Axis labels | Every numeric axis has a label with units | `scientific.axis_labels` |
-| Panel labels | One convention; every data panel lettered; caption matches | Figure versus caption |
-| Fonts | One preset/family; no manual switch | `matplotlib_rc`, `font-check` |
+| Panel labels | One convention; every data panel lettered; caption matches | `design.panel_labels` plus figure/caption |
+| Fonts | One preset/family; no manual switch | `design.font_actual_file`, `font-check` |
 | Font floor | No text below 4.5 pt; no warning below 6 pt | `visual.min_font_size`, `visual.small_font_warning` |
 | Text safety | No severe overlap; all text inside canvas | `visual.text_overlap`, `figure.text_inside_canvas` |
 | Output | 300 dpi minimum; PDF fonts embedded; page and raster size match | `output.dpi_expected`, `output.pdf_fonts_embedded`, `output.pdf_page_size`, `output.dimensions` |

@@ -35,6 +35,7 @@
   "qa": "examples/statistical/output/03_gradient_scatter.qa.json",
   "scientific_qa": null,
   "visual_qa": "examples/statistical/output/03_gradient_scatter.visual-qa.json",
+  "design_qa": null,
   "meta": {
     "title": "Dose-response with residuals",
     "subject": "Synthetic dose-response; residual-coded scatter",
@@ -64,5 +65,5 @@
       "xarray": "2026.12.0"
     }
   },
-  "generated_at": "2026-12-05T11:07:17+00:00"
+  "generated_at": "2026-12-08T06:36:21+00:00"
 }

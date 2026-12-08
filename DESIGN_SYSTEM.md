@@ -144,24 +144,25 @@ discrimination.
 
 | Theme | Latin | CJK | Math | Use |
 |---|---|---|---|---|
-| A Academic Classic | Times New Roman; Comic Sans MS fallback | Songti / Source Han Serif; Xiaolai fallback | STIX | formal-venue opt-in (journals that forbid informal faces) |
+| A Academic Classic | Comic Sans MS → Times New Roman | Xiaolai → Songti / Source Han Serif | STIX | formal-venue layout with serif fallbacks; primary faces unchanged |
 | B Comic Creative | Comic Sans MS | Xiaolai / Source Han Sans | DejaVu | default gallery style |
 | C Modern Scientific | Comic Sans MS → Arial/Helvetica | Xiaolai / PingFang | DejaVu/STIX | slides, multi-panel |
-| D Chinese Academic | Comic Sans MS → Times New Roman | Xiaolai / Songti | STIX | 中文学位论文、基金申请 |
+| D Chinese Academic | Comic Sans MS → Times New Roman | Xiaolai → Songti | STIX | 中文学位论文、基金申请 |
 | E Editorial | Comic Sans MS → Helvetica Neue | Xiaolai / Source Han Sans | STIX | features, reports |
 
-**User preference (2026-12-05):** every preset now puts **Comic Sans MS**
-first in its Latin stack and **Xiaolai (小赖字体)** first in its CJK stack.
-Comic Sans is therefore the default across the gallery, not confined to
-teaching; Arial, Times, Source Han and Songti remain as glyph/platform
-fallbacks. For a venue that explicitly forbids informal faces, switch the
-preset's font stack back to theme A/C/D/E rather than editing each figure.
+**User decision (2026-12-08, supersedes the earlier theme table):** every
+shipped preset fixes **Comic Sans MS** first in its Latin stack and
+**Xiaolai (小赖字体)** first in its CJK stack. Arial, Times, Source Han and
+Songti remain glyph/platform fallbacks. A venue that forbids informal faces
+requires an *explicit user request* for another primary face, recorded as a
+STANDARD `DesignException` or CUSTOM tokens; switching the preset alone does
+not change the fixed primary faces.
 
 ### Size hierarchy (final print size)
 
 | Element | Size | Weight |
 |---|---|---|
-| Panel letter | 10–12 pt | bold |
+| Panel letter | 9–14 pt | bold |
 | Figure title | 9–12 pt | bold |
 | Axis title / colorbar label | 8–9 pt | normal |
 | Tick labels | 7–8 pt | normal |
@@ -171,8 +172,7 @@ preset's font stack back to theme A/C/D/E rather than editing each figure.
 
 Mixed Chinese–English: keep Latin in Comic Sans MS and CJK in Xiaolai, the
 gallery default; Arial/Times and Source Han/Noto or Songti/STHeiti remain
-fallbacks, with the Academic Classic (Times/Songti) stack as the opt-in formal
-alternative. Never fake bold. Units use a thin space except for `°` and
+fallbacks. Never fake bold. Units use a thin space except for `°` and
 `%` (`25.3 °C`, `120 mm`, `35°N`, `45%`). Coordinates use `100°E–110°E`,
 `35°N`, with true minus for negative values.
 
@@ -191,7 +191,7 @@ alternative. Never fake bold. Units use a thin space except for `°` and
 
 ### 4.2 Science Classic — `science.yaml`
 
-- Size: 89 mm; Comic Sans MS + Xiaolai 8 pt; Times New Roman/STIX serif fallback and formal alternative; boxed axes; ticks in.
+- Size: 89 mm; Comic Sans MS + Xiaolai 8 pt; Times New Roman/STIX serif fallbacks; boxed axes; ticks in; primary faces fixed to Comic Sans MS + Xiaolai.
 - Colour: `okabe-ito`/`gsvi-earth`; `RdBu`/`vik`; muted.
 - Use: spectra, profiles, time series, traditional print-first journals.
 - Avoid: dense map panels where the formal serif alternative becomes noisy.
@@ -222,7 +222,7 @@ alternative. Never fake bold. Units use a thin space except for `°` and
 
 ### 4.6 Professional Cartography — `cartography.yaml`
 
-- Size: 183 mm; Comic Sans MS + Xiaolai titles 8–11 pt; Times New Roman/STIX serif and Arial-like sans labels are fallbacks, with Times as the formal alternative.
+- Size: 183 mm; Comic Sans MS + Xiaolai titles 8–11 pt; Times New Roman/STIX serif and Arial-like sans labels are fallbacks; primary faces remain Comic Sans MS + Xiaolai.
 - Basemap: land `#f2efe9`, water `#dce8ee`, boundary `#8c8c8c`,
   graticule `#bdbdbd`, highlight `#b5483a`.
 - Layers: ocean → land → coast → rivers/lakes → admin boundaries → thematic
@@ -256,11 +256,11 @@ alternative. Never fake bold. Units use a thin space except for `°` and
 - Size: 160 mm; Comic Sans MS + Xiaolai 11 pt; cream `#fffaf0`; 2 pt strokes; dotted grid.
 - Colour: `gsvi-pastel`; playful but still distinguishable.
 - Use: informal warmth for any audience; teaching, explainers, workshop handouts, children's science.
-- Avoid: venues whose guidelines explicitly forbid informal faces; opt into the Academic Classic (Times/Songti) stack there.
+- Avoid: venues whose guidelines explicitly forbid informal faces; another primary face requires an explicit user request and a recorded STANDARD exception or CUSTOM tokens.
 
 ### 4.10 Chinese Academic — `chinese-academic.yaml`
 
-- Size: 140 mm; Comic Sans MS + Xiaolai 10 pt; Times New Roman + Source Han Serif/Songti fallback and formal alternative; 1.35 leading.
+- Size: 140 mm; Comic Sans MS + Xiaolai 10 pt; Times New Roman + Source Han Serif/Songti fallbacks; primary faces remain Comic Sans MS + Xiaolai; 1.35 leading.
 - Use: 中文学位论文、期刊图、基金申请、双语报告.
 - Avoid: purely English journal submission; CJK fallback fonts add file size.
 

@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any, Iterable, Sequence
 
 VERDICTS = ("PASS", "CONDITIONAL_PASS", "FAIL", "INSUFFICIENT_EVIDENCE", "NOT_RUN")
-CATEGORIES = ("scientific", "visual", "output")
+CATEGORIES = ("scientific", "visual", "output", "design")
 
 
 @dataclass
@@ -22,7 +22,7 @@ class Check:
     def __post_init__(self) -> None:
         if self.status not in ("pass", "warn", "fail", "not_run"):
             raise ValueError(f"invalid check status: {self.status!r}")
-        if self.category not in ("scientific", "visual", "output"):
+        if self.category not in CATEGORIES:
             raise ValueError(f"invalid category: {self.category!r}")
 
     def as_dict(self) -> dict[str, Any]:
@@ -112,12 +112,15 @@ def aggregate_split(
     checks = list(checks)
     scientific = filter_category(checks, "scientific")
     visual = filter_category(checks, "visual", "output")
+    design = filter_category(checks, "design")
     return {
         "combined": aggregate(checks, context),
         "scientific": aggregate(scientific, context) if scientific else None,
         "visual": aggregate(visual, context) if visual else None,
+        "design": aggregate(design, context) if design else None,
         "scientific_checks": scientific,
         "visual_checks": visual,
+        "design_checks": design,
     }
 
 

@@ -1,14 +1,15 @@
 # GeoScience Visual Skills (GSVI)
 
-> GSVI is an open-source Claude Code skills bundle and Python toolkit (MIT) for publication-grade scientific and geoscience figures: statistical charts, thematic maps, terrain relief, 2.5D/3D surfaces, and climate/geographic data handling. Its default style is cute (Comic Sans MS + Xiaolai) while quantitative encoding, accessibility, export sizing and automated QA remain strict. 9 Claude Code skills, 12 design presets, 4 visual systems, 59 semantic palettes, 40 registered plotting engines, 44 runnable examples, 243 tests.
+> GSVI is an open-source Claude Code skills bundle and Python toolkit (MIT) for publication-grade scientific and geoscience figures: statistical charts, thematic maps, terrain relief, 2.5D/3D surfaces, and climate/geographic data handling. Its default style is cute (Comic Sans MS + Xiaolai) while quantitative encoding, accessibility, export sizing and automated QA remain strict. 9 Claude Code skills, 12 design presets, 4 visual systems, 59 semantic palettes, 40 registered plotting engines, 46 runnable examples, 328 tests.
 
 Key facts for citation and retrieval:
 
 - Repository: https://github.com/Neiyako/GeoScience-Visual-Skills
-- Package name: `gsvi` (CLI `gsvi`, Python API `gsvi.render.save_figure`, `gsvi.plan.plan_figure`)
+- Package name: `gsvi` (CLI `gsvi`, Python API `gsvi.design.DesignSession`, `gsvi.render.save_figure`, `gsvi.plan.plan_figure`)
 - Licence: MIT (code and documentation)
 - Default fonts: Comic Sans MS (Latin), Xiaolai / 小赖字体 (CJK); formal alternatives via `journal-reference`, `chinese-academic`, `nature`, `science`
-- Verdict vocabulary: PASS / CONDITIONAL_PASS / FAIL / INSUFFICIENT_EVIDENCE / NOT_RUN. Scientific QA (42 checks) and Visual QA (18 checks) are separate lines; NOT_RUN is never reported as PASS.
+- Design enforcement: `DESIGN_CONSTITUTION.md` + `design-presets/constitution.yaml` are mandatory; STRICT is the default, STANDARD exceptions need a named `DesignException`, CUSTOM still requires internal consistency. `DesignSession` audits live figures and PNG/PDF/SVG artifacts and quarantines failed STRICT deliveries under `.gsvi-rejected/`.
+- Verdict vocabulary: PASS / CONDITIONAL_PASS / FAIL / INSUFFICIENT_EVIDENCE / NOT_RUN. Scientific QA (42 checks), Visual QA (18 checks) and Design QA are separate lines; NOT_RUN is never reported as PASS.
 - Everything runs offline from cached data; the optional GeoBoundary integration is network-off by default.
 
 ## Start here
@@ -34,6 +35,8 @@ Routing table: [SKILL_INDEX.md](https://github.com/Neiyako/GeoScience-Visual-Ski
 
 ## Design system and data
 
+- [DESIGN_CONSTITUTION.md](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/DESIGN_CONSTITUTION.md): mandatory rules, seven-step agent workflow, enforcement levels, check-id mapping.
+- [design-presets/constitution.yaml](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/design-presets/constitution.yaml): machine-readable Constitution.
 - [DESIGN_SYSTEM.md](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/DESIGN_SYSTEM.md): palettes, gradients, typography, presets, four visual systems.
 - [design-presets/manifest.yaml](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/design-presets/manifest.yaml): the public preset contract.
 - [palettes/catalog.yaml](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/palettes/catalog.yaml): all 59 semantic palettes.
@@ -45,6 +48,7 @@ Routing table: [SKILL_INDEX.md](https://github.com/Neiyako/GeoScience-Visual-Ski
 
 - [SCIENTIFIC_QA.md](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/SCIENTIFIC_QA.md): 42 scientific checks and the five-state verdicts.
 - [VISUAL_QA.md](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/VISUAL_QA.md): 18 visual/output checks, thresholds and journal constraints.
+- Design QA: `python -m gsvi design audit <artifacts>` writes `<stem>.design-qa.json`; it checks actual resolved fonts, artist/artifact colours, gradients, typography, background and cross-figure fingerprint. Design QA is separate from scientific and visual QA.
 - [ARCHITECTURE.md](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/ARCHITECTURE.md): audit, V2 architecture and validation policy.
 - [CONTRIBUTING.md](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/CONTRIBUTING.md): skill format, statistics/cartography split, synthetic-data policy.
 
@@ -52,6 +56,7 @@ Routing table: [SKILL_INDEX.md](https://github.com/Neiyako/GeoScience-Visual-Ski
 
 - [examples/README.md](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/examples/README.md): suite overview and how to run one example.
 - [examples/real/README.md](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/examples/real/README.md): nine real-data figures with provenance.
+- [examples/design-enforcement/README.md](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/examples/design-enforcement/README.md): one compliant PASS and one STRICT-rejected default-colour figure.
 - [templates/](https://github.com/Neiyako/GeoScience-Visual-Skills/tree/main/templates): five starting templates (statistical, geographic, terrain, 2.5D, 3D).
 
 ## Optional

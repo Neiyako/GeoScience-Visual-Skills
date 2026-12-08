@@ -1,0 +1,159 @@
+schema: gsvi-design-constitution/1
+version: "1.0"
+status: mandatory
+default_enforcement: strict
+amendment: >
+  This file is the machine-readable Design Constitution. DESIGN_CONSTITUTION.md
+  is the human-readable mirror. Edit both in one change, then run
+  `python -m gsvi design verify-presets` and the design test suite. A preset,
+  adapter or renderer that disagrees with this file is non-compliant even if it
+  produces a visually pleasant figure.
+
+fonts:
+  # User decision (2026-12-08): every figure uses Comic Sans MS for Latin and
+  # Xiaolai (小赖字体) for CJK unless the user explicitly requests another face.
+  # Agents may not choose a different face on their own. A user-requested face
+  # is a documented exception, never an agent preference.
+  fixed:
+    latin: Comic Sans MS
+    cjk: Xiaolai
+    policy: >
+      STRICT accepts only these two primary faces. Another face requires an
+      explicit user request, recorded as a design exception (STANDARD) or as a
+      custom token set (CUSTOM). Missing fixed fonts are a hard error in
+      STRICT; never substitute silently.
+  approved_latin:
+    - Comic Sans MS
+    - Comic Sans
+    - Arial
+    - Helvetica
+    - Helvetica Neue
+    - Times New Roman
+    - STIX Two Text
+    - DejaVu Sans
+    - DejaVu Serif
+  approved_cjk:
+    - Xiaolai
+    - Source Han Sans SC
+    - Source Han Serif SC
+    - Noto Sans CJK SC
+    - Noto Serif CJK SC
+    - PingFang SC
+    - STHeiti
+    - Songti SC
+    - STSong
+  approved_math:
+    - stix
+    - dejavusans
+  min_size_pt: 6.0
+  hard_min_size_pt: 4.5
+  max_distinct_sizes: 6
+  max_family_groups: 3
+  hierarchy_ratio_min: 1.25
+  weights:
+    - normal
+    - bold
+  title_weight: bold
+  panel_weight: bold
+  fallback:
+    mode: declared_chain
+    allow_silent: false
+    strict_requires_fixed_primary: true
+    standard_requires_justification: true
+    record_resolved_files: true
+
+palettes:
+  required_roles:
+    - categorical
+    - sequential
+    - diverging
+  role_kinds:
+    categorical:
+      - qualitative
+    sequential:
+      - sequential
+      - terrain
+    diverging:
+      - diverging
+    cyclic:
+      - cyclic
+    terrain:
+      - terrain
+    density:
+      - sequential
+      - density
+  prohibited_ids:
+    - jet
+    - rainbow
+    - gist_rainbow
+    - hsv
+    - turbo
+  max_qualitative_categories: 8
+  qualitative_interpolation: forbidden
+  catalog_overrides_require_declaration: true
+
+colors:
+  artist_tolerance_delta_e: 1.5
+  raster_tolerance_delta_e: 10.0
+  svg_tolerance_delta_e: 1.5
+  max_unapproved_artist_colors: 0
+  max_unapproved_ink_fraction_png: 0.05
+  allow_pure_white: true
+  allow_pure_black: false
+  required_tokens:
+    - figure.facecolor
+    - axes.facecolor
+    - axes.edgecolor
+    - axes.grid_color
+    - ink.primary
+    - ink.secondary
+
+gradients:
+  # `value` is the preset-level spelling of a data-driven gradient; the other
+  # three names are the conceptual taxonomy from DESIGN_SYSTEM.md.
+  taxonomy:
+    - value
+    - data
+    - within_mark
+    - decorative
+  require_cmap_membership: true
+  allow_qualitative_interpolation: false
+  min_stops: 2
+  stop_tolerance_delta_e: 3.0
+  required_presets: []
+
+layout:
+  min_ink_margin_mm: 1.0
+  panel_label:
+    position: [-0.10, 1.02]
+    weight: bold
+    min_pt: 9.0
+    max_pt: 14.0
+  axes_area_fraction: [0.25, 0.95]
+  background_required: true
+  legend_frame_matches_token: true
+
+consistency:
+  require_same_preset: true
+  require_same_fonts: true
+  require_same_palette_roles: true
+  require_same_typography: true
+  require_same_background: true
+
+enforcement:
+  strict:
+    allow_exceptions: false
+    require_verdict: PASS
+    block_on_not_run: true
+    auto_correct: true
+  standard:
+    allow_exceptions: true
+    require_justification: true
+    block_on_not_run: true
+    auto_correct: true
+  custom:
+    allow_custom_tokens: true
+    allow_exceptions: true
+    require_justification: true
+    require_internal_consistency: true
+    block_on_not_run: true

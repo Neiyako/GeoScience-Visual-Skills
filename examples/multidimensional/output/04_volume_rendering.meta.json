@@ -16,6 +16,7 @@
   "qa": "examples/multidimensional/output/04_volume_rendering.qa.json",
   "scientific_qa": null,
   "visual_qa": "examples/multidimensional/output/04_volume_rendering.visual-qa.json",
+  "design_qa": null,
   "meta": {
     "title": "Synthetic scalar field - volume rendering",
     "subject": "PyVista composite volume rendering; cividis; VE x1",
@@ -121,5 +122,5 @@
       "xarray": "2026.12.0"
     }
   },
-  "generated_at": "2026-12-05T11:07:02+00:00"
+  "generated_at": "2026-12-08T06:34:59+00:00"
 }

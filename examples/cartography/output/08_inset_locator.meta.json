@@ -35,6 +35,7 @@
   "qa": "examples/cartography/output/08_inset_locator.qa.json",
   "scientific_qa": null,
   "visual_qa": "examples/cartography/output/08_inset_locator.visual-qa.json",
+  "design_qa": null,
   "meta": {
     "title": "Study area and locator",
     "subject": "Study-area map with a synthetic locator inset",
@@ -84,5 +85,5 @@
       "xarray": "2026.12.0"
     }
   },
-  "generated_at": "2026-12-05T11:06:36+00:00"
+  "generated_at": "2026-12-08T06:34:22+00:00"
 }

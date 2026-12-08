@@ -13,7 +13,7 @@
 
 ![可爱风真实数据示例：华东气温地图，cute-style real-data example gallery](docs/images/hero.jpg)
 
-**9 个 Claude Code Skills · 12 套设计预设 · 4 套视觉系统 · 59 个语义色板 · 40 个引擎注册 · 44 个可执行示例 · 5 个模板 · 243 项测试**
+**9 个 Claude Code Skills · 12 套设计预设 · 4 套视觉系统 · 59 个语义色板 · 40 个引擎注册 · 46 个可执行示例 · 5 个模板 · 328 项测试**
 
 > V2 在不移除任何既有 preset、色板、示例或 skill 的前提下，新增独立的 **Scientific QA** 与 **Visual QA**、结构化 Figure Plan、地理/气候数据基础设施、引擎状态链与四套视觉系统路由。科学判定与视觉判定不再混为一谈；未运行的检查写 `NOT_RUN`，不写 `PASS`。
 
@@ -22,7 +22,7 @@
 - **默认就是可爱风**：12 套 preset 全部优先使用 **Comic Sans MS + Xiaolai（小赖字体）**；中文有手写温度，英文与数字保留 Comic Sans 的圆润感。
 - **`comic` preset 是完整方案**：奶油纸 `#fffaf0`、2 pt 描边、点状网格、`gsvi-pastel` 色板，适合教学、科普、组会与开源项目配图。
 - **可爱不等于不严谨**：定量编码、色板可访问性、最小字号、导出尺寸、结构 QA 与 dHash + SSIM 回归照常执行；可爱是视觉语言，不是降低标准的理由。
-- **正式场合可切换**：期刊或学位论文可用 `journal-reference`、`chinese-academic` 换回正式字体，同一套 figure plan 与 QA 流程不变。
+- **正式场合可切换版式**：期刊或学位论文可用 `journal-reference`、`chinese-academic` 的版式与色板；固定主字体仍是 Comic Sans MS + Xiaolai。若期刊明确要求其他字体，必须由用户显式提出，并记录为 STANDARD 例外或 CUSTOM tokens。
 
 ## 真实数据 × 可爱风展示
 
@@ -76,7 +76,7 @@ python3 -m venv .venv
 .venv/bin/python -m gsvi.cli env
 ```
 
-运行单元测试与全量门禁（当前基线：242 passed, 1 skipped）：
+运行单元测试与全量门禁（当前基线：327 passed, 1 skipped）：
 
 ```bash
 .venv/bin/python -m pytest -q
@@ -102,7 +102,7 @@ for f in examples/real/0*.py; do .venv/bin/python "$f"; done
 ```text
 把 https://github.com/Neiyako/GeoScience-Visual-Skills 部署到 ~/GeoScience-Visual-Skills：
 克隆后运行 python3 -m venv .venv && .venv/bin/pip install -e ".[dev,statistical,geographic,three-d]"，
-再运行 .venv/bin/python -m gsvi.cli env、.venv/bin/python -m pytest -q（应 242 passed, 1 skipped）、bash tests/run_all.sh，
+再运行 .venv/bin/python -m gsvi.cli env、.venv/bin/python -m pytest -q（应 327 passed, 1 skipped）、bash tests/run_all.sh，
 并用 .venv/bin/python -m gsvi.cli install-skills --target ~/.claude/skills 安装 9 个 Skills。
 同名 skill 先问我；不装 R/GMT/QGIS，不改全局配置，不把 NOT_RUN 当 PASS；
 最后报告安装路径、pytest 结果、skills 列表与门禁结论。
@@ -144,7 +144,8 @@ requirements/             core / statistical / geographic / 3d / dev
 
 ![59 个语义色板预览，59 semantic colour palettes preview](docs/images/palettes.jpg)
 
-- **字体**：默认走可爱风，preset 优先使用 **Comic Sans MS + Xiaolai（小赖字体）**；Arial / Times / Source Han / Songti 作为缺字回退。Matplotlib 使用具体字体列表实现逐字形回退，PDF 使用 Type 42 嵌入。`comic` 进一步提供奶油纸底色、粗描边、点状网格与 `gsvi-pastel` 色板；若期刊明确禁止非正式字体，可切换到 `journal-reference` 等正式主题。
+- **强制设计执行**：`DESIGN_CONSTITUTION.md` + `design-presets/constitution.yaml` 是强制规则；`gsvi.design.DesignSession` 负责加载 tokens、初始化适配器、审计实时图与 PNG/PDF/SVG 产物、修正安全项，并在 STRICT 失败时把产物移入 `.gsvi-rejected/`，交付路径不留文件。默认 `strict`；`standard` 需要具名 `DesignException`；`custom` 仍强制内部一致。设计 QA 是独立的第三份报告（`.design-qa.json`），不与科学/视觉 QA 合并。
+- **字体**：默认走可爱风，preset **固定使用** **Comic Sans MS + Xiaolai（小赖字体）**；Arial / Times / Source Han / Songti 作为缺字回退。Matplotlib 使用具体字体列表实现逐字形回退，PDF 使用 Type 42 嵌入。`comic` 进一步提供奶油纸底色、粗描边、点状网格与 `gsvi-pastel` 色板；若期刊明确禁止非正式字体，必须由用户显式要求其他字体，并记录为 STANDARD 例外或 CUSTOM tokens；切换 preset 本身不改变固定主字体。
 - **渐变**：`gsvi.gradients` 实现 bar、barh、hist、line、fill_between、polygon、violin、scatter 的渐变编码。渐变必须编码数据或标记自身数值；纯装饰渐变只用于背景与标题。
 - **用户参考色板**：`journal-soft`、`journal-muted`、`journal-earth`、`journal-pastel`（各 10–12 色）以及 2026 年新增的 `journal-nature`、`journal-science`、`journal-lancet`、`journal-nejm`、`journal-cell`、`journal-wong`、`journal-medical`、`journal-immunology`、`journal-diverging`、`journal-biomed-pastel`、`gradient-2026-*` 四组，以及 2026-12-08 转录的 `journal-spectrum` 九色定性组与 `journal-sky`/`journal-cobalt`/`journal-orchid`/`journal-blush`/`journal-ochre`/`journal-rose` 六套三段色阶，均来自用户提供的截图转录；分析结论如实标为 PASS / CONDITIONAL_PASS / FAIL，并给出推荐子集。**不是官方期刊色板，版权状态未知，再分发前需自行核实。**
 
@@ -159,9 +160,10 @@ requirements/             core / statistical / geographic / 3d / dev
 | `examples/excellent/` | 2×2 与 2×3 论文插图，展示跨 skill 组合 |
 | `examples/bad-practices/` | 图表与地图反例，以及逐条修正 |
 | `examples/real/` | 9 个真实数据示例：气温地图、气候面板、GISTEMP、CO₂、2.5D、坡度/坡向、3D、渐变统计 |
+| `examples/design-enforcement/` | 合规图通过设计审计；默认色图被 STRICT 拒绝且不交付文件 |
 | `templates/` | statistical / geographic / terrain / 2.5d / 3d 起始模板 |
 
-合成示例全部使用 `gsvi.data` 的确定性合成数据，无网络、无真实数据下载。每个输出都写 `.meta.json` 与 `.qa.json`，导出尺寸记录在 `files_mm`。
+合成示例全部使用 `gsvi.data` 的确定性合成数据，无网络、无真实数据下载。每个输出都写 `.meta.json` 与 `.qa.json`，导出尺寸记录在 `files_mm`；`design-enforcement` 示例额外写 `.design-qa.json`。
 
 ## CLI 与 Python API
 
@@ -174,6 +176,9 @@ gsvi verify-engine matplotlib --status
 gsvi palette-analyze journal-soft
 gsvi palette-preview --kind qualitative --out palettes/preview/qualitative.png
 gsvi font-check --preset nature --preview palettes/preview/fonts-nature.png
+gsvi design verify-presets
+gsvi design audit out/fig.png out/fig.pdf out/fig.svg --preset nature
+gsvi design batch out/a.png out/b.png
 gsvi preset journal-reference --format css --out build/journal.css
 gsvi engines --capability gradient --language python
 gsvi qa examples/statistical/output/01_gradient_bar.png
@@ -182,16 +187,16 @@ gsvi regression check --baseline out/baseline-statistical --current examples/sta
 gsvi install-skills --target ~/.claude/skills
 ```
 
-Python API 的入口是 `gsvi.render.save_figure`：一次调用完成 PNG/PDF 保存、元数据 sidecar、合并 QA 与分项 QA。传入 `scientific_checks=` 才会写科学 QA；视觉 QA 总是运行。3D 使用 `gsvi.render.save_pyvista`，动画使用 `gsvi.render.save_animation`。Figure Plan 使用 `gsvi.plan.plan_figure` / `write_plan`。
+Agent 生成图的入口是 `gsvi.design.DesignSession`：一次会话完成 Constitution/tokens 加载、adapter rc 初始化、实时图审计、安全项修正、PNG/PDF/SVG 保存、产物审计和 STRICT 交付门，并写 `.qa.json`、`.visual-qa.json`、`.scientific-qa.json`（传入 `scientific_checks=` 时）与 `.design-qa.json`。`gsvi.render.save_figure` 仍保留给旧代码，是结构 QA 写入器，不单独构成设计合规证据。3D 使用 `gsvi.render.save_pyvista`，动画使用 `save_animation`；Figure Plan 使用 `gsvi.plan.plan_figure` / `write_plan`。
 
 ## 测试与验收
 
-- **243 个 pytest 用例**（242 passed，1 个环境相关 skip）：颜色空间、色板、preset、字体、引擎状态链、QA 五态与分项报告、回归、Skills 格式、示例与模板契约、真实数据 roundtrip、地理/栅格读取、统计数据、气候工作流、Figure Plan、数据源登记与 GeoBoundary 适配器。
+- **328 个 pytest 用例**（327 passed，1 个环境相关 skip）：颜色空间、色板、preset、字体、引擎状态链、QA 五态与分项报告、回归、Skills 格式、示例与模板契约、真实数据 roundtrip、地理/栅格读取、统计数据、气候工作流、Figure Plan、数据源登记与 GeoBoundary 适配器，以及 85 个设计强制测试（Constitution、tokens、适配器、auditor、enforcement、DesignSession、对抗场景、CLI）。
 - **全量门禁** `tests/run_all.sh`：单元测试 → 全部合成示例 → 5 个模板 → QA sidecar → 导出尺寸核对 → 与 `baselines/` 的 dHash + SSIM 回归。任一 FAIL / INSUFFICIENT_EVIDENCE / NOT_RUN、尺寸超出 1 mm 或回归 FAIL 即失败。
-- **当前门禁结果**：`pytest 242 passed, 1 skipped`；默认门禁 34 个 QA sidecar（9 PASS + 25 CONDITIONAL_PASS，0 FAIL）；62 个导出文件尺寸吻合；examples 回归 29 张、templates 回归 5 张全 PASS。真实示例另行重跑：9 个视觉 QA 全部 CONDITIONAL_PASS，0 FAIL；科学 QA 未提供输入，判定 NOT_RUN。
-- **CI**：GitHub Actions 在 Ubuntu + macOS + Windows 上运行 243 个单元测试（Linux 安装 Noto CJK 字体）。Windows job 已配置但尚未在远端或本机执行，状态为 `NOT_RUN`。全量门禁含逐像素回归，基线依赖本机字体，因此在本地运行。
+- **当前门禁结果**：`pytest 327 passed, 1 skipped`；默认门禁 42 个 QA sidecar（11 PASS + 31 CONDITIONAL_PASS，0 FAIL）；77 个导出文件尺寸吻合；examples 回归 29 张、templates 回归 5 张全 PASS（新增的 `design-enforcement` 合规图是 extra，未纳入既有基线）。真实示例另行重跑：9 个视觉 QA 全部 CONDITIONAL_PASS，0 FAIL；科学 QA 未提供输入，判定 NOT_RUN。
+- **CI**：GitHub Actions 在 Ubuntu + macOS + Windows 上运行 328 个单元测试（Linux 安装 Noto CJK 字体）。Windows job 已配置但尚未在远端或本机执行，状态为 `NOT_RUN`。全量门禁含逐像素回归，基线依赖本机字体，因此在本地运行。
 
-结构 QA 只能证明「没有发现结构性缺陷」，不能证明科学结论正确。Scientific QA 与 Visual QA 是两条独立线路：前者检查数据/统计/空间假设，后者检查可读性与输出约束。所有示例仍需人工在最终印刷尺寸下目检，并检查灰度与 deuteranopia 版本。未提供 Scientific QA 输入的示例，其科学判定是 `NOT_RUN`。
+结构 QA 只能证明「没有发现结构性缺陷」，不能证明科学结论正确。Scientific QA、Visual QA 与 Design QA 是三条独立线路：分别检查数据/统计/空间假设、可读性与输出约束、以及 Constitution/token 合规。Design QA 的 `PASS` 只表示设计合规，不代表科学或视觉通过。所有示例仍需人工在最终印刷尺寸下目检，并检查灰度与 deuteranopia 版本。未提供 Scientific QA 输入的示例，其科学判定是 `NOT_RUN`。
 
 ## 已知限制
 
@@ -242,7 +247,7 @@ GeoScience Visual Skills（GSVI）是一套面向科研绘图的 Claude Code Ski
 不是替代品，而是建立在这些引擎之上的**风格与质控层**。仓库登记了 40 个引擎（18 Python、8 R、8 JavaScript、6 CLI），12 套 preset 可导出 Matplotlib rcParams、Plotly template、ggplot2 theme、CSS variables 与 JSON tokens。可以只取设计系统，也可以跑完整流程。
 
 **可爱风适合正式论文吗？**
-适合教学、科普、组会与开源项目配图。期刊或学位论文可切换到 `journal-reference`、`chinese-academic` 等正式 preset，Figure Plan 与 QA 流程保持不变。
+适合教学、科普、组会与开源项目配图。期刊或学位论文可切换到 `journal-reference`、`chinese-academic` 的版式与色板；固定主字体仍是 Comic Sans MS + Xiaolai，其他字体需用户显式指定并记录例外。Figure Plan 与 QA 流程保持不变。
 
 **支持中文和 CJK 字体吗？**
 支持。默认 CJK 字体链为小赖字体 → Source Han Sans SC → Noto Sans CJK SC → PingFang SC；Matplotlib 按字形回退，PDF 使用 Type 42 嵌入，`gsvi font-check` 可检查缺字与回退。
@@ -254,7 +259,7 @@ GeoScience Visual Skills（GSVI）是一套面向科研绘图的 Claude Code Ski
 28 个合成示例使用确定性合成数据，不能用于真实科学推断；`examples/real/` 的 9 幅图使用 Natural Earth、ERA5 / Open-Meteo、NASA GISTEMP v4、NOAA GML 与 Terrarium DEM，来源与许可见 [data/real/SOURCES.json](data/real/SOURCES.json)。代码与文档以 MIT 发布。
 
 **为什么不只生成图，还要做 QA？**
-Scientific QA（42 项）与 Visual QA（18 项）是两条独立线路，分别检查数据 / 统计 / 空间假设与可读性 / 输出约束。未运行的检查记为 `NOT_RUN`，不冒充 `PASS`。
+Scientific QA（42 项）、Visual QA（18 项）与 Design QA 是三条独立线路，分别检查数据 / 统计 / 空间假设、可读性 / 输出约束与 Constitution/token 合规。未运行的检查记为 `NOT_RUN`，不冒充 `PASS`。
 
 **AI 助手如何直接使用这个仓库？**
 README 的「Agent 一键部署」段落可整段粘贴给 Claude Code、Codex 等能执行命令的 agent；机器可读索引见 [llms.txt](llms.txt)。

@@ -7,7 +7,7 @@
     "not_run": 0
   },
   "context": {
-    "script": "examples/south-china/examples/south-china/03_south_china_terrain_2p5d.py",
+    "script": "examples/south-china/03_south_china_terrain_2p5d.py",
     "figure": "examples/south-china/output/03_south_china_terrain_2p5d",
     "title": "华南地形 2.5D（真实 DEM）",
     "preset": "nature",
@@ -596,5 +596,5 @@
       "required": true
     }
   ],
-  "generated_at": "2026-12-06T07:10:59+00:00"
+  "generated_at": "2026-12-08T06:35:44+00:00"
 }

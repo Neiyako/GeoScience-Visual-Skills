@@ -11,15 +11,15 @@
 
 > **GSVI** is a Claude Code skills bundle and Python toolkit for publication-grade scientific and geoscience figures — statistical charts, thematic maps, terrain relief and 2.5D/3D surfaces. Its default style is deliberately **cute** (Comic Sans MS + Xiaolai), yet every figure still goes through a runnable pipeline and automated QA.
 
-**9 Claude Code Skills · 12 design presets · 4 visual systems · 59 semantic palettes · 40 registered engines · 44 runnable examples · 5 templates · 243 tests**
+**9 Claude Code Skills · 12 design presets · 4 visual systems · 59 semantic palettes · 40 registered engines · 46 runnable examples · 5 templates · 328 tests**
 
-A typical request looks like *"draw a 2×2 figure comparing a map, a monthly climatology, a daily series and the warming trend, in a teaching-friendly style"*. GSVI turns it into a structured figure plan, routes it to the right skill, renders with a chosen preset, and writes `.meta.json`, `.scientific-qa.json` and `.visual-qa.json` beside the image. Scientific verdicts and visual verdicts are kept separate; a check that did not run is recorded as `NOT_RUN`, never as `PASS`.
+A typical request looks like *"draw a 2×2 figure comparing a map, a monthly climatology, a daily series and the warming trend, in a teaching-friendly style"*. GSVI turns it into a structured figure plan, routes it to the right skill, renders with a chosen preset, and writes `.meta.json`, `.scientific-qa.json`, `.visual-qa.json` and `.design-qa.json` beside the image. Scientific, visual and design verdicts are kept separate; a check that did not run is recorded as `NOT_RUN`, never as `PASS`.
 
 ## Why "cute" does not mean sloppy
 
 - **Cute by default**: all 12 presets prefer **Comic Sans MS + Xiaolai** for Latin/CJK; the `comic` preset adds a cream paper background `#fffaf0`, 2 pt outlines, a dotted grid and the `gsvi-pastel` palette.
 - **Rigor unchanged**: quantitative encoding, accessible palettes, minimum font sizes, export dimensions, structural QA and dHash + SSIM visual regression all still run.
-- **Formal when needed**: journals and theses can switch to `journal-reference` or `chinese-academic`; the figure plan and QA flow stay identical.
+- **Formal layouts when needed**: journals and theses can switch to the `journal-reference` or `chinese-academic` layouts and palettes; the fixed primary faces remain Comic Sans MS + Xiaolai. A journal that requires another face needs an explicit user request, recorded as a STANDARD exception or CUSTOM tokens.
 
 ## Real data × cute style
 
@@ -51,11 +51,13 @@ Sources: Natural Earth (public domain), ERA5 / Open-Meteo (CC BY 4.0), NASA GIST
 ## Core capabilities
 
 - **12 executable presets**: `nature`, `science`, `agu`, `minimal`, `gradient`, `cartography`, `terrain`, `3d`, `comic`, `chinese-academic`, `editorial`, `journal-reference`. `extends` deep-merges; exports to Matplotlib rcParams, Plotly templates, ggplot2 themes, CSS variables and JSON tokens. `design-presets/manifest.yaml` is the public contract.
+- **Mandatory design enforcement**: [`DESIGN_CONSTITUTION.md`](DESIGN_CONSTITUTION.md) + `design-presets/constitution.yaml` fix fonts, type hierarchy, palette semantics, gradients, layout and cross-figure consistency. `gsvi.design.DesignSession` loads DesignTokens, initializes Matplotlib/Seaborn/Plotly/Altair/SVG/Three.js adapters, audits the live figure and the PNG/PDF/SVG artifacts, auto-corrects safe deviations, and quarantines a failed STRICT delivery under `.gsvi-rejected/`. STRICT is the default; STANDARD needs a named `DesignException`; CUSTOM still requires internal consistency.
 - **4 visual systems**: `cute`, `academic`, `nature-editorial`, `modern-data`, routed to shipped presets via `design-presets/systems.yaml`.
 - **59 semantic palettes**: sequential, diverging, qualitative, cyclic, terrain and density roles. Diverging palettes centre on a meaningful zero or threshold; qualitative palettes are never interpolated; jet/rainbow are banned.
 - **40 engine registrations** (18 Python, 8 R, 8 JavaScript, 6 CLI) with a status chain: registered → installed → executable → verified → applicable. `verify-engine` only marks `verified` after producing a real artefact.
 - **Scientific QA (42 checks)**: data shape, missingness, types, units, temporal order; vector CRS, geometry validity, lat/lon range, boundary provenance; raster registration, resolution, orientation, alignment; sample size, CI, causal wording, multiple comparisons, interpolation, log scales and colour limits.
 - **Visual QA (18 checks)**: type size and hierarchy, legend occlusion, panel spacing, grayscale and deuteranopia separation, text contrast, ink coverage, canvas ratio, journal width/DPI/format.
+- **Design QA (third, independent report)**: actual resolved font files, artist and artifact colours, colormap/gradient identity, background, spines/ticks/grid, panel-letter style, figure size, and cross-figure fingerprint consistency. It writes `<stem>.design-qa.json` and refuses a failed STRICT delivery; `NOT_RUN` is never a design PASS.
 - **Figure Plan**: `gsvi.plan.plan_figure()` turns a research question into a structured JSON plan (chart, data mapping, statistics, axes, colour, type, legend, panels, engine, outputs, QA, assumptions, open questions).
 - **Geographic and climate data infrastructure**: SHP/GeoJSON/GPKG/GeoParquet/FlatGeobuf and GeoTIFF/COG/NetCDF/GRIB/HDF5/Zarr readers, CRS/bbox/repair/alignment, SHA-256 provenance, CF diagnostics, anomalies, trends, Hovmöller diagrams, pressure levels and latitude-weighted means.
 - **Optional GeoBoundary integration**: v0.6.0 resolve/fetch exercised against Bhutan ADM1 (20 features, EPSG:4326, SHA-256 matched, native validate 14/14). Network is opt-in.
@@ -72,7 +74,7 @@ python3 -m venv .venv
 .venv/bin/python -m gsvi.cli env
 ```
 
-Run the test suite and the full gate (current baseline: 242 passed, 1 skipped):
+Run the test suite and the full gate (current baseline: 327 passed, 1 skipped):
 
 ```bash
 .venv/bin/python -m pytest -q
@@ -92,7 +94,7 @@ Paste this into Claude Code, Codex or any agent that can run commands:
 ```text
 Deploy https://github.com/Neiyako/GeoScience-Visual-Skills to ~/GeoScience-Visual-Skills:
 clone, then run python3 -m venv .venv && .venv/bin/pip install -e ".[dev,statistical,geographic,three-d]",
-then .venv/bin/python -m gsvi.cli env, .venv/bin/python -m pytest -q (expect 242 passed, 1 skipped), bash tests/run_all.sh,
+then .venv/bin/python -m gsvi.cli env, .venv/bin/python -m pytest -q (expect 327 passed, 1 skipped), bash tests/run_all.sh,
 and install the 9 skills with .venv/bin/python -m gsvi.cli install-skills --target ~/.claude/skills.
 Ask me before overwriting a skill with the same name; do not install R/GMT/QGIS, do not change global settings,
 and never treat NOT_RUN as PASS. Finally report install path, pytest result, skill list and gate verdict.
@@ -111,6 +113,9 @@ gsvi verify-engine matplotlib --status
 gsvi palette-analyze journal-soft
 gsvi palette-preview --kind qualitative --out palettes/preview/qualitative.png
 gsvi font-check --preset nature --preview palettes/preview/fonts-nature.png
+gsvi design verify-presets
+gsvi design audit out/fig.png out/fig.pdf out/fig.svg --preset nature
+gsvi design batch out/a.png out/b.png
 gsvi preset journal-reference --format css --out build/journal.css
 gsvi engines --capability gradient --language python
 gsvi qa examples/statistical/output/01_gradient_bar.png
@@ -119,13 +124,13 @@ gsvi regression check --baseline out/baseline-statistical --current examples/sta
 gsvi install-skills --target ~/.claude/skills
 ```
 
-The Python entry point is `gsvi.render.save_figure`, which saves PNG/PDF, writes the metadata sidecar and both QA reports in one call. Pass `scientific_checks=` to enable Scientific QA; Visual QA always runs. 3D uses `gsvi.render.save_pyvista`, animation uses `gsvi.render.save_animation`, and figure plans use `gsvi.plan.plan_figure` / `write_plan`.
+The agent rendering entry point is `gsvi.design.DesignSession`: one session loads the Constitution and DesignTokens, initializes the adapter rc, audits the live figure, corrects safe deviations, saves PNG/PDF/SVG, audits the artifacts, and enforces the STRICT delivery gate. It writes `.qa.json`, `.visual-qa.json`, `.scientific-qa.json` (when `scientific_checks=` is supplied) and `.design-qa.json`. `gsvi.render.save_figure` remains as a legacy structural writer and is not, by itself, design-compliance evidence. 3D uses `gsvi.render.save_pyvista`, animation uses `gsvi.render.save_animation`, and figure plans use `gsvi.plan.plan_figure` / `write_plan`.
 
 ## Testing and acceptance
 
-- **243 pytest cases** (242 passed, 1 environment-dependent skip): colour spaces, palettes, presets, fonts, engine status chain, five-state QA verdicts, regression, skill format, example and template contracts, real-data roundtrip, geographic/raster readers, statistics, climate workflows, figure plans, data-source registry and the GeoBoundary adapter.
+- **328 pytest cases** (327 passed, 1 environment-dependent skip): colour spaces, palettes, presets, fonts, engine status chain, five-state QA verdicts, regression, skill format, example and template contracts, real-data roundtrip, geographic/raster readers, statistics, climate workflows, figure plans, data-source registry, the GeoBoundary adapter, and 85 mandatory-design tests (Constitution, tokens, adapters, auditor, enforcement, DesignSession, adversarial scenarios, CLI).
 - **Full gate** `tests/run_all.sh`: unit tests → all synthetic examples → 5 templates → QA sidecars → export-size checks → dHash + SSIM regression against `baselines/`. Any FAIL / INSUFFICIENT_EVIDENCE / NOT_RUN, a 1 mm size drift or a regression failure fails the gate.
-- **CI** runs the 243 unit tests on Ubuntu, macOS and Windows (Linux installs Noto CJK fonts). The Windows job is configured but has not executed yet; its status is `NOT_RUN`.
+- **CI** runs the 328 unit tests on Ubuntu, macOS and Windows (Linux installs Noto CJK fonts). The Windows job is configured but has not executed yet; its status is `NOT_RUN`.
 
 Structural QA proves "no structural defect found", not that a scientific claim is correct. Every example still needs a human review at final print size, in grayscale and deuteranopia variants.
 
@@ -138,7 +143,7 @@ GeoScience Visual Skills is an open-source set of Claude Code skills plus a Pyth
 No. It is a style and quality-control layer on top. It registers 40 engines and can export Matplotlib rcParams, Plotly templates, ggplot2 themes, CSS variables and JSON tokens, so you can use only the design system if you prefer.
 
 **Is the cute style acceptable for journals?**
-Use it for teaching, outreach, posters and open-source docs. For journals and theses, switch to `journal-reference`, `chinese-academic`, `nature` or `science`; the plan and QA pipeline is unchanged.
+Use it for teaching, outreach, posters and open-source docs. For journals and theses, switch to the `journal-reference`, `chinese-academic`, `nature` or `science` layout and palette; the fixed primary faces remain Comic Sans MS + Xiaolai unless the user explicitly requests another face. The plan and QA pipeline is unchanged.
 
 **Does it support Chinese and CJK fonts?**
 Yes. The CJK fallback chain is Xiaolai → Source Han Sans SC → Noto Sans CJK SC → PingFang SC, with per-glyph fallback in Matplotlib and Type 42 font embedding in PDFs. `gsvi font-check` reports missing glyphs and fallbacks.
@@ -150,7 +155,7 @@ No. Tests and examples run from cached data. The optional GeoBoundary integratio
 28 synthetic examples use deterministic generators and must not be used for real inference. The 9 `examples/real/` figures use Natural Earth, ERA5/Open-Meteo, NASA GISTEMP v4, NOAA GML and Terrarium DEM; sources and licences are in [data/real/SOURCES.json](data/real/SOURCES.json). Code and documentation are MIT.
 
 **Why ship QA instead of just generating figures?**
-Scientific QA (42 checks) and Visual QA (18 checks) are separate lines with separate verdicts. Anything not executed is `NOT_RUN`, never `PASS`.
+Scientific QA (42 checks), Visual QA (18 checks) and Design QA are separate lines with separate verdicts. Anything not executed is `NOT_RUN`, never `PASS`.
 
 ## Documentation
 

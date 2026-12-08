@@ -1,0 +1,1157 @@
+{
+  "verdict": "PASS",
+  "counts": {
+    "pass": 37,
+    "warn": 0,
+    "fail": 0,
+    "not_run": 5
+  },
+  "context": {
+    "constitution_version": "1.0",
+    "preset": "nature",
+    "preset_file": "/Users/apple/Desktop/GeoScience-Visual-Skills/design-presets/nature.yaml",
+    "fingerprint": "9f788bdd396c90c6",
+    "level": "strict",
+    "custom": false,
+    "palette_ids": {
+      "categorical": "okabe-ito",
+      "sequential": "batlow",
+      "diverging": "vik",
+      "cyclic": "twilight",
+      "terrain": "gsvi-hypsometric",
+      "density": "inferno"
+    },
+    "palette_overrides": {},
+    "categorical_subset": [],
+    "background": "#ffffff",
+    "axes_facecolor": "#ffffff",
+    "axes_edgecolor": "#1a1a1a",
+    "figure_mm": {
+      "width": 89.0,
+      "height": 60.0,
+      "dpi": 300.0
+    },
+    "fonts": {
+      "latin": [
+        "Comic Sans MS",
+        "Comic Sans",
+        "Arial",
+        "Helvetica",
+        "DejaVu Sans"
+      ],
+      "cjk": [
+        "Xiaolai",
+        "Source Han Sans SC",
+        "Noto Sans CJK SC",
+        "PingFang SC",
+        "STHeiti",
+        "Songti SC"
+      ],
+      "math": "stix",
+      "sizes": {
+        "base_size": 7.0,
+        "title_size": 9.0,
+        "label_size": 8.0,
+        "tick_size": 7.0,
+        "legend_size": 7.0,
+        "panel_size": 10.0
+      },
+      "resolved_latin": {
+        "role": "latin",
+        "requested": [
+          "Comic Sans MS",
+          "Comic Sans",
+          "Arial",
+          "Helvetica",
+          "DejaVu Sans"
+        ],
+        "resolved": "Comic Sans MS",
+        "path": "/System/Library/Fonts/Supplemental/Comic Sans MS.ttf",
+        "missing": [],
+        "fallback_used": false,
+        "glyphs_ok": null,
+        "glyph_missing": []
+      },
+      "resolved_cjk": {
+        "role": "cjk",
+        "requested": [
+          "Xiaolai",
+          "Source Han Sans SC",
+          "Noto Sans CJK SC",
+          "PingFang SC",
+          "STHeiti",
+          "Songti SC"
+        ],
+        "resolved": "Xiaolai",
+        "path": "/Users/apple/Library/Fonts/Xiaolai-Regular.ttf",
+        "missing": [],
+        "fallback_used": false,
+        "glyphs_ok": true,
+        "glyph_missing": []
+      },
+      "fallback_used": false,
+      "fallback_reason": "",
+      "allowed_files": [
+        "/System/Library/Fonts/Supplemental/Comic Sans MS.ttf",
+        "/Users/apple/Desktop/GeoScience-Visual-Skills/.venv/lib/python3.13/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneral.ttf",
+        "/Users/apple/Desktop/GeoScience-Visual-Skills/.venv/lib/python3.13/site-packages/matplotlib/mpl-data/fonts/ttf/STIXNonUni.ttf",
+        "/Users/apple/Desktop/GeoScience-Visual-Skills/.venv/lib/python3.13/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizFourSymReg.ttf",
+        "/Users/apple/Desktop/GeoScience-Visual-Skills/.venv/lib/python3.13/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizOneSymReg.ttf",
+        "/Users/apple/Desktop/GeoScience-Visual-Skills/.venv/lib/python3.13/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizThreeSymReg.ttf",
+        "/Users/apple/Desktop/GeoScience-Visual-Skills/.venv/lib/python3.13/site-packages/matplotlib/mpl-data/fonts/ttf/STIXSizTwoSymReg.ttf",
+        "/Users/apple/Library/Fonts/Xiaolai-Regular.ttf"
+      ]
+    },
+    "user_font_override": {},
+    "user_request": "",
+    "override_reason": "",
+    "issues": [],
+    "policy": {
+      "level": "strict",
+      "exceptions": [],
+      "require_gradient": false,
+      "auto_correct": true,
+      "allow_font_fallback": false,
+      "fallback_reason": ""
+    },
+    "fixes": [],
+    "live_verdict": "PASS",
+    "live_checks": [
+      {
+        "id": "design.theme_initialized",
+        "category": "design",
+        "status": "pass",
+        "message": "figure carries the current design fingerprint",
+        "evidence": {
+          "fingerprint": "9f788bdd396c90c6",
+          "adapter": "matplotlib"
+        },
+        "required": true
+      },
+      {
+        "id": "design.adapter_initialized",
+        "category": "design",
+        "status": "pass",
+        "message": "rendering adapter is 'matplotlib'",
+        "evidence": {
+          "adapter": "matplotlib"
+        },
+        "required": true
+      },
+      {
+        "id": "design.rc_matches_tokens",
+        "category": "design",
+        "status": "pass",
+        "message": "rcParams match the token set",
+        "evidence": {
+          "mismatches": []
+        },
+        "required": true
+      },
+      {
+        "id": "design.font_family_declared",
+        "category": "design",
+        "status": "pass",
+        "message": "every text object declares the approved primary face first",
+        "evidence": {
+          "violations": [],
+          "primary_latin": "Comic Sans MS",
+          "primary_cjk": "Xiaolai"
+        },
+        "required": true
+      },
+      {
+        "id": "design.font_family_known",
+        "category": "design",
+        "status": "pass",
+        "message": "all declared families are in the preset chain",
+        "evidence": {
+          "violations": [],
+          "allowed": [
+            "Arial",
+            "Comic Sans",
+            "Comic Sans MS",
+            "DejaVu Sans",
+            "DejaVu Serif",
+            "Helvetica",
+            "Noto Sans CJK SC",
+            "PingFang SC",
+            "STHeiti",
+            "Songti SC",
+            "Source Han Sans SC",
+            "Xiaolai"
+          ]
+        },
+        "required": true
+      },
+      {
+        "id": "design.font_actual_file",
+        "category": "design",
+        "status": "pass",
+        "message": "every resolvable text object maps to an approved font file",
+        "evidence": {
+          "violations": []
+        },
+        "required": true
+      },
+      {
+        "id": "design.font_availability",
+        "category": "design",
+        "status": "pass",
+        "message": "fixed primary faces resolved",
+        "evidence": {
+          "latin": {
+            "role": "latin",
+            "requested": [
+              "Comic Sans MS",
+              "Comic Sans",
+              "Arial",
+              "Helvetica",
+              "DejaVu Sans"
+            ],
+            "resolved": "Comic Sans MS",
+            "path": "/System/Library/Fonts/Supplemental/Comic Sans MS.ttf",
+            "missing": [],
+            "fallback_used": false,
+            "glyphs_ok": null,
+            "glyph_missing": []
+          },
+          "cjk": {
+            "role": "cjk",
+            "requested": [
+              "Xiaolai",
+              "Source Han Sans SC",
+              "Noto Sans CJK SC",
+              "PingFang SC",
+              "STHeiti",
+              "Songti SC"
+            ],
+            "resolved": "Xiaolai",
+            "path": "/Users/apple/Library/Fonts/Xiaolai-Regular.ttf",
+            "missing": [],
+            "fallback_used": false,
+            "glyphs_ok": true,
+            "glyph_missing": []
+          },
+          "fixed_latin": "Comic Sans MS",
+          "fixed_cjk": "Xiaolai",
+          "user_font_override": {}
+        },
+        "required": true
+      },
+      {
+        "id": "design.font_sizes",
+        "category": "design",
+        "status": "pass",
+        "message": "type sizes pass ([7.0, 8.0, 9.0])",
+        "evidence": {
+          "sizes_pt": [
+            7.0,
+            8.0,
+            9.0
+          ],
+          "below_min": [],
+          "hard_min_pt": 4.5,
+          "min_pt": 6.0,
+          "hierarchy_ratio": 1.286
+        },
+        "required": true
+      },
+      {
+        "id": "design.font_role_sizes",
+        "category": "design",
+        "status": "pass",
+        "message": "title, label, tick, legend and panel sizes match their tokens",
+        "evidence": {
+          "violations": []
+        },
+        "required": true
+      },
+      {
+        "id": "design.font_weights",
+        "category": "design",
+        "status": "pass",
+        "message": "title/panel bold and body normal match the tokens",
+        "evidence": {
+          "violations": []
+        },
+        "required": true
+      },
+      {
+        "id": "design.colors_approved",
+        "category": "design",
+        "status": "pass",
+        "message": "all 52 visible artist colours are token members",
+        "evidence": {
+          "unapproved": [],
+          "allowed_colour_count": 343,
+          "tolerance_delta_e": 1.5
+        },
+        "required": true
+      },
+      {
+        "id": "design.background",
+        "category": "design",
+        "status": "pass",
+        "message": "figure background #ffffff matches token #ffffff",
+        "evidence": {
+          "actual": "#ffffff",
+          "expected": "#ffffff",
+          "delta_e": 0.0
+        },
+        "required": true
+      },
+      {
+        "id": "design.axes_background",
+        "category": "design",
+        "status": "pass",
+        "message": "all axes backgrounds match the token (or a map layer token)",
+        "evidence": {
+          "violations": [],
+          "map_tokens": [
+            "#f2efe9",
+            "#dce8ee",
+            "#9a9a9a",
+            "#bdbdbd",
+            "#b5483a"
+          ]
+        },
+        "required": true
+      },
+      {
+        "id": "design.axes_frame",
+        "category": "design",
+        "status": "pass",
+        "message": "spines, edge colour and line width match the preset",
+        "evidence": {
+          "violations": []
+        },
+        "required": true
+      },
+      {
+        "id": "design.axes_ticks",
+        "category": "design",
+        "status": "pass",
+        "message": "tick length and width match the preset",
+        "evidence": {
+          "violations": []
+        },
+        "required": true
+      },
+      {
+        "id": "design.axes_grid",
+        "category": "design",
+        "status": "pass",
+        "message": "grid presence and colour match the preset",
+        "evidence": {
+          "violations": []
+        },
+        "required": true
+      },
+      {
+        "id": "design.legend",
+        "category": "design",
+        "status": "pass",
+        "message": "legend frames, edges and text sizes match the preset",
+        "evidence": {
+          "violations": []
+        },
+        "required": true
+      },
+      {
+        "id": "design.colorbar",
+        "category": "design",
+        "status": "pass",
+        "message": "colorbar outline and label sizes match the preset",
+        "evidence": {
+          "violations": []
+        },
+        "required": true
+      },
+      {
+        "id": "design.gradient_approved",
+        "category": "design",
+        "status": "pass",
+        "message": "no continuous colormap in use",
+        "evidence": {
+          "unapproved": [],
+          "approved": [
+            "batlow",
+            "gsvi-hypsometric",
+            "gsvi_batlow",
+            "gsvi_gsvi-hypsometric",
+            "gsvi_inferno",
+            "gsvi_twilight",
+            "gsvi_vik",
+            "inferno",
+            "twilight",
+            "vik"
+          ]
+        },
+        "required": true
+      },
+      {
+        "id": "design.gradient_interpolation",
+        "category": "design",
+        "status": "pass",
+        "message": "no qualitative palette was interpolated into a gradient",
+        "evidence": {
+          "violations": []
+        },
+        "required": true
+      },
+      {
+        "id": "design.gradient_required",
+        "category": "design",
+        "status": "not_run",
+        "message": "gradient encoding was not declared for this figure",
+        "evidence": {},
+        "required": false
+      },
+      {
+        "id": "design.figure_size",
+        "category": "design",
+        "status": "pass",
+        "message": "figure is 88.9 x 59.9 mm vs token 89.0 x 60.0 mm",
+        "evidence": {
+          "actual_mm": [
+            88.9,
+            59.9
+          ],
+          "token_mm": [
+            89.0,
+            60.0
+          ]
+        },
+        "required": true
+      },
+      {
+        "id": "design.layout",
+        "category": "design",
+        "status": "pass",
+        "message": "axes cover 67% of the canvas",
+        "evidence": {
+          "axes_area_fraction": 0.674,
+          "allowed": [
+            0.25,
+            0.95
+          ]
+        },
+        "required": true
+      },
+      {
+        "id": "design.panel_labels",
+        "category": "design",
+        "status": "not_run",
+        "message": "no panel letters in this figure",
+        "evidence": {},
+        "required": false
+      },
+      {
+        "id": "design.palette_roles",
+        "category": "design",
+        "status": "pass",
+        "message": "3 categorical colour(s) in use",
+        "evidence": {
+          "categorical_used": [
+            "#009e73",
+            "#56b4e9",
+            "#e69f00"
+          ],
+          "max_qualitative_categories": 8,
+          "palette_ids": {
+            "categorical": "okabe-ito",
+            "sequential": "batlow",
+            "diverging": "vik",
+            "cyclic": "twilight",
+            "terrain": "gsvi-hypsometric",
+            "density": "inferno"
+          }
+        },
+        "required": true
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "design.theme_initialized",
+      "category": "design",
+      "status": "pass",
+      "message": "figure carries the current design fingerprint",
+      "evidence": {
+        "fingerprint": "9f788bdd396c90c6",
+        "adapter": "matplotlib"
+      },
+      "required": true
+    },
+    {
+      "id": "design.adapter_initialized",
+      "category": "design",
+      "status": "pass",
+      "message": "rendering adapter is 'matplotlib'",
+      "evidence": {
+        "adapter": "matplotlib"
+      },
+      "required": true
+    },
+    {
+      "id": "design.rc_matches_tokens",
+      "category": "design",
+      "status": "pass",
+      "message": "rcParams match the token set",
+      "evidence": {
+        "mismatches": []
+      },
+      "required": true
+    },
+    {
+      "id": "design.font_family_declared",
+      "category": "design",
+      "status": "pass",
+      "message": "every text object declares the approved primary face first",
+      "evidence": {
+        "violations": [],
+        "primary_latin": "Comic Sans MS",
+        "primary_cjk": "Xiaolai"
+      },
+      "required": true
+    },
+    {
+      "id": "design.font_family_known",
+      "category": "design",
+      "status": "pass",
+      "message": "all declared families are in the preset chain",
+      "evidence": {
+        "violations": [],
+        "allowed": [
+          "Arial",
+          "Comic Sans",
+          "Comic Sans MS",
+          "DejaVu Sans",
+          "DejaVu Serif",
+          "Helvetica",
+          "Noto Sans CJK SC",
+          "PingFang SC",
+          "STHeiti",
+          "Songti SC",
+          "Source Han Sans SC",
+          "Xiaolai"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "design.font_actual_file",
+      "category": "design",
+      "status": "pass",
+      "message": "every resolvable text object maps to an approved font file",
+      "evidence": {
+        "violations": []
+      },
+      "required": true
+    },
+    {
+      "id": "design.font_availability",
+      "category": "design",
+      "status": "pass",
+      "message": "fixed primary faces resolved",
+      "evidence": {
+        "latin": {
+          "role": "latin",
+          "requested": [
+            "Comic Sans MS",
+            "Comic Sans",
+            "Arial",
+            "Helvetica",
+            "DejaVu Sans"
+          ],
+          "resolved": "Comic Sans MS",
+          "path": "/System/Library/Fonts/Supplemental/Comic Sans MS.ttf",
+          "missing": [],
+          "fallback_used": false,
+          "glyphs_ok": null,
+          "glyph_missing": []
+        },
+        "cjk": {
+          "role": "cjk",
+          "requested": [
+            "Xiaolai",
+            "Source Han Sans SC",
+            "Noto Sans CJK SC",
+            "PingFang SC",
+            "STHeiti",
+            "Songti SC"
+          ],
+          "resolved": "Xiaolai",
+          "path": "/Users/apple/Library/Fonts/Xiaolai-Regular.ttf",
+          "missing": [],
+          "fallback_used": false,
+          "glyphs_ok": true,
+          "glyph_missing": []
+        },
+        "fixed_latin": "Comic Sans MS",
+        "fixed_cjk": "Xiaolai",
+        "user_font_override": {}
+      },
+      "required": true
+    },
+    {
+      "id": "design.font_sizes",
+      "category": "design",
+      "status": "pass",
+      "message": "type sizes pass ([7.0, 8.0, 9.0])",
+      "evidence": {
+        "sizes_pt": [
+          7.0,
+          8.0,
+          9.0
+        ],
+        "below_min": [],
+        "hard_min_pt": 4.5,
+        "min_pt": 6.0,
+        "hierarchy_ratio": 1.286
+      },
+      "required": true
+    },
+    {
+      "id": "design.font_role_sizes",
+      "category": "design",
+      "status": "pass",
+      "message": "title, label, tick, legend and panel sizes match their tokens",
+      "evidence": {
+        "violations": []
+      },
+      "required": true
+    },
+    {
+      "id": "design.font_weights",
+      "category": "design",
+      "status": "pass",
+      "message": "title/panel bold and body normal match the tokens",
+      "evidence": {
+        "violations": []
+      },
+      "required": true
+    },
+    {
+      "id": "design.colors_approved",
+      "category": "design",
+      "status": "pass",
+      "message": "all 52 visible artist colours are token members",
+      "evidence": {
+        "unapproved": [],
+        "allowed_colour_count": 343,
+        "tolerance_delta_e": 1.5
+      },
+      "required": true
+    },
+    {
+      "id": "design.background",
+      "category": "design",
+      "status": "pass",
+      "message": "figure background #ffffff matches token #ffffff",
+      "evidence": {
+        "actual": "#ffffff",
+        "expected": "#ffffff",
+        "delta_e": 0.0
+      },
+      "required": true
+    },
+    {
+      "id": "design.axes_background",
+      "category": "design",
+      "status": "pass",
+      "message": "all axes backgrounds match the token (or a map layer token)",
+      "evidence": {
+        "violations": [],
+        "map_tokens": [
+          "#f2efe9",
+          "#dce8ee",
+          "#9a9a9a",
+          "#bdbdbd",
+          "#b5483a"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "design.axes_frame",
+      "category": "design",
+      "status": "pass",
+      "message": "spines, edge colour and line width match the preset",
+      "evidence": {
+        "violations": []
+      },
+      "required": true
+    },
+    {
+      "id": "design.axes_ticks",
+      "category": "design",
+      "status": "pass",
+      "message": "tick length and width match the preset",
+      "evidence": {
+        "violations": []
+      },
+      "required": true
+    },
+    {
+      "id": "design.axes_grid",
+      "category": "design",
+      "status": "pass",
+      "message": "grid presence and colour match the preset",
+      "evidence": {
+        "violations": []
+      },
+      "required": true
+    },
+    {
+      "id": "design.legend",
+      "category": "design",
+      "status": "pass",
+      "message": "legend frames, edges and text sizes match the preset",
+      "evidence": {
+        "violations": []
+      },
+      "required": true
+    },
+    {
+      "id": "design.colorbar",
+      "category": "design",
+      "status": "pass",
+      "message": "colorbar outline and label sizes match the preset",
+      "evidence": {
+        "violations": []
+      },
+      "required": true
+    },
+    {
+      "id": "design.gradient_approved",
+      "category": "design",
+      "status": "pass",
+      "message": "no continuous colormap in use",
+      "evidence": {
+        "unapproved": [],
+        "approved": [
+          "batlow",
+          "gsvi-hypsometric",
+          "gsvi_batlow",
+          "gsvi_gsvi-hypsometric",
+          "gsvi_inferno",
+          "gsvi_twilight",
+          "gsvi_vik",
+          "inferno",
+          "twilight",
+          "vik"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "design.gradient_interpolation",
+      "category": "design",
+      "status": "pass",
+      "message": "no qualitative palette was interpolated into a gradient",
+      "evidence": {
+        "violations": []
+      },
+      "required": true
+    },
+    {
+      "id": "design.gradient_required",
+      "category": "design",
+      "status": "not_run",
+      "message": "gradient encoding was not declared for this figure",
+      "evidence": {},
+      "required": false
+    },
+    {
+      "id": "design.figure_size",
+      "category": "design",
+      "status": "pass",
+      "message": "figure is 88.9 x 59.9 mm vs token 89.0 x 60.0 mm",
+      "evidence": {
+        "actual_mm": [
+          88.9,
+          59.9
+        ],
+        "token_mm": [
+          89.0,
+          60.0
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "design.layout",
+      "category": "design",
+      "status": "pass",
+      "message": "axes cover 67% of the canvas",
+      "evidence": {
+        "axes_area_fraction": 0.674,
+        "allowed": [
+          0.25,
+          0.95
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "design.panel_labels",
+      "category": "design",
+      "status": "not_run",
+      "message": "no panel letters in this figure",
+      "evidence": {},
+      "required": false
+    },
+    {
+      "id": "design.palette_roles",
+      "category": "design",
+      "status": "pass",
+      "message": "3 categorical colour(s) in use",
+      "evidence": {
+        "categorical_used": [
+          "#009e73",
+          "#56b4e9",
+          "#e69f00"
+        ],
+        "max_qualitative_categories": 8,
+        "palette_ids": {
+          "categorical": "okabe-ito",
+          "sequential": "batlow",
+          "diverging": "vik",
+          "cyclic": "twilight",
+          "terrain": "gsvi-hypsometric",
+          "density": "inferno"
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "design.png_background",
+      "category": "design",
+      "status": "pass",
+      "message": "raster corners match the token background",
+      "evidence": {
+        "corners": [
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
+        ],
+        "expected": "#ffffff",
+        "map_tokens": [
+          "#f2efe9",
+          "#dce8ee",
+          "#9a9a9a",
+          "#bdbdbd",
+          "#b5483a"
+        ],
+        "tolerance_delta_e": 1.5
+      },
+      "required": true
+    },
+    {
+      "id": "design.png_opaque",
+      "category": "design",
+      "status": "pass",
+      "message": "raster is fully opaque",
+      "evidence": {
+        "alpha_min": 255
+      },
+      "required": true
+    },
+    {
+      "id": "design.png_palette",
+      "category": "design",
+      "status": "pass",
+      "message": "all significant solid colour bins are token members",
+      "evidence": {
+        "clusters": [
+          {
+            "color": "#ffffff",
+            "pixels": 610191,
+            "weight": 0.8208,
+            "distance_delta_e": 0.0,
+            "nearest": "#ffffff",
+            "allowed": true
+          },
+          {
+            "color": "#009e73",
+            "pixels": 30880,
+            "weight": 0.0415,
+            "distance_delta_e": 0.0,
+            "nearest": "#009e73",
+            "allowed": true
+          },
+          {
+            "color": "#56b4e9",
+            "pixels": 22293,
+            "weight": 0.03,
+            "distance_delta_e": 0.0,
+            "nearest": "#56b4e9",
+            "allowed": true
+          },
+          {
+            "color": "#e69f00",
+            "pixels": 21535,
+            "weight": 0.029,
+            "distance_delta_e": 0.0,
+            "nearest": "#e69f00",
+            "allowed": true
+          },
+          {
+            "color": "#1a1a1a",
+            "pixels": 13236,
+            "weight": 0.0178,
+            "distance_delta_e": 0.0,
+            "nearest": "#1a1a1a",
+            "allowed": true
+          }
+        ],
+        "unapproved": [],
+        "unapproved_weight": 0.0,
+        "max_unapproved_fraction": 0.05,
+        "minimum_pixels": 743,
+        "tolerance_delta_e": 1.5
+      },
+      "required": true
+    },
+    {
+      "id": "design.png_default_palette",
+      "category": "design",
+      "status": "pass",
+      "message": "no matplotlib default palette colours detected",
+      "evidence": {
+        "detections": [],
+        "minimum_pixels": 594
+      },
+      "required": true
+    },
+    {
+      "id": "design.png_fonts",
+      "category": "design",
+      "status": "not_run",
+      "message": "raster pixels cannot prove font identity; live figure, SVG or PDF evidence is required",
+      "evidence": {},
+      "required": false
+    },
+    {
+      "id": "design.png_typography",
+      "category": "design",
+      "status": "not_run",
+      "message": "raster pixels cannot prove font sizes; live figure or SVG evidence is required",
+      "evidence": {},
+      "required": false
+    },
+    {
+      "id": "design.pdf_page_size",
+      "category": "design",
+      "status": "pass",
+      "message": "PDF page is 88.9 x 59.9 mm vs token 89.0 x 60.0 mm",
+      "evidence": {
+        "actual_mm": [
+          88.9,
+          59.9
+        ],
+        "token_mm": [
+          89.0,
+          60.0
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "design.pdf_fonts",
+      "category": "design",
+      "status": "pass",
+      "message": "2 embedded font(s) are approved and the primary face is used",
+      "evidence": {
+        "fonts": [
+          {
+            "base_font": "HLAGKY+ComicSansMS-Bold",
+            "normalized": "comicsansms",
+            "embedded": true
+          },
+          {
+            "base_font": "SIGHRS+ComicSansMS",
+            "normalized": "comicsansms",
+            "embedded": true
+          }
+        ],
+        "unauthorized": [],
+        "primary_expected": "Comic Sans MS",
+        "primary_found": true,
+        "primary_used": true,
+        "cjk_expected": "Xiaolai",
+        "cjk_found": false,
+        "cjk_used": false,
+        "has_cjk_text": false,
+        "font_usage": {
+          "comicsansms": 22
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "design.pdf_colors",
+      "category": "design",
+      "status": "pass",
+      "message": "5 painted PDF colour(s) are token members",
+      "evidence": {
+        "colors": [
+          {
+            "color": "#1a1a1a",
+            "uses": 65,
+            "operators": [
+              "B",
+              "S",
+              "TJ",
+              "Tj"
+            ]
+          },
+          {
+            "color": "#ffffff",
+            "uses": 2,
+            "operators": [
+              "f"
+            ]
+          },
+          {
+            "color": "#e69f00",
+            "uses": 2,
+            "operators": [
+              "S"
+            ]
+          },
+          {
+            "color": "#56b4e9",
+            "uses": 2,
+            "operators": [
+              "S"
+            ]
+          },
+          {
+            "color": "#009e73",
+            "uses": 2,
+            "operators": [
+              "S"
+            ]
+          }
+        ],
+        "unauthorized": [],
+        "unsupported_color_spaces": [],
+        "tolerance_delta_e": 1.5
+      },
+      "required": true
+    },
+    {
+      "id": "design.pdf_gradients",
+      "category": "design",
+      "status": "not_run",
+      "message": "PDF contains no shading operator or image XObject",
+      "evidence": {
+        "shading_operator": false,
+        "image_xobject": false
+      },
+      "required": false
+    },
+    {
+      "id": "design.pdf_provenance",
+      "category": "design",
+      "status": "pass",
+      "message": "PDF metadata records the preset",
+      "evidence": {
+        "subject": "preset=nature; dpi=300"
+      },
+      "required": true
+    },
+    {
+      "id": "design.svg_fonts",
+      "category": "design",
+      "status": "pass",
+      "message": "31 font declaration(s) use the approved primary face",
+      "evidence": {
+        "violations": [],
+        "unknown": [],
+        "primary_latin": "Comic Sans MS",
+        "primary_cjk": "Xiaolai",
+        "missing": []
+      },
+      "required": true
+    },
+    {
+      "id": "design.svg_colors",
+      "category": "design",
+      "status": "pass",
+      "message": "all 5 SVG fill/stroke/stop colours are token members",
+      "evidence": {
+        "unapproved": [],
+        "tolerance_delta_e": 1.5
+      },
+      "required": true
+    },
+    {
+      "id": "design.svg_gradients",
+      "category": "design",
+      "status": "pass",
+      "message": "0 gradient definition(s) are compliant",
+      "evidence": {
+        "gradients": 0,
+        "bad_stops": [],
+        "unordered": [],
+        "interpolated": []
+      },
+      "required": false
+    },
+    {
+      "id": "design.svg_typography",
+      "category": "design",
+      "status": "pass",
+      "message": "SVG sizes pass ([7.0, 8.0, 9.0])",
+      "evidence": {
+        "sizes_pt": [
+          7.0,
+          8.0,
+          9.0
+        ],
+        "below_min": []
+      },
+      "required": true
+    },
+    {
+      "id": "design.svg_background",
+      "category": "design",
+      "status": "pass",
+      "message": "SVG background #ffffff matches token #ffffff",
+      "evidence": {
+        "actual": "#ffffff",
+        "expected": "#ffffff",
+        "nearest_allowed": "#ffffff",
+        "delta_e": 0.0
+      },
+      "required": true
+    },
+    {
+      "id": "design.svg_present",
+      "category": "design",
+      "status": "pass",
+      "message": "SVG written (38.7 KiB)",
+      "evidence": {
+        "bytes": 39589
+      },
+      "required": true
+    }
+  ],
+  "generated_at": "2026-12-08T06:34:26+00:00",
+  "enforcement": {
+    "level": "strict",
+    "verdict": "PASS",
+    "accepted": true,
+    "violations": [],
+    "applied_exceptions": [],
+    "rejected": [],
+    "notes": [
+      "design verdict PASS at strict"
+    ]
+  }
+}

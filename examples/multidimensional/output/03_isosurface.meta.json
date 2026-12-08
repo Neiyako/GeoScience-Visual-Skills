@@ -16,6 +16,7 @@
   "qa": "examples/multidimensional/output/03_isosurface.qa.json",
   "scientific_qa": null,
   "visual_qa": "examples/multidimensional/output/03_isosurface.visual-qa.json",
+  "design_qa": null,
   "meta": {
     "title": "Synthetic scalar field - isosurfaces",
     "script": "examples/multidimensional/03_isosurface.py",
@@ -157,5 +158,5 @@
       "xarray": "2026.12.0"
     }
   },
-  "generated_at": "2026-12-05T11:07:00+00:00"
+  "generated_at": "2026-12-08T06:34:56+00:00"
 }

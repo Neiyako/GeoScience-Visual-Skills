@@ -41,6 +41,7 @@
   "qa": "examples/statistical/output/09_journal_palette_panel.qa.json",
   "scientific_qa": null,
   "visual_qa": "examples/statistical/output/09_journal_palette_panel.visual-qa.json",
+  "design_qa": null,
   "meta": {
     "title": "Four journal reference palettes in practice",
     "subject": "2x2 palette demonstration: boxplots, gradient violins, PCA scores with 95% ellipses, gradient mean bars",
@@ -95,5 +96,5 @@
       "xarray": "2026.12.0"
     }
   },
-  "generated_at": "2026-12-05T11:07:32+00:00"
+  "generated_at": "2026-12-08T06:36:37+00:00"
 }

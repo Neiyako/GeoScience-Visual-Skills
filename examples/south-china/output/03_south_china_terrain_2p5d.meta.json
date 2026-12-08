@@ -35,6 +35,7 @@
   "qa": "examples/south-china/output/03_south_china_terrain_2p5d.qa.json",
   "scientific_qa": null,
   "visual_qa": "examples/south-china/output/03_south_china_terrain_2p5d.visual-qa.json",
+  "design_qa": null,
   "meta": {
     "title": "华南地形 2.5D（真实 DEM）",
     "subject": "2.5D warm hypsometric terrain surface of the real South China DEM",
@@ -101,5 +102,5 @@
       "xarray": "2026.12.0"
     }
   },
-  "generated_at": "2026-12-06T07:10:59+00:00"
+  "generated_at": "2026-12-08T06:35:44+00:00"
 }

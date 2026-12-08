@@ -7,6 +7,16 @@ description: "Designs and reviews 2.5D, 3D and 4D scientific figures: decides 2D
 
 This skill owns the step from a flat figure to a depth-encoded or time-varying one. Its default answer is **2D**: depth and motion cost space, distort measurement and hide data. 2.5D, 3D and 4D are used only when they encode a measured variable that 2D cannot carry. Geographic scenes inherit CRS, projection and furniture rules from `scientific-cartography`; non-spatial scenes use the same camera, lighting and scalar-bar grammar. Every example uses deterministic synthetic data from `gsvi.data`; nothing downloads, and the island fixture is fictional.
 
+**Design gate.** Matplotlib 3D and animation render inside
+`DesignSession("3d", ...)`; the scalar-bar cmap and ink come from
+`session.tokens`, not a local string. PyVista and Three.js consume
+`load_tokens("3d")` / `ThreeJSAdapter.theme()` for background, palette, scalar
+bar and annotation colours. The design auditor has no PyVista screenshot
+inspector yet, so a PyVista-only figure's design verdict is `NOT_RUN`; do not
+report it as `PASS`. For Three.js, run the artifact/theme checks where the
+exported theme is consumed by the page, and keep the theme JSON with the
+deliverable.
+
 ## When to use
 
 Use this skill when:
@@ -33,10 +43,21 @@ Route elsewhere:
 3. **Apply the 2D/2.5D/3D/4D table below.** Write the justification into the caption or sidecar before rendering. Run the gratuitous-3D test; rejection is a result, not a failure.
 4. **Choose the representation.** Surface, hillshaded 2.5D, volume, isosurface, slice stack, glyphs, streamlines or point cloud. Use `references/volume-rendering.md` for volume and vector decisions.
 5. **Fix the reading aids before drawing.** Camera, projection, lighting, scalar bars, shared ranges and occlusion strategy. A scalar bar added after rendering usually has the wrong range.
-6. **Choose palette ids by semantics.** Sequential for scalar magnitude (`batlow`, `inferno`, `thermal`), diverging for signed values (`vik`, `gsvi-temperature`, `gsvi-anomaly`), terrain only for elevation (`gsvi-hypsometric`, `gsvi-bathymetry`), qualitative only for categories (`okabe-ito`). Volume rendering uses sequential or density palettes, never a qualitative set.
+6. **Choose palette ids by semantics from the tokens.** Use
+   `session.tokens.role_cmap("sequential" | "diverging" | "terrain")` for the
+   `3d` preset; never paste `batlow`, `viridis` or a local cmap into the render.
+   Volume rendering uses sequential or density palettes, never a qualitative
+   set.
 7. **Render a synthetic fixture first.** Use `gsvi.data.volume_field`, `synth_dem`, `wind_field` or `synth_temperature_anomaly`; only then substitute project data.
-8. **Save with the matching writer.** `save_figure` for Matplotlib, `save_pyvista` for PyVista, `save_animation` for Matplotlib animation. `save_figure` and `save_pyvista` write `.meta.json` and `.qa.json`; `save_animation` writes a `.qa.json` with the meta in its report context. Record engine, engine version, camera, palette ids, transfer function and data provenance.
-9. **Inspect and gate.** Open the PNG at final size; check occlusion, depth cues, scalar bar and quantitative reading. Run `gsvi qa`; iterate at most three rounds and report residual defects.
+8. **Save with the matching writer.** Matplotlib uses `DesignSession.save`;
+   PyVista uses `save_pyvista` with tokens from `load_tokens("3d")`; animation
+   uses `save_animation` inside a `DesignSession`. Record engine, engine
+   version, camera, palette ids, transfer function and data provenance.
+9. **Inspect and gate.** Open the PNG at final size; check occlusion, depth
+   cues, scalar bar and quantitative reading. Run `gsvi qa` and, where an
+   inspector exists, `gsvi design audit`; iterate at most three rounds and
+   report residual defects, including a design `NOT_RUN` for PyVista-only
+   screenshots.
 
 A complete synthetic volume-to-isosurface render (PyVista, no network):
 
@@ -44,11 +65,13 @@ A complete synthetic volume-to-isosurface render (PyVista, no network):
 import numpy as np
 import pyvista as pv
 from gsvi.data import volume_field
-from gsvi.palettes import to_cmap
+from gsvi.design import load_tokens
 from gsvi.render import save_pyvista
 
 x, y, z, values, meta = volume_field(shape=(48, 48, 48))   # synthetic scalar volume
 nz, ny, nx = values.shape
+tokens = load_tokens("3d", level="strict")
+outline_color = tokens.ink.get("secondary", tokens.axes_edgecolor)
 
 grid = pv.ImageData(dimensions=(nx, ny, nz))
 grid.origin = (x[0], y[0], z[0])
@@ -58,9 +81,10 @@ grid["density"] = values.ravel()        # C order: x varies fastest, as VTK expe
 pv.OFF_SCREEN = True
 plotter = pv.Plotter(off_screen=True, window_size=(1600, 1100))
 iso = grid.contour([0.45], method="marching_cubes")
-plotter.add_mesh(iso, cmap=to_cmap("batlow"), opacity=0.9, smooth_shading=True,
+plotter.add_mesh(iso, cmap=tokens.role_cmap("sequential"), opacity=0.9,
+                 smooth_shading=True,
                  scalar_bar_args={"title": "Density (a.u.)"})
-plotter.add_mesh(grid.outline(), color="#777777", line_width=0.8)
+plotter.add_mesh(grid.outline(), color=outline_color, line_width=0.8)
 plotter.camera_position = "iso"          # isometric view
 save_pyvista(plotter, "out/volume_isosurface.png", width=1600, height=1100, dpi=300,
              meta={"title": "Synthetic scalar volume",
@@ -76,19 +100,19 @@ slice index with time for a 4D field:
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
 from gsvi.data import volume_field
-from gsvi.palettes import to_cmap
-from gsvi.presets import rc_context
+from gsvi.design import DesignSession
 from gsvi.render import save_animation
 
 x, y, z, values, meta = volume_field(shape=(32, 32, 40))
 frames = values[::4]                       # every fourth z-slice, fixed order
 vmin, vmax = float(values.min()), float(values.max())  # over ALL frames, never per frame
 
-with rc_context("nature"):
-    fig, ax = plt.subplots()
-    image = ax.imshow(frames[0], origin="lower", cmap=to_cmap("inferno"),
+with DesignSession("nature", level="strict") as session:
+    fig, ax = session.subplots()
+    image = ax.imshow(frames[0], origin="lower",
+                      cmap=session.tokens.role_cmap("sequential"),
                       vmin=vmin, vmax=vmax)
-    fig.colorbar(image, ax=ax, label="Density (a.u.)")
+    session.colorbar(fig, image, ax, label="Density (a.u.)")
 
     def update(k):
         image.set_data(frames[k])

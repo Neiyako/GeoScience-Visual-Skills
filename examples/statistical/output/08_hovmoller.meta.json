@@ -35,6 +35,7 @@
   "qa": "examples/statistical/output/08_hovmoller.qa.json",
   "scientific_qa": null,
   "visual_qa": "examples/statistical/output/08_hovmoller.visual-qa.json",
+  "design_qa": null,
   "meta": {
     "title": "Propagating signal (Hovmoller diagram)",
     "subject": "Space-time diagram of a synthetic propagating wave",
@@ -67,5 +68,5 @@
       "xarray": "2026.12.0"
     }
   },
-  "generated_at": "2026-12-05T11:07:27+00:00"
+  "generated_at": "2026-12-08T06:36:32+00:00"
 }

@@ -33,8 +33,10 @@ from pathlib import Path
 roots = [Path("examples"), Path("templates")]
 # examples/real needs a local data cache and is not part of the default gate.
 skip = Path("examples") / "real"
+# Quarantined STRICT failures are evidence, not delivered figures.
+skip_parts = {".gsvi-rejected"}
 reports = sorted(path for root in roots for path in root.rglob("*.qa.json")
-                 if skip not in path.parents)
+                 if skip not in path.parents and not (skip_parts & set(path.parts)))
 if not reports:
     raise SystemExit("no QA sidecars found")
 bad = []
@@ -54,7 +56,7 @@ print(f"OK: {len(reports)} figures passed structural QA")
 
 # Every Matplotlib export must match its declared canvas within 1 mm.
 meta_paths = sorted(path for root in roots for path in root.rglob("*.meta.json")
-                    if skip not in path.parents)
+                    if skip not in path.parents and not (skip_parts & set(path.parts)))
 size_bad = []
 size_checked = 0
 for path in meta_paths:
