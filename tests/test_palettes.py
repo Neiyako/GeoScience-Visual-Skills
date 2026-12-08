@@ -55,6 +55,26 @@ def test_journal_reference_transcription_is_complete():
     assert "rights status unknown" in soft.source["license"]
 
 
+def test_journal_sheet_2026_12_08_transcription():
+    catalog = load_catalog()
+    assert len(catalog) >= 59
+    ids = (
+        "journal-spectrum", "journal-sky", "journal-cobalt", "journal-orchid",
+        "journal-blush", "journal-ochre", "journal-rose",
+    )
+    for pid in ids:
+        assert pid in catalog, pid
+        assert "rights status unknown" in catalog[pid].source["license"]
+    spectrum = get_palette("journal-spectrum")
+    assert spectrum.kind == "qualitative"
+    assert len(spectrum.colors) == 9
+    assert spectrum.colors[0].lower() == "#6e8fb2"
+    assert analyze(spectrum)["verdict"] == "CONDITIONAL_PASS"
+    rose = get_palette("journal-rose")
+    assert rose.kind == "sequential"
+    assert rose.colors[-1].lower() == "#aa3249"
+
+
 def test_subset_keeps_order_and_identity():
     subset = subset_palette("journal-soft", [0, 1, 3, 8])
     assert subset.colors == ("#EC685D", "#82B6DF", "#73C5B7", "#C0C7CE")

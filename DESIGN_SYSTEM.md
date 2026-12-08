@@ -107,6 +107,28 @@ The four `gradient-2026-*` sets are categorical aesthetics, not perceptually
 uniform ramps. Interpolate them only for decorative fills
 (`to_cmap(..., listed=False)`), never for quantitative encoding.
 
+### Multi-panel reference sheet (2026-12-08)
+
+Seven further sets were transcribed from one user-supplied multi-panel
+screenshot: one nine-colour categorical strip and six three-step single-hue
+ramps. They are palette studies, not official journal palettes; the rights
+caveat above applies. Every measured verdict is CONDITIONAL_PASS, driven by
+compressed lightness range or small adjacent CVD steps.
+
+| Palette | Kind / character | Measured verdict | Recommended use |
+|---|---|---|---|
+| `journal-spectrum` | qualitative, muted nine-colour | CONDITIONAL_PASS (greyscale 1.9 L*, CVD 5.7) | `[0,2,3,4]` + direct labels; light sky member is a fill |
+| `journal-sky` | sequential, pale blue | CONDITIONAL_PASS (lightness 12.3 L*, flat steps) | small ordered keys or fills; not continuous encoding |
+| `journal-cobalt` | sequential, medium blue | CONDITIONAL_PASS (lightness 24.9 L*, CVD step) | three ordered levels with labels |
+| `journal-orchid` | sequential, pink-purple | CONDITIONAL_PASS (lightness 17.0 L*, CVD step) | three ordered levels with labels |
+| `journal-blush` | sequential, cream-peach-rose | CONDITIONAL_PASS (lightness 13.0 L*) | area stacks and decorative fills |
+| `journal-ochre` | sequential, amber | CONDITIONAL_PASS (lightness 13.3 L*) | three ordered levels with labels |
+| `journal-rose` | sequential, rose-crimson | CONDITIONAL_PASS (CVD step 1.5) | three ordered levels with labels |
+
+The three-step ramps are reference transcriptions, not substitutes for the
+six- to seven-step `gsvi-*` ramps when a continuous scale needs fine
+discrimination.
+
 ### Gradient taxonomy
 
 1. **Data-driven gradient** — colour position encodes a real variable

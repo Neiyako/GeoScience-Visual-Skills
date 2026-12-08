@@ -1,5 +1,5 @@
 schema: gsvi-palette-catalog/1
-updated: 2026-12-07
+updated: 2026-12-08
 notes: >
   Curated palette catalog. Original GSVI palettes are released CC0-1.0.
   External palettes are referenced by provider and are NOT vendored where a
@@ -378,6 +378,78 @@ palettes:
       (AAVS1 / CTR9 part / TET2 / ASXL1 panels). The full six FAILs: the lilac
       #DACFE5 and pale blue #C8D4E9 are near-identical in greyscale. Use the
       four-colour subset [1,0,3,2] plus direct labels, or add dark outlines.
+
+  - id: journal-spectrum
+    name: Journal Spectrum (reference sheet)
+    kind: qualitative
+    colors: ["#6E8FB2", "#7DA494", "#EAB67A", "#E5A79A", "#C16E71", "#ABC8E5", "#D8A0C1", "#9F8DB8", "#D0D08A"]
+    source: {type: reference, url: "", license: "User-supplied screenshot reference; rights status unknown—verify before redistribution"}
+    tags: [journal-style, categorical, muted, user-reference]
+    background: light
+    notes: >
+      Nine-category set transcribed from the user-supplied multi-panel
+      reference sheet (2026-12-08). Muted blue, sage, sand, peach, rose, sky,
+      pink, lavender and olive. GSVI re-implementation, not the original
+      figure. Measure before use: the sage and sand members are close in
+      greyscale; prefer a 4-6 subset plus direct labels, and keep the very
+      light sky member as a fill, not a thin line on white.
+
+  - id: journal-sky
+    name: Journal Sky
+    kind: sequential
+    colors: ["#C0D6EA", "#A6C7E2", "#86B7DB"]
+    source: {type: reference, url: "", license: "User-supplied screenshot reference; rights status unknown—verify before redistribution"}
+    tags: [journal-style, sequential, blue, three-step, user-reference]
+    background: light
+    notes: Three-step pale-blue ramp transcribed from the same reference sheet.
+
+  - id: journal-cobalt
+    name: Journal Cobalt
+    kind: sequential
+    colors: ["#AABCDB", "#7698C3", "#487DB2"]
+    source: {type: reference, url: "", license: "User-supplied screenshot reference; rights status unknown—verify before redistribution"}
+    tags: [journal-style, sequential, blue, three-step, user-reference]
+    background: light
+    notes: Three-step medium-blue ramp transcribed from the same reference sheet.
+
+  - id: journal-orchid
+    name: Journal Orchid
+    kind: sequential
+    colors: ["#E0BBD0", "#D59EBE", "#CA81A9"]
+    source: {type: reference, url: "", license: "User-supplied screenshot reference; rights status unknown—verify before redistribution"}
+    tags: [journal-style, sequential, pink, three-step, user-reference]
+    background: light
+    notes: Three-step pink-purple ramp transcribed from the same reference sheet.
+
+  - id: journal-blush
+    name: Journal Blush
+    kind: sequential
+    colors: ["#FFE8C9", "#FDCABF", "#FDB3BE"]
+    source: {type: reference, url: "", license: "User-supplied screenshot reference; rights status unknown—verify before redistribution"}
+    tags: [journal-style, sequential, warm, three-step, user-reference]
+    background: light
+    notes: >
+      Three-step cream-peach-rose ramp. Lightness range is narrow, so it is
+      for decorative fills, small ordered keys or area stacks; do not encode
+      quantitative ranges that need fine discrimination.
+
+  - id: journal-ochre
+    name: Journal Ochre
+    kind: sequential
+    colors: ["#EFC99B", "#E8B574", "#E19D49"]
+    source: {type: reference, url: "", license: "User-supplied screenshot reference; rights status unknown—verify before redistribution"}
+    tags: [journal-style, sequential, amber, three-step, user-reference]
+    background: light
+    notes: Three-step amber ramp transcribed from the same reference sheet.
+
+  - id: journal-rose
+    name: Journal Rose
+    kind: sequential
+    colors: ["#D0908F", "#BE6C6D", "#AA3249"]
+    source: {type: reference, url: "", license: "User-supplied screenshot reference; rights status unknown—verify before redistribution"}
+    tags: [journal-style, sequential, red, three-step, user-reference]
+    background: light
+    notes: Three-step rose-to-crimson ramp transcribed from the same reference sheet.
 
   # ------------------------------------------------------------------ 2026 gradient reference sets
   - id: gradient-2026-dusk

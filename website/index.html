@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GSVI 可爱风科研绘图 Skills | 统计图、地图、地形与 3D 的可复现 QA 工具链</title>
-<meta name="description" content="GeoScience Visual Skills（GSVI）是一套 Claude Code Skills 与 Python 工具包：用 Comic Sans 与小赖字体做统计图、专题地图、地形和 2.5D/3D，含 12 套预设、52 个语义色板、44 个可运行示例与自动科学 / 视觉 QA。">
+<meta name="description" content="GeoScience Visual Skills（GSVI）是一套 Claude Code Skills 与 Python 工具包：用 Comic Sans 与小赖字体做统计图、专题地图、地形和 2.5D/3D，含 12 套预设、59 个语义色板、44 个可运行示例与自动科学 / 视觉 QA。">
 <meta name="keywords" content="科研绘图, 可爱风图表, Claude Code Skills, scientific visualization, geoscience figures, matplotlib, cartography, terrain, 3D, color palettes, figure QA">
 <meta name="author" content="Neiyako">
 <link rel="canonical" href="https://neiyako.github.io/GeoScience-Visual-Skills/">
@@ -26,7 +26,7 @@
   "@type": "SoftwareApplication",
   "name": "GeoScience Visual Skills (GSVI)",
   "alternateName": "GSVI",
-  "description": "Claude Code skills and Python toolkit for publication-grade scientific and geoscience figures: statistical charts, thematic maps, terrain relief and 2.5D/3D surfaces, with 12 presets, 52 semantic palettes and automated Scientific/Visual QA.",
+  "description": "Claude Code skills and Python toolkit for publication-grade scientific and geoscience figures: statistical charts, thematic maps, terrain relief and 2.5D/3D surfaces, with 12 presets, 59 semantic palettes and automated Scientific/Visual QA.",
   "url": "https://neiyako.github.io/GeoScience-Visual-Skills/",
   "codeRepository": "https://github.com/Neiyako/GeoScience-Visual-Skills",
   "applicationCategory": "ScienceApplication",
@@ -112,7 +112,7 @@
     <div class="num"><div class="v">9</div><div class="k">Claude Code Skills</div></div>
     <div class="num"><div class="v">12</div><div class="k">可执行设计预设</div></div>
     <div class="num"><div class="v">38</div><div class="k">语义色板</div></div>
-    <div class="num"><div class="v">242</div><div class="k">pytest 用例</div></div>
+    <div class="num"><div class="v">243</div><div class="k">pytest 用例</div></div>
   </div>
 </div>
 
@@ -231,7 +231,7 @@ cd GeoScience-Visual-Skills
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev,statistical,geographic,three-d]"
 .venv/bin/python -m gsvi.cli env
-.venv/bin/python -m pytest -q      # 241 passed, 1 skipped
+.venv/bin/python -m pytest -q      # 242 passed, 1 skipped
 .venv/bin/python -m gsvi.cli install-skills --target ~/.claude/skills</code></pre>
   <p style="margin-top:18px">或者把下面这段整段粘给 Claude Code、Codex 等能执行命令的 agent，让它自己完成安装、测试与 Skills 接入：</p>
 <pre><code>把 https://github.com/Neiyako/GeoScience-Visual-Skills 部署到 ~/GeoScience-Visual-Skills，

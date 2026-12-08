@@ -23,6 +23,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `gsvi-warm-terrain` (sand-rust hypsometric). Catalog grows from 33 to 38.
 - South China real-data example series (`examples/south-china`, 7 figures) using
   ERA5 2025 city climate, Natural Earth boundaries and a Terrarium DEM.
+- Seven palettes transcribed from a user-supplied multi-panel reference sheet:
+  `journal-spectrum` (nine-colour categorical) and six three-step ramps
+  (`journal-sky`, `journal-cobalt`, `journal-orchid`, `journal-blush`,
+  `journal-ochre`, `journal-rose`). All measure CONDITIONAL_PASS; the catalog
+  grows from 52 to 59.
 
 ## [0.2.0] - 2026-12-05
 

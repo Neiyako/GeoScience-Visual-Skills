@@ -11,7 +11,7 @@
 
 > **GSVI** is a Claude Code skills bundle and Python toolkit for publication-grade scientific and geoscience figures — statistical charts, thematic maps, terrain relief and 2.5D/3D surfaces. Its default style is deliberately **cute** (Comic Sans MS + Xiaolai), yet every figure still goes through a runnable pipeline and automated QA.
 
-**9 Claude Code Skills · 12 design presets · 4 visual systems · 52 semantic palettes · 40 registered engines · 44 runnable examples · 5 templates · 242 tests**
+**9 Claude Code Skills · 12 design presets · 4 visual systems · 59 semantic palettes · 40 registered engines · 44 runnable examples · 5 templates · 243 tests**
 
 A typical request looks like *"draw a 2×2 figure comparing a map, a monthly climatology, a daily series and the warming trend, in a teaching-friendly style"*. GSVI turns it into a structured figure plan, routes it to the right skill, renders with a chosen preset, and writes `.meta.json`, `.scientific-qa.json` and `.visual-qa.json` beside the image. Scientific verdicts and visual verdicts are kept separate; a check that did not run is recorded as `NOT_RUN`, never as `PASS`.
 
@@ -52,7 +52,7 @@ Sources: Natural Earth (public domain), ERA5 / Open-Meteo (CC BY 4.0), NASA GIST
 
 - **12 executable presets**: `nature`, `science`, `agu`, `minimal`, `gradient`, `cartography`, `terrain`, `3d`, `comic`, `chinese-academic`, `editorial`, `journal-reference`. `extends` deep-merges; exports to Matplotlib rcParams, Plotly templates, ggplot2 themes, CSS variables and JSON tokens. `design-presets/manifest.yaml` is the public contract.
 - **4 visual systems**: `cute`, `academic`, `nature-editorial`, `modern-data`, routed to shipped presets via `design-presets/systems.yaml`.
-- **52 semantic palettes**: sequential, diverging, qualitative, cyclic, terrain and density roles. Diverging palettes centre on a meaningful zero or threshold; qualitative palettes are never interpolated; jet/rainbow are banned.
+- **59 semantic palettes**: sequential, diverging, qualitative, cyclic, terrain and density roles. Diverging palettes centre on a meaningful zero or threshold; qualitative palettes are never interpolated; jet/rainbow are banned.
 - **40 engine registrations** (18 Python, 8 R, 8 JavaScript, 6 CLI) with a status chain: registered → installed → executable → verified → applicable. `verify-engine` only marks `verified` after producing a real artefact.
 - **Scientific QA (42 checks)**: data shape, missingness, types, units, temporal order; vector CRS, geometry validity, lat/lon range, boundary provenance; raster registration, resolution, orientation, alignment; sample size, CI, causal wording, multiple comparisons, interpolation, log scales and colour limits.
 - **Visual QA (18 checks)**: type size and hierarchy, legend occlusion, panel spacing, grayscale and deuteranopia separation, text contrast, ink coverage, canvas ratio, journal width/DPI/format.
@@ -72,7 +72,7 @@ python3 -m venv .venv
 .venv/bin/python -m gsvi.cli env
 ```
 
-Run the test suite and the full gate (current baseline: 241 passed, 1 skipped):
+Run the test suite and the full gate (current baseline: 242 passed, 1 skipped):
 
 ```bash
 .venv/bin/python -m pytest -q
@@ -92,7 +92,7 @@ Paste this into Claude Code, Codex or any agent that can run commands:
 ```text
 Deploy https://github.com/Neiyako/GeoScience-Visual-Skills to ~/GeoScience-Visual-Skills:
 clone, then run python3 -m venv .venv && .venv/bin/pip install -e ".[dev,statistical,geographic,three-d]",
-then .venv/bin/python -m gsvi.cli env, .venv/bin/python -m pytest -q (expect 241 passed, 1 skipped), bash tests/run_all.sh,
+then .venv/bin/python -m gsvi.cli env, .venv/bin/python -m pytest -q (expect 242 passed, 1 skipped), bash tests/run_all.sh,
 and install the 9 skills with .venv/bin/python -m gsvi.cli install-skills --target ~/.claude/skills.
 Ask me before overwriting a skill with the same name; do not install R/GMT/QGIS, do not change global settings,
 and never treat NOT_RUN as PASS. Finally report install path, pytest result, skill list and gate verdict.
@@ -123,9 +123,9 @@ The Python entry point is `gsvi.render.save_figure`, which saves PNG/PDF, writes
 
 ## Testing and acceptance
 
-- **242 pytest cases** (241 passed, 1 environment-dependent skip): colour spaces, palettes, presets, fonts, engine status chain, five-state QA verdicts, regression, skill format, example and template contracts, real-data roundtrip, geographic/raster readers, statistics, climate workflows, figure plans, data-source registry and the GeoBoundary adapter.
+- **243 pytest cases** (242 passed, 1 environment-dependent skip): colour spaces, palettes, presets, fonts, engine status chain, five-state QA verdicts, regression, skill format, example and template contracts, real-data roundtrip, geographic/raster readers, statistics, climate workflows, figure plans, data-source registry and the GeoBoundary adapter.
 - **Full gate** `tests/run_all.sh`: unit tests → all synthetic examples → 5 templates → QA sidecars → export-size checks → dHash + SSIM regression against `baselines/`. Any FAIL / INSUFFICIENT_EVIDENCE / NOT_RUN, a 1 mm size drift or a regression failure fails the gate.
-- **CI** runs the 242 unit tests on Ubuntu, macOS and Windows (Linux installs Noto CJK fonts). The Windows job is configured but has not executed yet; its status is `NOT_RUN`.
+- **CI** runs the 243 unit tests on Ubuntu, macOS and Windows (Linux installs Noto CJK fonts). The Windows job is configured but has not executed yet; its status is `NOT_RUN`.
 
 Structural QA proves "no structural defect found", not that a scientific claim is correct. Every example still needs a human review at final print size, in grayscale and deuteranopia variants.
 

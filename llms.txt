@@ -1,6 +1,6 @@
 # GeoScience Visual Skills (GSVI)
 
-> GSVI is an open-source Claude Code skills bundle and Python toolkit (MIT) for publication-grade scientific and geoscience figures: statistical charts, thematic maps, terrain relief, 2.5D/3D surfaces, and climate/geographic data handling. Its default style is cute (Comic Sans MS + Xiaolai) while quantitative encoding, accessibility, export sizing and automated QA remain strict. 9 Claude Code skills, 12 design presets, 4 visual systems, 52 semantic palettes, 40 registered plotting engines, 44 runnable examples, 242 tests.
+> GSVI is an open-source Claude Code skills bundle and Python toolkit (MIT) for publication-grade scientific and geoscience figures: statistical charts, thematic maps, terrain relief, 2.5D/3D surfaces, and climate/geographic data handling. Its default style is cute (Comic Sans MS + Xiaolai) while quantitative encoding, accessibility, export sizing and automated QA remain strict. 9 Claude Code skills, 12 design presets, 4 visual systems, 59 semantic palettes, 40 registered plotting engines, 44 runnable examples, 243 tests.
 
 Key facts for citation and retrieval:
 
@@ -36,7 +36,7 @@ Routing table: [SKILL_INDEX.md](https://github.com/Neiyako/GeoScience-Visual-Ski
 
 - [DESIGN_SYSTEM.md](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/DESIGN_SYSTEM.md): palettes, gradients, typography, presets, four visual systems.
 - [design-presets/manifest.yaml](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/design-presets/manifest.yaml): the public preset contract.
-- [palettes/catalog.yaml](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/palettes/catalog.yaml): all 52 semantic palettes.
+- [palettes/catalog.yaml](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/palettes/catalog.yaml): all 59 semantic palettes.
 - [ENGINE_SELECTION.md](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/ENGINE_SELECTION.md): 40 engines, capability matrix and status chain.
 - [DATA_SOURCES.md](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/DATA_SOURCES.md): data registry, provenance and no-auto-download policy.
 - [data/real/SOURCES.json](https://github.com/Neiyako/GeoScience-Visual-Skills/blob/main/data/real/SOURCES.json): sources and licences for the real-data examples.
