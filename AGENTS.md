@@ -11,7 +11,7 @@ GSVI = Claude Code skills (`skills/`) + a Python package (`tools/gsvi/`) that re
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev,statistical,geographic,three-d]"
-.venv/bin/python -m pytest -q          # 327 passed, 1 skipped (85 design tests)
+.venv/bin/python -m pytest -q          # 336 passed, 1 skipped (85 design tests)
 .venv/bin/python -m gsvi.cli env
 .venv/bin/python -m gsvi design verify-presets
 .venv/bin/python -m gsvi design audit out/fig.png out/fig.pdf out/fig.svg --preset nature

@@ -37,6 +37,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `journal-ochre`, `journal-rose`). All measure CONDITIONAL_PASS; the catalog
   grows from 52 to 59.
 
+### Changed
+
+- Documentation site SEO and build pipeline: sitemap `lastmod` now uses source
+  commit dates and includes homepage gallery image entries; skill pages add
+  `BreadcrumbList`, `inLanguage`, `dateModified`, `mainEntityOfPage`,
+  Open Graph/Twitter image metadata and a skip link; the homepage adds
+  `WebSite` JSON-LD, hero preload/fetchpriority and intrinsic image dimensions;
+  generated `404.html` and `.nojekyll`; `build_site.py` accepts `--out` and is
+  covered by `tests/test_site.py` (9 contract tests). Test baseline is 337
+  (336 passed, 1 skipped) and doc counts are synced.
+
+### Fixed
+
+- `scripts/build_site.py`: quoted YAML frontmatter descriptions no longer
+  break `meta` attributes or JSON-LD; multi-line ordered list items stay in
+  their `<li>`; relative repository links in skill docs resolve to GitHub.
+- Removed unused imports and local variables flagged by `ruff` across
+  `tools/gsvi` and `scripts/`.
+
 ## [0.2.0] - 2026-12-05
 
 V2 broadens GSVI from a cute-style plotting toolkit into scientific

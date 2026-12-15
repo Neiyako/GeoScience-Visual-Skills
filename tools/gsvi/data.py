@@ -12,7 +12,7 @@ Real-data loaders (Natural Earth, SRTM, GeoTIFF, NetCDF) live in
 """
 from __future__ import annotations
 
-from typing import Any, Iterable, Sequence
+from typing import Any, Sequence
 
 import numpy as np
 

@@ -13,7 +13,7 @@ import subprocess
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
 import yaml
 
@@ -264,7 +264,7 @@ def probe_render(engine_id: str, *, tmp_dir: str | Path | None = None) -> dict[s
     import tempfile
     import time
 
-    engine = engine_by_id(engine_id)
+    engine_by_id(engine_id)
     started = time.time()
     directory = Path(tmp_dir or tempfile.mkdtemp(prefix="gsvi-engine-probe-"))
     directory.mkdir(parents=True, exist_ok=True)

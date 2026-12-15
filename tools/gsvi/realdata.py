@@ -9,7 +9,6 @@ authoritative source for the jurisdiction and variable, not a convenience API.
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
 
 import numpy as np
 

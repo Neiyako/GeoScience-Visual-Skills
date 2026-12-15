@@ -5,7 +5,6 @@ import importlib.metadata
 import platform
 import shutil
 import sys
-from pathlib import Path
 from typing import Any
 
 CORE_PACKAGES = {

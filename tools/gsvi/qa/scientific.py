@@ -8,7 +8,6 @@ this module applies the rules and records them.
 """
 from __future__ import annotations
 
-import math
 from typing import Any, Mapping, Sequence
 
 import numpy as np
@@ -88,14 +87,14 @@ def inspect_dataframe(
         missing_required = [c for c in required_columns
                             if c in columns and float(missing[c]) >= 1.0]
         if missing_required:
-            status, ok, message = "fail", False, (
+            status, message = "fail", (
                 f"required column(s) entirely missing: {', '.join(map(str, missing_required))}")
         elif worst_fraction > max_missing:
-            status, ok, message = "warn", True, (
+            status, message = "warn", (
                 f"column {worst_column!r} is {worst_fraction:.0%} missing "
                 f"(threshold {max_missing:.0%})")
         else:
-            status, ok, message = "pass", True, (
+            status, message = "pass", (
                 f"worst column missingness {worst_fraction:.1%} ({worst_column})")
         checks.append(Check(
             "scientific.data.missing", "scientific", status, message,

@@ -380,7 +380,6 @@ def gradient_hexbin(ax, x, y, cmap="viridis", *, gridsize=30, mincnt=1,
                     norm=None, reduce_C_function=np.mean, colorbar=True,
                     zorder=2, **kwargs):
     """Hexbin density/aggregation whose colour encodes the bin statistic."""
-    from matplotlib.colors import Normalize
 
     x = np.asarray(x, dtype=float)
     y = np.asarray(y, dtype=float)

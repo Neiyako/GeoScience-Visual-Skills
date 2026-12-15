@@ -8,7 +8,7 @@ found", not "publication ready".
 from __future__ import annotations
 
 from itertools import combinations
-from typing import Any, Sequence
+from typing import Any
 
 from .report import Check, check
 
