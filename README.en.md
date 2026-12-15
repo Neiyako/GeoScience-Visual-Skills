@@ -11,7 +11,7 @@
 
 > **GSVI** is a Claude Code skills bundle and Python toolkit for publication-grade scientific and geoscience figures — statistical charts, thematic maps, terrain relief and 2.5D/3D surfaces. Its default style is deliberately **cute** (Comic Sans MS + Xiaolai), yet every figure still goes through a runnable pipeline and automated QA.
 
-**9 Claude Code Skills · 12 design presets · 4 visual systems · 59 semantic palettes · 40 registered engines · 46 runnable examples · 5 templates · 328 tests**
+**9 Claude Code Skills · 12 design presets · 4 visual systems · 59 semantic palettes · 40 registered engines · 46 runnable examples · 5 templates · 337 tests**
 
 A typical request looks like *"draw a 2×2 figure comparing a map, a monthly climatology, a daily series and the warming trend, in a teaching-friendly style"*. GSVI turns it into a structured figure plan, routes it to the right skill, renders with a chosen preset, and writes `.meta.json`, `.scientific-qa.json`, `.visual-qa.json` and `.design-qa.json` beside the image. Scientific, visual and design verdicts are kept separate; a check that did not run is recorded as `NOT_RUN`, never as `PASS`.
 
@@ -74,7 +74,7 @@ python3 -m venv .venv
 .venv/bin/python -m gsvi.cli env
 ```
 
-Run the test suite and the full gate (current baseline: 327 passed, 1 skipped):
+Run the test suite and the full gate (current baseline: 336 passed, 1 skipped):
 
 ```bash
 .venv/bin/python -m pytest -q
@@ -94,7 +94,7 @@ Paste this into Claude Code, Codex or any agent that can run commands:
 ```text
 Deploy https://github.com/Neiyako/GeoScience-Visual-Skills to ~/GeoScience-Visual-Skills:
 clone, then run python3 -m venv .venv && .venv/bin/pip install -e ".[dev,statistical,geographic,three-d]",
-then .venv/bin/python -m gsvi.cli env, .venv/bin/python -m pytest -q (expect 327 passed, 1 skipped), bash tests/run_all.sh,
+then .venv/bin/python -m gsvi.cli env, .venv/bin/python -m pytest -q (expect 336 passed, 1 skipped), bash tests/run_all.sh,
 and install the 9 skills with .venv/bin/python -m gsvi.cli install-skills --target ~/.claude/skills.
 Ask me before overwriting a skill with the same name; do not install R/GMT/QGIS, do not change global settings,
 and never treat NOT_RUN as PASS. Finally report install path, pytest result, skill list and gate verdict.
@@ -128,9 +128,9 @@ The agent rendering entry point is `gsvi.design.DesignSession`: one session load
 
 ## Testing and acceptance
 
-- **328 pytest cases** (327 passed, 1 environment-dependent skip): colour spaces, palettes, presets, fonts, engine status chain, five-state QA verdicts, regression, skill format, example and template contracts, real-data roundtrip, geographic/raster readers, statistics, climate workflows, figure plans, data-source registry, the GeoBoundary adapter, and 85 mandatory-design tests (Constitution, tokens, adapters, auditor, enforcement, DesignSession, adversarial scenarios, CLI).
+- **337 pytest cases** (336 passed, 1 environment-dependent skip): colour spaces, palettes, presets, fonts, engine status chain, five-state QA verdicts, regression, skill format, example and template contracts, real-data roundtrip, geographic/raster readers, statistics, climate workflows, figure plans, data-source registry, the GeoBoundary adapter, and 85 mandatory-design tests (Constitution, tokens, adapters, auditor, enforcement, DesignSession, adversarial scenarios, CLI).
 - **Full gate** `tests/run_all.sh`: unit tests → all synthetic examples → 5 templates → QA sidecars → export-size checks → dHash + SSIM regression against `baselines/`. Any FAIL / INSUFFICIENT_EVIDENCE / NOT_RUN, a 1 mm size drift or a regression failure fails the gate.
-- **CI** runs the 328 unit tests on Ubuntu, macOS and Windows (Linux installs Noto CJK fonts). The Windows job is configured but has not executed yet; its status is `NOT_RUN`.
+- **CI** runs the 337 unit tests on Ubuntu, macOS and Windows (Linux installs Noto CJK fonts). The Windows job is configured but has not executed yet; its status is `NOT_RUN`.
 
 Structural QA proves "no structural defect found", not that a scientific claim is correct. Every example still needs a human review at final print size, in grayscale and deuteranopia variants.
 

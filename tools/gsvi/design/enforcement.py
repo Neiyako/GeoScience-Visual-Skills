@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-from typing import Any, Iterable, Mapping, Sequence
+from typing import Any, Iterable, Sequence
 
 from ..qa.report import Check, aggregate
 from .auditor import _panel_texts, _text_roles, _visible_texts, _weight_name
@@ -11,7 +11,6 @@ from .levels import (
     DeliveryRejected,
     DesignComplianceError,
     DesignPolicy,
-    EnforcementLevel,
     EnforcementResult,
 )
 from .tokens import DesignTokens

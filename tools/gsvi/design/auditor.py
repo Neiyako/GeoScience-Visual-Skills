@@ -24,7 +24,7 @@ from typing import Any, Iterable, Mapping, Sequence
 import numpy as np
 
 from ..colorspace import delta_e76, rgb_to_lab, rgb_to_hex
-from ..qa.report import Check, aggregate, check
+from ..qa.report import Check, aggregate
 from .levels import DesignPolicy
 from .tokens import DesignTokens, _normalize_hex, contains_cjk, normalize_family
 
@@ -370,7 +370,6 @@ def _check_fonts(fig, tokens: DesignTokens, texts, roles) -> list[Check]:
     min_pt = float(tokens.constitution.fonts.get("min_size_pt", 6.0))
     below = [{"text": str(t.get_text())[:40], "size": round(float(t.get_fontsize()), 2)}
              for t in texts if float(t.get_fontsize()) < min_pt]
-    hard_below = [row for row in below if row["size"] < hard_min]
     too_many = len(sizes) > int(tokens.constitution.fonts.get("max_distinct_sizes", 6))
     hierarchy = (max(sizes) / min(sizes)) if sizes and min(sizes) > 0 else 0.0
     hierarchy_ok = hierarchy >= float(tokens.constitution.fonts.get("hierarchy_ratio_min", 1.25))
@@ -953,7 +952,6 @@ def _check_layout(fig, tokens: DesignTokens, texts, roles) -> list[Check]:
 
 
 def _check_palette_roles(fig, tokens: DesignTokens) -> list[Check]:
-    from matplotlib.colors import to_hex
 
     categorical = {normalize_family(c) for c in tokens.categorical_colors}
     used: set[str] = set()
@@ -1186,7 +1184,6 @@ def _audit_svg(path: Path, tokens: DesignTokens,
     # Gradients -----------------------------------------------------------
     bad_stops: list[dict[str, Any]] = []
     unordered: list[dict[str, Any]] = []
-    qualitative = _qualitative_palette_ids(tokens)
     categorical = {_normalize_hex(c) for c in tokens.categorical_colors}
     interpolated: list[dict[str, Any]] = []
     for gradient in gradients:
@@ -1810,8 +1807,6 @@ def _audit_raster(path: Path, tokens: DesignTokens, *,
             "design.png_opaque", True, "raster is fully opaque",
             evidence={"alpha_min": alpha_min},
         ))
-
-    from matplotlib.colors import to_rgb
 
     pixels = np.asarray(image, dtype=np.int16)
     if pixels.shape[0] * pixels.shape[1] > 2_000_000:

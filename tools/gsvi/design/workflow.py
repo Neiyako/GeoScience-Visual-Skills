@@ -29,7 +29,6 @@ from .levels import (
     DesignException,
     DesignPolicy,
     EnforcementLevel,
-    EnforcementResult,
 )
 from .tokens import DesignTokens, _fingerprint, load_tokens
 

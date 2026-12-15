@@ -4,7 +4,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Iterable, Sequence
+from typing import Any, Sequence
 
 VERDICTS = ("PASS", "CONDITIONAL_PASS", "FAIL", "INSUFFICIENT_EVIDENCE", "NOT_RUN")
 CATEGORIES = ("scientific", "visual", "output", "design")

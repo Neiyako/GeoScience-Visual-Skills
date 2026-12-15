@@ -4,20 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GSVI 可爱风科研绘图 Skills | 统计图、地图、地形与 3D 的可复现 QA 工具链</title>
-<meta name="description" content="GeoScience Visual Skills（GSVI）是一套 Claude Code Skills 与 Python 工具包：用 Comic Sans 与小赖字体做统计图、专题地图、地形和 2.5D/3D，含 12 套预设、59 个语义色板、44 个可运行示例与自动科学 / 视觉 QA。">
+<meta name="description" content="GeoScience Visual Skills（GSVI）是一套 Claude Code Skills 与 Python 工具包：用 Comic Sans 与小赖字体做统计图、专题地图、地形和 2.5D/3D，含 12 套预设、59 个语义色板、46 个可运行示例与自动科学 / 视觉 QA。">
 <meta name="keywords" content="科研绘图, 可爱风图表, Claude Code Skills, scientific visualization, geoscience figures, matplotlib, cartography, terrain, 3D, color palettes, figure QA">
 <meta name="author" content="Neiyako">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#fdf8ec">
 <link rel="canonical" href="https://neiyako.github.io/GeoScience-Visual-Skills/">
+<link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GeoScience Visual Skills">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="GSVI 可爱风科研绘图 Skills">
 <meta property="og:description" content="统计图、地图、地形与 3D 的科研绘图 Skills + Python 工具包：可爱是默认外观，QA 是硬约束。">
 <meta property="og:url" content="https://neiyako.github.io/GeoScience-Visual-Skills/">
 <meta property="og:image" content="https://neiyako.github.io/GeoScience-Visual-Skills/assets/hero.jpg">
+<meta property="og:image:width" content="2290">
+<meta property="og:image:height" content="1790">
+<meta property="og:image:alt" content="可爱风真实数据示例：华东 2024 年均气温地图与多面板气候图">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GSVI 可爱风科研绘图 Skills">
 <meta name="twitter:description" content="统计图、地图、地形与 3D 的科研绘图 Skills + Python 工具包，含可复现 QA。">
 <meta name="twitter:image" content="https://neiyako.github.io/GeoScience-Visual-Skills/assets/hero.jpg">
+<meta name="twitter:image:alt" content="可爱风真实数据示例：华东 2024 年均气温地图与多面板气候图">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
@@ -32,10 +40,25 @@
   "applicationCategory": "ScienceApplication",
   "operatingSystem": "macOS, Linux, Windows",
   "programmingLanguage": ["Python", "R", "JavaScript"],
+  "softwareVersion": "0.2.0",
+  "screenshot": "https://neiyako.github.io/GeoScience-Visual-Skills/assets/hero.jpg",
   "license": "https://opensource.org/licenses/MIT",
   "author": { "@type": "Person", "name": "Neiyako" },
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "keywords": "scientific visualization, geoscience, cartography, matplotlib, terrain, 3D, color palettes, figure QA, Claude Code skills"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "GeoScience Visual Skills (GSVI)",
+  "alternateName": "GSVI",
+  "description": "Claude Code skills and Python toolkit for publication-grade scientific and geoscience figures, with 12 design presets, 59 semantic palettes and automated Scientific/Visual QA.",
+  "url": "https://neiyako.github.io/GeoScience-Visual-Skills/",
+  "inLanguage": "zh-CN",
+  "author": { "@type": "Person", "name": "Neiyako" },
+  "sameAs": ["https://github.com/Neiyako/GeoScience-Visual-Skills"]
 }
 </script>
 <script type="application/ld+json">
@@ -101,7 +124,7 @@
       </div>
     </div>
     <figure class="hero-figure">
-      <img src="assets/hero.jpg" width="1200" height="760" alt="可爱风真实数据示例：华东 2024 年均气温地图与多面板气候图" loading="eager">
+      <img src="assets/hero.jpg" width="2290" height="1790" alt="可爱风真实数据示例：华东 2024 年均气温地图与多面板气候图" loading="eager" fetchpriority="high">
       <figcaption>9 张真实数据图由仓库内脚本生成，附元数据与 QA 报告</figcaption>
     </figure>
   </div>
@@ -111,8 +134,8 @@
   <div class="wrap numbers-grid">
     <div class="num"><div class="v">9</div><div class="k">Claude Code Skills</div></div>
     <div class="num"><div class="v">12</div><div class="k">可执行设计预设</div></div>
-    <div class="num"><div class="v">38</div><div class="k">语义色板</div></div>
-    <div class="num"><div class="v">243</div><div class="k">pytest 用例</div></div>
+    <div class="num"><div class="v">59</div><div class="k">语义色板</div></div>
+    <div class="num"><div class="v">337</div><div class="k">pytest 用例</div></div>
   </div>
 </div>
 
@@ -144,39 +167,39 @@
   </div>
   <div class="gallery">
     <figure class="wide">
-      <img src="assets/gallery-01-temperature-map.jpg" alt="华东 2024 年均气温地图，Albers 等积投影与 8 城市柱状对比" loading="lazy">
+      <img src="assets/gallery-01-temperature-map.jpg" width="1400" height="1071" alt="华东 2024 年均气温地图，Albers 等积投影与 8 城市柱状对比" loading="lazy">
       <figcaption><b>华东 2024 年均气温</b>，Albers 等积投影地图 + 8 城市柱状对比</figcaption>
     </figure>
     <figure>
-      <img src="assets/gallery-02-climate-panel.jpg" alt="城市气候季节结构 2×2 面板" loading="lazy">
+      <img src="assets/gallery-02-climate-panel.jpg" width="1400" height="1147" alt="城市气候季节结构 2×2 面板" loading="lazy">
       <figcaption><b>城市气候季节</b>，地图、月均温、日序列与升温幅度</figcaption>
     </figure>
     <figure>
-      <img src="assets/gallery-03-gistemp.jpg" alt="全球温度距平 1880 至 2026 时间序列" loading="lazy">
+      <img src="assets/gallery-03-gistemp.jpg" width="1400" height="994" alt="全球温度距平 1880 至 2026 时间序列" loading="lazy">
       <figcaption><b>全球温度距平</b>，渐变时间序列 + 最近 20 年柱状</figcaption>
     </figure>
     <figure>
-      <img src="assets/gallery-04-co2.jpg" alt="莫纳罗亚 CO2 记录 1958 至 2026" loading="lazy">
+      <img src="assets/gallery-04-co2.jpg" width="1400" height="994" alt="莫纳罗亚 CO2 记录 1958 至 2026" loading="lazy">
       <figcaption><b>莫纳罗亚 CO₂</b>，月均值、去季节调整与年增长</figcaption>
     </figure>
     <figure class="wide">
-      <img src="assets/gallery-05-terrain-2p5d.jpg" alt="华东 2.5D 地形渲染，约 1 km DEM，垂直夸张 30 倍" loading="lazy">
+      <img src="assets/gallery-05-terrain-2p5d.jpg" width="1400" height="1071" alt="华东 2.5D 地形渲染，约 1 km DEM，垂直夸张 30 倍" loading="lazy">
       <figcaption><b>华东地形 2.5D</b>，约 1 km DEM，垂直夸张 ×30</figcaption>
     </figure>
     <figure>
-      <img src="assets/gallery-06-hillshade-slope.jpg" alt="山体阴影、坡度与坡向四面板" loading="lazy">
+      <img src="assets/gallery-06-hillshade-slope.jpg" width="1400" height="1071" alt="山体阴影、坡度与坡向四面板" loading="lazy">
       <figcaption><b>光照 / 坡度 / 坡向</b>，多方向阴影 + 分层设色</figcaption>
     </figure>
     <figure>
-      <img src="assets/gallery-07-terrain-3d.jpg" alt="PyVista 3D 地表，垂直夸张 60 倍" loading="lazy">
+      <img src="assets/gallery-07-terrain-3d.jpg" width="1400" height="933" alt="PyVista 3D 地表，垂直夸张 60 倍" loading="lazy">
       <figcaption><b>PyVista 3D 地表</b>，约 1 km DEM，垂直夸张 ×60</figcaption>
     </figure>
     <figure>
-      <img src="assets/gallery-08-gradient-east-china.jpg" alt="华东气候渐变编码统计图" loading="lazy">
+      <img src="assets/gallery-08-gradient-east-china.jpg" width="1400" height="1071" alt="华东气候渐变编码统计图" loading="lazy">
       <figcaption><b>气候渐变编码</b>，降水、温度与纬度 2×2</figcaption>
     </figure>
     <figure>
-      <img src="assets/gallery-09-gradient-global.jpg" alt="全球气候渐变统计图" loading="lazy">
+      <img src="assets/gallery-09-gradient-global.jpg" width="1400" height="1071" alt="全球气候渐变统计图" loading="lazy">
       <figcaption><b>全球渐变统计</b>，时间序列与分布的渐变编码</figcaption>
     </figure>
   </div>
@@ -231,7 +254,7 @@ cd GeoScience-Visual-Skills
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev,statistical,geographic,three-d]"
 .venv/bin/python -m gsvi.cli env
-.venv/bin/python -m pytest -q      # 242 passed, 1 skipped
+.venv/bin/python -m pytest -q      # 336 passed, 1 skipped
 .venv/bin/python -m gsvi.cli install-skills --target ~/.claude/skills</code></pre>
   <p style="margin-top:18px">或者把下面这段整段粘给 Claude Code、Codex 等能执行命令的 agent，让它自己完成安装、测试与 Skills 接入：</p>
 <pre><code>把 https://github.com/Neiyako/GeoScience-Visual-Skills 部署到 ~/GeoScience-Visual-Skills，

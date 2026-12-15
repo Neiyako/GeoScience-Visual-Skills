@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Reproduce a real GeoBoundary resolve/fetch and verify its evidence.
 
 This script is intentionally opt-in: it downloads boundary data and therefore
@@ -14,7 +13,6 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from pathlib import Path
 
 from gsvi.geoboundary_adapter import (
     fetch_boundary,

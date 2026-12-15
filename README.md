@@ -13,7 +13,7 @@
 
 ![可爱风真实数据示例：华东气温地图，cute-style real-data example gallery](docs/images/hero.jpg)
 
-**9 个 Claude Code Skills · 12 套设计预设 · 4 套视觉系统 · 59 个语义色板 · 40 个引擎注册 · 46 个可执行示例 · 5 个模板 · 328 项测试**
+**9 个 Claude Code Skills · 12 套设计预设 · 4 套视觉系统 · 59 个语义色板 · 40 个引擎注册 · 46 个可执行示例 · 5 个模板 · 337 项测试**
 
 > V2 在不移除任何既有 preset、色板、示例或 skill 的前提下，新增独立的 **Scientific QA** 与 **Visual QA**、结构化 Figure Plan、地理/气候数据基础设施、引擎状态链与四套视觉系统路由。科学判定与视觉判定不再混为一谈；未运行的检查写 `NOT_RUN`，不写 `PASS`。
 
@@ -76,7 +76,7 @@ python3 -m venv .venv
 .venv/bin/python -m gsvi.cli env
 ```
 
-运行单元测试与全量门禁（当前基线：327 passed, 1 skipped）：
+运行单元测试与全量门禁（当前基线：336 passed, 1 skipped）：
 
 ```bash
 .venv/bin/python -m pytest -q
@@ -102,7 +102,7 @@ for f in examples/real/0*.py; do .venv/bin/python "$f"; done
 ```text
 把 https://github.com/Neiyako/GeoScience-Visual-Skills 部署到 ~/GeoScience-Visual-Skills：
 克隆后运行 python3 -m venv .venv && .venv/bin/pip install -e ".[dev,statistical,geographic,three-d]"，
-再运行 .venv/bin/python -m gsvi.cli env、.venv/bin/python -m pytest -q（应 327 passed, 1 skipped）、bash tests/run_all.sh，
+再运行 .venv/bin/python -m gsvi.cli env、.venv/bin/python -m pytest -q（应 336 passed, 1 skipped）、bash tests/run_all.sh，
 并用 .venv/bin/python -m gsvi.cli install-skills --target ~/.claude/skills 安装 9 个 Skills。
 同名 skill 先问我；不装 R/GMT/QGIS，不改全局配置，不把 NOT_RUN 当 PASS；
 最后报告安装路径、pytest 结果、skills 列表与门禁结论。
@@ -191,10 +191,10 @@ Agent 生成图的入口是 `gsvi.design.DesignSession`：一次会话完成 Con
 
 ## 测试与验收
 
-- **328 个 pytest 用例**（327 passed，1 个环境相关 skip）：颜色空间、色板、preset、字体、引擎状态链、QA 五态与分项报告、回归、Skills 格式、示例与模板契约、真实数据 roundtrip、地理/栅格读取、统计数据、气候工作流、Figure Plan、数据源登记与 GeoBoundary 适配器，以及 85 个设计强制测试（Constitution、tokens、适配器、auditor、enforcement、DesignSession、对抗场景、CLI）。
+- **337 个 pytest 用例**（336 passed，1 个环境相关 skip）：颜色空间、色板、preset、字体、引擎状态链、QA 五态与分项报告、回归、Skills 格式、示例与模板契约、真实数据 roundtrip、地理/栅格读取、统计数据、气候工作流、Figure Plan、数据源登记与 GeoBoundary 适配器，以及 85 个设计强制测试（Constitution、tokens、适配器、auditor、enforcement、DesignSession、对抗场景、CLI）。
 - **全量门禁** `tests/run_all.sh`：单元测试 → 全部合成示例 → 5 个模板 → QA sidecar → 导出尺寸核对 → 与 `baselines/` 的 dHash + SSIM 回归。任一 FAIL / INSUFFICIENT_EVIDENCE / NOT_RUN、尺寸超出 1 mm 或回归 FAIL 即失败。
-- **当前门禁结果**：`pytest 327 passed, 1 skipped`；默认门禁 42 个 QA sidecar（11 PASS + 31 CONDITIONAL_PASS，0 FAIL）；77 个导出文件尺寸吻合；examples 回归 29 张、templates 回归 5 张全 PASS（新增的 `design-enforcement` 合规图是 extra，未纳入既有基线）。真实示例另行重跑：9 个视觉 QA 全部 CONDITIONAL_PASS，0 FAIL；科学 QA 未提供输入，判定 NOT_RUN。
-- **CI**：GitHub Actions 在 Ubuntu + macOS + Windows 上运行 328 个单元测试（Linux 安装 Noto CJK 字体）。Windows job 已配置但尚未在远端或本机执行，状态为 `NOT_RUN`。全量门禁含逐像素回归，基线依赖本机字体，因此在本地运行。
+- **当前门禁结果**：`pytest 336 passed, 1 skipped`；默认门禁 42 个 QA sidecar（11 PASS + 31 CONDITIONAL_PASS，0 FAIL）；77 个导出文件尺寸吻合；examples 回归 29 张、templates 回归 5 张全 PASS（新增的 `design-enforcement` 合规图是 extra，未纳入既有基线）。真实示例另行重跑：9 个视觉 QA 全部 CONDITIONAL_PASS，0 FAIL；科学 QA 未提供输入，判定 NOT_RUN。
+- **CI**：GitHub Actions 在 Ubuntu + macOS + Windows 上运行 337 个单元测试（Linux 安装 Noto CJK 字体）。Windows job 已配置但尚未在远端或本机执行，状态为 `NOT_RUN`。全量门禁含逐像素回归，基线依赖本机字体，因此在本地运行。
 
 结构 QA 只能证明「没有发现结构性缺陷」，不能证明科学结论正确。Scientific QA、Visual QA 与 Design QA 是三条独立线路：分别检查数据/统计/空间假设、可读性与输出约束、以及 Constitution/token 合规。Design QA 的 `PASS` 只表示设计合规，不代表科学或视觉通过。所有示例仍需人工在最终印刷尺寸下目检，并检查灰度与 deuteranopia 版本。未提供 Scientific QA 输入的示例，其科学判定是 `NOT_RUN`。
 

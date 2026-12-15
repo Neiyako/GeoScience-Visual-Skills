@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any
 
 from ..presets import to_plotly_template
 from .levels import AdapterUnavailable
@@ -202,7 +202,7 @@ class AltairAdapter:
 
     def theme(self) -> Any:
         try:
-            import altair as alt
+            import altair  # noqa: F401
         except Exception as exc:
             raise AdapterUnavailable(
                 "altair adapter requires the optional dependency altair; "
@@ -229,7 +229,7 @@ class AltairAdapter:
 
     def apply(self, chart) -> Any:
         try:
-            import altair as alt
+            import altair  # noqa: F401
         except Exception as exc:
             raise AdapterUnavailable(
                 "altair adapter requires the optional dependency altair; "
